@@ -1,5 +1,7 @@
+using BarberBooking.API.Logging;
 using BarberBooking.Business.Services;
 using BarberBooking.Shared.DTOs.SuperAdmin;
+using BarberBooking.Shared.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +13,17 @@ namespace BarberBooking.API.Controllers
     public class SuperAdminController : ControllerBase
     {
         private readonly ISuperAdminService _superAdminService;
+        private readonly InMemoryLogBuffer _liveLogBuffer;
+        private readonly LogArchiveService _logArchiveService;
 
-        public SuperAdminController(ISuperAdminService superAdminService)
+        public SuperAdminController(
+            ISuperAdminService superAdminService,
+            InMemoryLogBuffer liveLogBuffer,
+            LogArchiveService logArchiveService)
         {
             _superAdminService = superAdminService;
+            _liveLogBuffer = liveLogBuffer;
+            _logArchiveService = logArchiveService;
         }
 
         [HttpGet("overview")]
@@ -34,6 +43,14 @@ namespace BarberBooking.API.Controllers
             CancellationToken cancellationToken = default)
         {
             var result = await _superAdminService.GetBusinessesAsync(search, isActive, skip, take, cancellationToken);
+            if (!result.Success) return StatusCode(result.StatusCode, result);
+            return Ok(result);
+        }
+
+        [HttpGet("businesses/{businessId:guid}")]
+        public async Task<IActionResult> GetBusinessDetail([FromRoute] Guid businessId, CancellationToken cancellationToken)
+        {
+            var result = await _superAdminService.GetBusinessDetailAsync(businessId, cancellationToken);
             if (!result.Success) return StatusCode(result.StatusCode, result);
             return Ok(result);
         }
@@ -97,6 +114,51 @@ namespace BarberBooking.API.Controllers
             var result = await _superAdminService.UpdatePlanAsync(planId, request, cancellationToken);
             if (!result.Success) return StatusCode(result.StatusCode, result);
             return Ok(result);
+        }
+
+        [HttpGet("logs/live")]
+        public IActionResult GetLiveLogs(
+            [FromQuery] long? sinceId = null,
+            [FromQuery] int limit = 200,
+            [FromQuery] string? level = null,
+            [FromQuery] string? search = null)
+        {
+            var data = _liveLogBuffer.Query(sinceId, limit, level, search);
+            return Ok(DataResult<LiveLogsResponseDto>.Ok(data));
+        }
+
+        [HttpGet("logs/files")]
+        public IActionResult GetLogFiles()
+        {
+            var files = _logArchiveService.ListFiles();
+            return Ok(DataResult<IReadOnlyList<LogFileInfoDto>>.Ok(files));
+        }
+
+        [HttpGet("logs/files/{fileName}")]
+        public async Task<IActionResult> ReadLogFile(
+            [FromRoute] string fileName,
+            [FromQuery] int limit = 200,
+            [FromQuery] string? level = null,
+            [FromQuery] string? search = null,
+            CancellationToken cancellationToken = default)
+        {
+            var content = await _logArchiveService.ReadFileAsync(fileName, limit, level, search, cancellationToken);
+            if (content == null)
+            {
+                return NotFound(Result.Fail("Log dosyası bulunamadı veya geçersiz dosya adı.", 404));
+            }
+            return Ok(DataResult<LogFileContentResponseDto>.Ok(content));
+        }
+
+        [HttpGet("logs/files/{fileName}/download")]
+        public IActionResult DownloadLogFile([FromRoute] string fileName)
+        {
+            var stream = _logArchiveService.OpenForDownload(fileName);
+            if (stream == null)
+            {
+                return NotFound(Result.Fail("Log dosyası bulunamadı veya geçersiz dosya adı.", 404));
+            }
+            return File(stream, "application/x-ndjson", fileName);
         }
     }
 }

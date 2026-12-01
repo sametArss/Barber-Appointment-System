@@ -69,3 +69,93 @@ export interface SaveSubscriptionPlanRequest {
   hasAdvancedReporting: boolean;
   isActive: boolean;
 }
+
+export interface SuperAdminBranchStats {
+  id: string;
+  name: string;
+  city: string;
+  district: string;
+  address: string;
+  isActive: boolean;
+  createdAt: string;
+  staffCount: number;
+  serviceCount: number;
+  totalAppointments: number;
+  completedAppointments: number;
+  pendingAppointments: number;
+  confirmedAppointments: number;
+  cancelledAppointments: number;
+  noShowAppointments: number;
+  totalRevenue: number;
+  averageRating: number;
+  reviewCount: number;
+}
+
+export interface SuperAdminBusinessDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  email: string | null;
+  phoneNumber: string;
+  websiteUrl: string | null;
+  logoUrl: string | null;
+  isActive: boolean;
+  createdAt: string;
+  ownerName: string | null;
+  ownerEmail: string | null;
+  ownerPhone: string | null;
+  activePlanName: string | null;
+  subscriptionEndDate: string | null;
+  totalBranches: number;
+  activeBranches: number;
+  totalStaff: number;
+  totalServices: number;
+  totalAppointments: number;
+  completedAppointments: number;
+  pendingAppointments: number;
+  confirmedAppointments: number;
+  cancelledAppointments: number;
+  noShowAppointments: number;
+  totalRevenue: number;
+  averageRating: number;
+  reviewCount: number;
+  branches: SuperAdminBranchStats[];
+}
+
+export interface SystemLogEntry {
+  id: number;
+  timestamp: string;
+  level: string;
+  message: string;
+  sourceContext: string | null;
+  exception: string | null;
+  requestMethod: string | null;
+  requestPath: string | null;
+  statusCode: number | null;
+  elapsedMs: number | null;
+  userEmail: string | null;
+  tenantId: string | null;
+  traceId: string | null;
+}
+
+export interface LiveLogsResponse {
+  lastId: number;
+  bufferCapacity: number;
+  totalBuffered: number;
+  items: SystemLogEntry[];
+}
+
+export interface LogFileInfo {
+  fileName: string;
+  sizeBytes: number;
+  sizeMb: number;
+  lastModified: string;
+  isToday: boolean;
+}
+
+export interface LogFileContentResponse {
+  fileName: string;
+  sizeBytes: number;
+  returnedCount: number;
+  items: SystemLogEntry[];
+}

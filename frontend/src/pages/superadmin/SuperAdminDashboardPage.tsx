@@ -205,9 +205,12 @@ export const SuperAdminDashboardPage: React.FC = () => {
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="truncate font-semibold text-slate-900 dark:text-white">
+                        <Link
+                          to={`/superadmin/businesses/${biz.id}`}
+                          className="truncate font-semibold text-slate-900 transition hover:text-[#D97706] dark:text-white dark:hover:text-amber-400"
+                        >
                           {biz.name}
-                        </p>
+                        </Link>
                         <Badge variant={biz.isActive ? 'success' : 'danger'}>
                           {biz.isActive ? 'Aktif' : 'Askıda'}
                         </Badge>

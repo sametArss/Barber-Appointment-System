@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Building2, Power, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Building2, ChevronRight, Power, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge, Button, Card, CardContent, Skeleton } from '@/components/ui';
 import { formatCurrency, getApiErrorMessage } from '@/lib/utils';
@@ -133,9 +134,12 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-white">
+                      <Link
+                        to={`/superadmin/businesses/${biz.id}`}
+                        className="font-serif text-base font-semibold text-slate-900 transition hover:text-[#D97706] dark:text-white dark:hover:text-amber-400"
+                      >
                         {biz.name}
-                      </h3>
+                      </Link>
                       <Badge variant={biz.isActive ? 'success' : 'danger'}>
                         {biz.isActive ? 'Aktif' : 'Askıda'}
                       </Badge>
@@ -152,20 +156,30 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                   </div>
                 </div>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  isLoading={togglingId === biz.id}
-                  onClick={() => void handleToggle(biz)}
-                  className={
-                    biz.isActive
-                      ? 'gap-1.5 rounded-xl border-red-200 text-red-600 hover:bg-red-50 dark:border-red-500/30 dark:text-red-300'
-                      : 'gap-1.5 rounded-xl border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-300'
-                  }
-                >
-                  <Power className="h-3.5 w-3.5" />
-                  {biz.isActive ? 'Askıya Al' : 'Aktifleştir'}
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to={`/superadmin/businesses/${biz.id}`}
+                    className="inline-flex items-center gap-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-500/20 dark:text-amber-300"
+                  >
+                    Detay & Şubeler
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    isLoading={togglingId === biz.id}
+                    onClick={() => void handleToggle(biz)}
+                    className={
+                      biz.isActive
+                        ? 'gap-1.5 rounded-xl border-red-200 text-red-600 hover:bg-red-50 dark:border-red-500/30 dark:text-red-300'
+                        : 'gap-1.5 rounded-xl border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-300'
+                    }
+                  >
+                    <Power className="h-3.5 w-3.5" />
+                    {biz.isActive ? 'Askıya Al' : 'Aktifleştir'}
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}

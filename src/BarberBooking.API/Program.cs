@@ -1,5 +1,6 @@
 using BarberBooking.API.BackgroundServices;
 using BarberBooking.API.Filters;
+using BarberBooking.API.Logging;
 using BarberBooking.API.Middlewares;
 using BarberBooking.Business;
 using BarberBooking.DataAccess;
@@ -14,10 +15,43 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Scalar.AspNetCore;
+using Serilog;
+using Serilog.Events;
+using Serilog.Formatting.Compact;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Profesyonel Serilog Yapılandırması (Günlük + 100MB Rolling JSON + In-Memory Live Ring Buffer)
+var liveLogBuffer = new InMemoryLogBuffer();
+builder.Services.AddSingleton(liveLogBuffer);
+builder.Services.AddSingleton<LogArchiveService>();
+
+var logsDirectory = Path.Combine(builder.Environment.ContentRootPath, "logs");
+Directory.CreateDirectory(logsDirectory);
+
+builder.Host.UseSerilog((context, services, configuration) =>
+{
+    configuration
+        .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+        .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning)
+        .MinimumLevel.Override("System.Net.Http.HttpClient", LogEventLevel.Warning)
+        .Enrich.FromLogContext()
+        .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
+        .WriteTo.File(
+            formatter: new RenderedCompactJsonFormatter(),
+            path: Path.Combine(logsDirectory, "barber-.json"),
+            rollingInterval: RollingInterval.Day,
+            fileSizeLimitBytes: 100L * 1024 * 1024, // 100 MB
+            rollOnFileSizeLimit: true,
+            retainedFileCountLimit: 30,
+            shared: true,
+            flushToDiskInterval: TimeSpan.FromSeconds(2))
+        .WriteTo.Sink(new InMemoryLogSink(liveLogBuffer));
+});
 
 // DataAccess & Business Kayıtları
 builder.Services.AddDataAccess(builder.Configuration);
@@ -157,6 +191,30 @@ app.UseCors("AllowFrontend");
 app.UseRateLimiter();
 // Middlewares
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseSerilogRequestLogging(options =>
+{
+    options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} -> {StatusCode} ({Elapsed:0.0} ms)";
+    options.GetLevel = (httpContext, elapsed, ex) =>
+    {
+        var path = httpContext.Request.Path.Value ?? string.Empty;
+        if (path.StartsWith("/api/superadmin/logs/live", StringComparison.OrdinalIgnoreCase) ||
+            path.Equals("/health", StringComparison.OrdinalIgnoreCase))
+        {
+            return LogEventLevel.Verbose;
+        }
+        if (ex != null || httpContext.Response.StatusCode >= 500) return LogEventLevel.Error;
+        if (httpContext.Response.StatusCode >= 400) return LogEventLevel.Warning;
+        return LogEventLevel.Information;
+    };
+    options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+    {
+        var email = httpContext.User?.FindFirstValue(ClaimTypes.Email);
+        var tenantId = httpContext.User?.FindFirstValue("BusinessId");
+        if (!string.IsNullOrEmpty(email)) diagnosticContext.Set("UserEmail", email);
+        if (!string.IsNullOrEmpty(tenantId)) diagnosticContext.Set("TenantId", tenantId);
+        diagnosticContext.Set("TraceId", httpContext.TraceIdentifier);
+    };
+});
 app.UseExceptionHandler();
 
 // Authentication her zaman Authorization'dan önce gelmeli

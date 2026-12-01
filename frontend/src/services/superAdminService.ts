@@ -1,8 +1,12 @@
 import apiClient from '@/lib/axios';
 import type { DataResult, Result } from '@/types/api';
 import type {
+  LiveLogsResponse,
+  LogFileContentResponse,
+  LogFileInfo,
   PlatformOverview,
   SaveSubscriptionPlanRequest,
+  SuperAdminBusinessDetail,
   SuperAdminBusinessItem,
   SuperAdminPlanItem,
   SuperAdminUserItem,
@@ -23,6 +27,13 @@ export const superAdminService = {
     const { data } = await apiClient.get<DataResult<SuperAdminBusinessItem[]>>(
       '/api/superadmin/businesses',
       { params },
+    );
+    return data;
+  },
+
+  async getBusinessDetail(businessId: string): Promise<DataResult<SuperAdminBusinessDetail>> {
+    const { data } = await apiClient.get<DataResult<SuperAdminBusinessDetail>>(
+      `/api/superadmin/businesses/${businessId}`,
     );
     return data;
   },
@@ -79,6 +90,42 @@ export const superAdminService = {
     const { data } = await apiClient.put<DataResult<SuperAdminPlanItem>>(
       `/api/superadmin/plans/${planId}`,
       payload,
+    );
+    return data;
+  },
+
+  async getLiveLogs(params?: {
+    sinceId?: number;
+    limit?: number;
+    level?: string;
+    search?: string;
+  }): Promise<DataResult<LiveLogsResponse>> {
+    const { data } = await apiClient.get<DataResult<LiveLogsResponse>>('/api/superadmin/logs/live', {
+      params,
+    });
+    return data;
+  },
+
+  async getLogFiles(): Promise<DataResult<LogFileInfo[]>> {
+    const { data } = await apiClient.get<DataResult<LogFileInfo[]>>('/api/superadmin/logs/files');
+    return data;
+  },
+
+  async readLogFile(
+    fileName: string,
+    params?: { limit?: number; level?: string; search?: string },
+  ): Promise<DataResult<LogFileContentResponse>> {
+    const { data } = await apiClient.get<DataResult<LogFileContentResponse>>(
+      `/api/superadmin/logs/files/${encodeURIComponent(fileName)}`,
+      { params },
+    );
+    return data;
+  },
+
+  async downloadLogFile(fileName: string): Promise<Blob> {
+    const { data } = await apiClient.get<Blob>(
+      `/api/superadmin/logs/files/${encodeURIComponent(fileName)}/download`,
+      { responseType: 'blob' },
     );
     return data;
   },

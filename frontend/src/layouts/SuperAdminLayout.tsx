@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   ShieldCheck,
+  Terminal,
   Users,
   X,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ const superAdminNavItems = [
   { to: '/superadmin/businesses', label: 'İşletmeler', icon: Building2 },
   { to: '/superadmin/users', label: 'Kullanıcılar', icon: Users },
   { to: '/superadmin/plans', label: 'Abonelik Paketleri', icon: CreditCard },
+  { to: '/superadmin/logs', label: 'Sistem Logları', icon: Terminal },
 ];
 
 export const SuperAdminLayout: React.FC = () => {

@@ -92,6 +92,11 @@ const SuperAdminBusinessesPage = lazy(() =>
     default: m.SuperAdminBusinessesPage,
   })),
 );
+const SuperAdminBusinessDetailPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminBusinessDetailPage').then((m) => ({
+    default: m.SuperAdminBusinessDetailPage,
+  })),
+);
 const SuperAdminUsersPage = lazy(() =>
   import('@/pages/superadmin/SuperAdminUsersPage').then((m) => ({
     default: m.SuperAdminUsersPage,
@@ -100,6 +105,11 @@ const SuperAdminUsersPage = lazy(() =>
 const SuperAdminPlansPage = lazy(() =>
   import('@/pages/superadmin/SuperAdminPlansPage').then((m) => ({
     default: m.SuperAdminPlansPage,
+  })),
+);
+const SuperAdminLogsPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminLogsPage').then((m) => ({
+    default: m.SuperAdminLogsPage,
   })),
 );
 const EmployeeSchedulePage = lazy(() =>
@@ -192,8 +202,10 @@ export function App() {
                   <Route index element={<Navigate to="/superadmin/dashboard" replace />} />
                   <Route path="dashboard" element={<SuperAdminDashboardPage />} />
                   <Route path="businesses" element={<SuperAdminBusinessesPage />} />
+                  <Route path="businesses/:businessId" element={<SuperAdminBusinessDetailPage />} />
                   <Route path="users" element={<SuperAdminUsersPage />} />
                   <Route path="plans" element={<SuperAdminPlansPage />} />
+                  <Route path="logs" element={<SuperAdminLogsPage />} />
                 </Route>
               </Route>
             </Route>

@@ -4,6 +4,7 @@ using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Common;
 using BarberBooking.Entities.Identity;
 using BarberBooking.Entities.Reviews;
+using BarberBooking.Entities.Services;
 using BarberBooking.Entities.Subscriptions;
 using BarberBooking.Shared.DTOs.SuperAdmin;
 using BarberBooking.Shared.Results;
@@ -190,6 +191,198 @@ namespace BarberBooking.Business.Services
             }).ToList();
 
             return DataResult<IReadOnlyList<SuperAdminBusinessItemDto>>.Ok(result);
+        }
+
+        public async Task<IDataResult<SuperAdminBusinessDetailDto>> GetBusinessDetailAsync(Guid businessId, CancellationToken cancellationToken = default)
+        {
+            var now = DateTimeOffset.UtcNow;
+
+            var business = await _unitOfWork.Repository<BusinessEntity>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(b => b.Id == businessId)
+                .Select(b => new
+                {
+                    b.Id,
+                    b.Name,
+                    b.Description,
+                    b.Email,
+                    b.PhoneNumber,
+                    b.WebsiteUrl,
+                    b.LogoUrl,
+                    b.IsActive,
+                    b.CreatedAt
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (business == null)
+            {
+                return DataResult<SuperAdminBusinessDetailDto>.Fail("İşletme bulunamadı.", 404);
+            }
+
+            // İşletme sahibi bilgisi (BusinessOwner rolüne sahip veya ilk üye)
+            var owner = await _unitOfWork.Repository<BusinessMember>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(bm => bm.BusinessId == businessId && bm.IsActive)
+                .OrderByDescending(bm => bm.User.UserRoles.Any(ur => ur.Role.Name == "BusinessOwner"))
+                .ThenBy(bm => bm.CreatedAt)
+                .Select(bm => new
+                {
+                    FullName = (bm.User.FirstName + " " + bm.User.LastName).Trim(),
+                    bm.User.Email,
+                    bm.User.PhoneNumber
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            // Aktif abonelik
+            var activeSub = await _unitOfWork.Repository<BusinessSubscription>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(s => s.BusinessId == businessId &&
+                            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) &&
+                            s.EndDate > now)
+                .OrderByDescending(s => s.EndDate)
+                .Select(s => new { PlanName = s.Plan.Name, s.EndDate })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            // Şubeler
+            var branches = await _unitOfWork.Repository<Branch>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(br => br.BusinessId == businessId)
+                .OrderByDescending(br => br.IsActive)
+                .ThenBy(br => br.Name)
+                .Select(br => new
+                {
+                    br.Id,
+                    br.Name,
+                    br.City,
+                    br.District,
+                    br.Address,
+                    br.IsActive,
+                    br.CreatedAt
+                })
+                .ToListAsync(cancellationToken);
+
+            var branchIds = branches.Select(b => b.Id).ToList();
+
+            // Şube bazlı personel sayısı
+            var staffByBranch = branchIds.Count == 0
+                ? new Dictionary<Guid, int>()
+                : await _unitOfWork.Repository<StaffBranchAssignment>().QueryAsNoTracking()
+                    .IgnoreQueryFilters()
+                    .Where(sba => branchIds.Contains(sba.BranchId) && sba.StaffProfile.BusinessMember.IsActive)
+                    .GroupBy(sba => sba.BranchId)
+                    .Select(g => new { BranchId = g.Key, Count = g.Count() })
+                    .ToDictionaryAsync(x => x.BranchId, x => x.Count, cancellationToken);
+
+            var totalStaff = await _unitOfWork.Repository<StaffProfile>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .CountAsync(sp => sp.BusinessMember.BusinessId == businessId && sp.BusinessMember.IsActive, cancellationToken);
+
+            // Şube bazlı hizmet sayısı ve toplam hizmet sayısı
+            var totalServices = await _unitOfWork.Repository<Service>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .CountAsync(s => s.BusinessId == businessId && s.IsActive, cancellationToken);
+
+            var servicesByBranch = branchIds.Count == 0
+                ? new Dictionary<Guid, int>()
+                : await _unitOfWork.Repository<BranchService>().QueryAsNoTracking()
+                    .IgnoreQueryFilters()
+                    .Where(bs => branchIds.Contains(bs.BranchId) && bs.IsActive)
+                    .GroupBy(bs => bs.BranchId)
+                    .Select(g => new { BranchId = g.Key, Count = g.Count() })
+                    .ToDictionaryAsync(x => x.BranchId, x => x.Count, cancellationToken);
+
+            // Şube + durum bazlı randevu istatistikleri (tek SQL sorgusu)
+            var apptStats = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(a => a.BusinessId == businessId)
+                .GroupBy(a => new { a.BranchId, a.Status })
+                .Select(g => new
+                {
+                    g.Key.BranchId,
+                    g.Key.Status,
+                    Count = g.Count(),
+                    Revenue = g.Sum(x => x.PriceSnapshot)
+                })
+                .ToListAsync(cancellationToken);
+
+            // Şube bazlı yorum / puan istatistikleri (tek SQL sorgusu)
+            var reviewStatsByBranch = await _unitOfWork.Repository<Review>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(r => r.BusinessId == businessId)
+                .GroupBy(r => r.Appointment.BranchId)
+                .Select(g => new
+                {
+                    BranchId = g.Key,
+                    Count = g.Count(),
+                    SumRating = g.Sum(r => r.Rating),
+                    AvgRating = g.Average(r => (double)r.Rating)
+                })
+                .ToDictionaryAsync(x => x.BranchId, cancellationToken);
+
+            var branchDtos = branches.Select(br =>
+            {
+                var brAppts = apptStats.Where(x => x.BranchId == br.Id).ToList();
+                reviewStatsByBranch.TryGetValue(br.Id, out var brReview);
+
+                return new SuperAdminBranchStatsDto
+                {
+                    Id = br.Id,
+                    Name = br.Name,
+                    City = br.City,
+                    District = br.District,
+                    Address = br.Address,
+                    IsActive = br.IsActive,
+                    CreatedAt = br.CreatedAt,
+                    StaffCount = staffByBranch.TryGetValue(br.Id, out var sc) ? sc : 0,
+                    ServiceCount = servicesByBranch.TryGetValue(br.Id, out var svc) ? svc : totalServices,
+                    TotalAppointments = brAppts.Sum(x => x.Count),
+                    CompletedAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.Count ?? 0,
+                    PendingAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Pending)?.Count ?? 0,
+                    ConfirmedAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Confirmed)?.Count ?? 0,
+                    CancelledAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Cancelled)?.Count ?? 0,
+                    NoShowAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.NoShow)?.Count ?? 0,
+                    TotalRevenue = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.Revenue ?? 0m,
+                    AverageRating = brReview != null ? Math.Round(brReview.AvgRating, 1) : 0.0,
+                    ReviewCount = brReview?.Count ?? 0
+                };
+            }).ToList();
+
+            var totalReviews = reviewStatsByBranch.Values.Sum(x => x.Count);
+            var totalRatingSum = reviewStatsByBranch.Values.Sum(x => x.SumRating);
+
+            var detail = new SuperAdminBusinessDetailDto
+            {
+                Id = business.Id,
+                Name = business.Name,
+                Description = business.Description,
+                Email = business.Email,
+                PhoneNumber = business.PhoneNumber,
+                WebsiteUrl = business.WebsiteUrl,
+                LogoUrl = business.LogoUrl,
+                IsActive = business.IsActive,
+                CreatedAt = business.CreatedAt,
+                OwnerName = owner?.FullName,
+                OwnerEmail = owner?.Email,
+                OwnerPhone = owner?.PhoneNumber,
+                ActivePlanName = activeSub?.PlanName,
+                SubscriptionEndDate = activeSub?.EndDate,
+                TotalBranches = branches.Count,
+                ActiveBranches = branches.Count(b => b.IsActive),
+                TotalStaff = totalStaff,
+                TotalServices = totalServices,
+                TotalAppointments = apptStats.Sum(x => x.Count),
+                CompletedAppointments = apptStats.Where(x => x.Status == AppointmentStatus.Completed).Sum(x => x.Count),
+                PendingAppointments = apptStats.Where(x => x.Status == AppointmentStatus.Pending).Sum(x => x.Count),
+                ConfirmedAppointments = apptStats.Where(x => x.Status == AppointmentStatus.Confirmed).Sum(x => x.Count),
+                CancelledAppointments = apptStats.Where(x => x.Status == AppointmentStatus.Cancelled).Sum(x => x.Count),
+                NoShowAppointments = apptStats.Where(x => x.Status == AppointmentStatus.NoShow).Sum(x => x.Count),
+                TotalRevenue = apptStats.Where(x => x.Status == AppointmentStatus.Completed).Sum(x => x.Revenue),
+                ReviewCount = totalReviews,
+                AverageRating = totalReviews > 0 ? Math.Round((double)totalRatingSum / totalReviews, 1) : 0.0,
+                Branches = branchDtos
+            };
+
+            return DataResult<SuperAdminBusinessDetailDto>.Ok(detail);
         }
 
         public async Task<IResult> ToggleBusinessStatusAsync(Guid businessId, CancellationToken cancellationToken = default)
