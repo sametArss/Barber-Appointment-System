@@ -5,6 +5,7 @@ import { RoleGuard } from '@/components/auth/RoleGuard';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { CustomerLayout } from '@/layouts/CustomerLayout';
+import { SuperAdminLayout } from '@/layouts/SuperAdminLayout';
 import { useAuthStore } from '@/store/useAuthStore';
 
 // Lazy-loaded pages for route-level code splitting
@@ -79,6 +80,26 @@ const EmployeeWorkplacesPage = lazy(() =>
 const EmployeeAppointmentsPage = lazy(() =>
   import('@/pages/employee/EmployeeAppointmentsPage').then((m) => ({
     default: m.EmployeeAppointmentsPage,
+  })),
+);
+const SuperAdminDashboardPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminDashboardPage').then((m) => ({
+    default: m.SuperAdminDashboardPage,
+  })),
+);
+const SuperAdminBusinessesPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminBusinessesPage').then((m) => ({
+    default: m.SuperAdminBusinessesPage,
+  })),
+);
+const SuperAdminUsersPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminUsersPage').then((m) => ({
+    default: m.SuperAdminUsersPage,
+  })),
+);
+const SuperAdminPlansPage = lazy(() =>
+  import('@/pages/superadmin/SuperAdminPlansPage').then((m) => ({
+    default: m.SuperAdminPlansPage,
   })),
 );
 const EmployeeSchedulePage = lazy(() =>
@@ -164,7 +185,20 @@ export function App() {
             </Route>
           </Route>
 
-          {/* Fallback */}
+            {/* SuperAdmin Platform Portal Routes */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<RoleGuard allowedRoles={['SystemAdmin']} />}>
+                <Route path="/superadmin" element={<SuperAdminLayout />}>
+                  <Route index element={<Navigate to="/superadmin/dashboard" replace />} />
+                  <Route path="dashboard" element={<SuperAdminDashboardPage />} />
+                  <Route path="businesses" element={<SuperAdminBusinessesPage />} />
+                  <Route path="users" element={<SuperAdminUsersPage />} />
+                  <Route path="plans" element={<SuperAdminPlansPage />} />
+                </Route>
+              </Route>
+            </Route>
+
+            {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>

@@ -39,8 +39,29 @@ namespace BarberBooking.DataAccess.Seed
             // Şifre: 123456 (PasswordHasher formatı: SaltBase64.HashBase64 - PBKDF2 SHA512 100.000 iterasyon)
             const string defaultPasswordHash = "u9c4vYqT3f8L1xXz0wKmJQ==.R2DCgtTdKQYdsd0/y0xH/v+aWi+Mo7Ic8h5P/ZZdm58=";
 
-            // Eğer zaten kullanıcı varsa devam etme (ancak seed personelinin hizmet atamalarını kontrol et)
-            if (await context.Users.AnyAsync())
+            // Development ortamında varsayılan SystemAdmin hesabını idempotent olarak garanti et
+            const string superAdminEmailNormalized = "ADMIN@BARBERBOOKING.COM";
+            if (!await context.Users.AnyAsync(u => u.NormalizedEmail == superAdminEmailNormalized))
+            {
+                var sysAdminRole = await context.Roles.FirstAsync(r => r.Name == "SystemAdmin");
+                var sysAdminUser = new User
+                {
+                    Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"),
+                    FirstName = "Sistem",
+                    LastName = "Yöneticisi",
+                    Email = "admin@barberbooking.com",
+                    NormalizedEmail = superAdminEmailNormalized,
+                    PhoneNumber = "05550000001",
+                    PasswordHash = defaultPasswordHash,
+                    IsActive = true
+                };
+                await context.Users.AddAsync(sysAdminUser);
+                await context.UserRoles.AddAsync(new UserRole { UserId = sysAdminUser.Id, RoleId = sysAdminRole.Id });
+                await context.SaveChangesAsync();
+            }
+
+            // Eğer zaten diğer demo kullanıcıları varsa devam etme (ancak seed personelinin hizmet atamalarını kontrol et)
+            if (await context.Users.AnyAsync(u => u.NormalizedEmail != superAdminEmailNormalized))
             {
                 var seededStaffId = Guid.Parse("40000000-0000-0000-0000-000000000001");
                 var seededBranchId = Guid.Parse("20000000-0000-0000-0000-000000000001");

@@ -64,6 +64,7 @@ export const LoginPage: React.FC = () => {
       toast.success(`Hoş geldiniz, ${response.data.fullName}`);
 
       const roles = response.data.roles || [];
+      const isSystemAdmin = roles.includes('SystemAdmin');
       const isBusinessUser = roles.some((r) =>
         ['BusinessOwner', 'BusinessManager', 'Employee'].includes(r),
       );
@@ -71,7 +72,13 @@ export const LoginPage: React.FC = () => {
       const fromPath = state?.from?.pathname;
       let targetRoute: string;
 
-      if (isBusinessUser) {
+      if (isSystemAdmin) {
+        if (fromPath && fromPath.startsWith('/superadmin')) {
+          targetRoute = fromPath;
+        } else {
+          targetRoute = '/superadmin/dashboard';
+        }
+      } else if (isBusinessUser) {
         if (fromPath && (fromPath.startsWith('/admin') || fromPath.startsWith('/branch'))) {
           targetRoute = fromPath;
         } else {
@@ -231,7 +238,7 @@ export const LoginPage: React.FC = () => {
               </div>
 
               {/* Pill-Shaped Outlined Demo Buttons */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -239,9 +246,9 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-4 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
                 >
-                  Müşteri Hesabı
+                  Müşteri
                 </button>
                 <button
                   type="button"
@@ -250,9 +257,20 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-4 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
                 >
                   Salon Sahibi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('admin@barberbooking.com');
+                    setPassword('123456');
+                    setErrors({});
+                  }}
+                  className="h-10 cursor-pointer rounded-full border border-amber-500/40 bg-amber-50/70 px-3 text-xs font-semibold text-amber-800 transition-all hover:border-amber-500 hover:bg-amber-100/70 dark:border-amber-400/40 dark:bg-amber-500/10 dark:text-amber-300"
+                >
+                  SuperAdmin
                 </button>
               </div>
             </>
