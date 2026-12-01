@@ -15,6 +15,13 @@ namespace BarberBooking.Business.Services
 {
     public class SuperAdminManager : ISuperAdminService
     {
+        private static readonly TimeSpan TurkeyOffset = TimeSpan.FromHours(3);
+        private static readonly string[] TurkishMonthLabels =
+        {
+            "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+            "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"
+        };
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
 
@@ -24,9 +31,15 @@ namespace BarberBooking.Business.Services
             _tenantService = tenantService;
         }
 
-        public async Task<IDataResult<PlatformOverviewDto>> GetPlatformOverviewAsync(CancellationToken cancellationToken = default)
+        public async Task<IDataResult<PlatformOverviewDto>> GetPlatformOverviewAsync(int? year = null, CancellationToken cancellationToken = default)
         {
             var now = DateTimeOffset.UtcNow;
+            var trNow = now.ToOffset(TurkeyOffset);
+            var selectedYear = Math.Clamp(year ?? trNow.Year, 2020, 2100);
+
+            var currentMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var nextMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(1).ToUniversalTime();
+            var prevMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(-1).ToUniversalTime();
 
             var bizQuery = _unitOfWork.Repository<BusinessEntity>().QueryAsNoTracking().IgnoreQueryFilters();
             var branchQuery = _unitOfWork.Repository<Branch>().QueryAsNoTracking().IgnoreQueryFilters();
@@ -52,6 +65,18 @@ namespace BarberBooking.Business.Services
                 })
                 .ToListAsync(cancellationToken);
 
+            var currentMonthRevenue = await apptQuery
+                .Where(a => a.Status == AppointmentStatus.Completed &&
+                            a.StartAt >= currentMonthStartUtc && a.StartAt < nextMonthStartUtc)
+                .SumAsync(a => (decimal?)a.PriceSnapshot, cancellationToken) ?? 0m;
+
+            var prevMonthRevenue = await apptQuery
+                .Where(a => a.Status == AppointmentStatus.Completed &&
+                            a.StartAt >= prevMonthStartUtc && a.StartAt < currentMonthStartUtc)
+                .SumAsync(a => (decimal?)a.PriceSnapshot, cancellationToken) ?? 0m;
+
+            var monthlyPoints = await BuildYearlyMonthlyRevenueAsync(apptQuery, selectedYear, cancellationToken);
+
             var activeSubscriptions = await subQuery.CountAsync(
                 s => (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) && s.EndDate > now,
                 cancellationToken);
@@ -75,6 +100,12 @@ namespace BarberBooking.Business.Services
                 CompletedAppointments = apptStats.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.Count ?? 0,
                 PendingAppointments = apptStats.FirstOrDefault(x => x.Status == AppointmentStatus.Pending)?.Count ?? 0,
                 TotalPlatformRevenue = apptStats.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.Revenue ?? 0m,
+                CurrentMonthRevenue = currentMonthRevenue,
+                PreviousMonthRevenue = prevMonthRevenue,
+                MonthlyRevenueChangePercent = CalculateChangePercent(currentMonthRevenue, prevMonthRevenue),
+                SelectedYear = selectedYear,
+                SelectedYearRevenue = monthlyPoints.Sum(m => m.Revenue),
+                MonthlyRevenue = monthlyPoints,
                 ActiveSubscriptions = activeSubscriptions,
                 TotalReviews = reviewStats?.Count ?? 0,
                 AveragePlatformRating = reviewStats != null ? Math.Round(reviewStats.Avg, 1) : 0.0,
@@ -145,6 +176,10 @@ namespace BarberBooking.Business.Services
                 .Select(g => new { BusinessId = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.BusinessId, x => x.Count, cancellationToken);
 
+            var trNow = now.ToOffset(TurkeyOffset);
+            var currentMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var nextMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(1).ToUniversalTime();
+
             var apptStats = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking().IgnoreQueryFilters()
                 .Where(a => bizIds.Contains(a.BusinessId))
                 .GroupBy(a => a.BusinessId)
@@ -152,7 +187,11 @@ namespace BarberBooking.Business.Services
                 {
                     BusinessId = g.Key,
                     TotalAppointments = g.Count(),
-                    TotalRevenue = g.Where(x => x.Status == AppointmentStatus.Completed).Sum(x => x.PriceSnapshot)
+                    TotalRevenue = g.Where(x => x.Status == AppointmentStatus.Completed).Sum(x => x.PriceSnapshot),
+                    CurrentMonthRevenue = g.Where(x => x.Status == AppointmentStatus.Completed &&
+                                                       x.StartAt >= currentMonthStartUtc &&
+                                                       x.StartAt < nextMonthStartUtc)
+                                           .Sum(x => x.PriceSnapshot)
                 })
                 .ToDictionaryAsync(x => x.BusinessId, cancellationToken);
 
@@ -185,6 +224,7 @@ namespace BarberBooking.Business.Services
                     StaffCount = staffCounts.TryGetValue(b.Id, out var sc) ? sc : 0,
                     TotalAppointments = aStat?.TotalAppointments ?? 0,
                     TotalRevenue = aStat?.TotalRevenue ?? 0m,
+                    CurrentMonthRevenue = aStat?.CurrentMonthRevenue ?? 0m,
                     ActivePlanName = sub?.PlanName,
                     SubscriptionEndDate = sub?.EndDate
                 };
@@ -193,9 +233,14 @@ namespace BarberBooking.Business.Services
             return DataResult<IReadOnlyList<SuperAdminBusinessItemDto>>.Ok(result);
         }
 
-        public async Task<IDataResult<SuperAdminBusinessDetailDto>> GetBusinessDetailAsync(Guid businessId, CancellationToken cancellationToken = default)
+        public async Task<IDataResult<SuperAdminBusinessDetailDto>> GetBusinessDetailAsync(Guid businessId, int? year = null, CancellationToken cancellationToken = default)
         {
             var now = DateTimeOffset.UtcNow;
+            var trNow = now.ToOffset(TurkeyOffset);
+            var selectedYear = Math.Clamp(year ?? trNow.Year, 2020, 2100);
+            var currentMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var nextMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(1).ToUniversalTime();
+            var prevMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(-1).ToUniversalTime();
 
             var business = await _unitOfWork.Repository<BusinessEntity>().QueryAsNoTracking()
                 .IgnoreQueryFilters()
@@ -292,18 +337,33 @@ namespace BarberBooking.Business.Services
                     .ToDictionaryAsync(x => x.BranchId, x => x.Count, cancellationToken);
 
             // Şube + durum bazlı randevu istatistikleri (tek SQL sorgusu)
-            var apptStats = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+            var bizApptQuery = _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
                 .IgnoreQueryFilters()
-                .Where(a => a.BusinessId == businessId)
+                .Where(a => a.BusinessId == businessId);
+
+            var apptStats = await bizApptQuery
                 .GroupBy(a => new { a.BranchId, a.Status })
                 .Select(g => new
                 {
                     g.Key.BranchId,
                     g.Key.Status,
                     Count = g.Count(),
-                    Revenue = g.Sum(x => x.PriceSnapshot)
+                    Revenue = g.Sum(x => x.PriceSnapshot),
+                    CurrentMonthRevenue = g.Where(x => x.StartAt >= currentMonthStartUtc && x.StartAt < nextMonthStartUtc)
+                                           .Sum(x => x.PriceSnapshot)
                 })
                 .ToListAsync(cancellationToken);
+
+            var currentMonthRevenue = apptStats
+                .Where(x => x.Status == AppointmentStatus.Completed)
+                .Sum(x => x.CurrentMonthRevenue);
+
+            var prevMonthRevenue = await bizApptQuery
+                .Where(a => a.Status == AppointmentStatus.Completed &&
+                            a.StartAt >= prevMonthStartUtc && a.StartAt < currentMonthStartUtc)
+                .SumAsync(a => (decimal?)a.PriceSnapshot, cancellationToken) ?? 0m;
+
+            var monthlyPoints = await BuildYearlyMonthlyRevenueAsync(bizApptQuery, selectedYear, cancellationToken);
 
             // Şube bazlı yorum / puan istatistikleri (tek SQL sorgusu)
             var reviewStatsByBranch = await _unitOfWork.Repository<Review>().QueryAsNoTracking()
@@ -342,6 +402,7 @@ namespace BarberBooking.Business.Services
                     CancelledAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Cancelled)?.Count ?? 0,
                     NoShowAppointments = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.NoShow)?.Count ?? 0,
                     TotalRevenue = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.Revenue ?? 0m,
+                    CurrentMonthRevenue = brAppts.FirstOrDefault(x => x.Status == AppointmentStatus.Completed)?.CurrentMonthRevenue ?? 0m,
                     AverageRating = brReview != null ? Math.Round(brReview.AvgRating, 1) : 0.0,
                     ReviewCount = brReview?.Count ?? 0
                 };
@@ -377,6 +438,12 @@ namespace BarberBooking.Business.Services
                 CancelledAppointments = apptStats.Where(x => x.Status == AppointmentStatus.Cancelled).Sum(x => x.Count),
                 NoShowAppointments = apptStats.Where(x => x.Status == AppointmentStatus.NoShow).Sum(x => x.Count),
                 TotalRevenue = apptStats.Where(x => x.Status == AppointmentStatus.Completed).Sum(x => x.Revenue),
+                CurrentMonthRevenue = currentMonthRevenue,
+                PreviousMonthRevenue = prevMonthRevenue,
+                MonthlyRevenueChangePercent = CalculateChangePercent(currentMonthRevenue, prevMonthRevenue),
+                SelectedYear = selectedYear,
+                SelectedYearRevenue = monthlyPoints.Sum(m => m.Revenue),
+                MonthlyRevenue = monthlyPoints,
                 ReviewCount = totalReviews,
                 AverageRating = totalReviews > 0 ? Math.Round((double)totalRatingSum / totalReviews, 1) : 0.0,
                 Branches = branchDtos
@@ -657,5 +724,49 @@ namespace BarberBooking.Business.Services
             IsActive = p.IsActive,
             ActiveSubscriberCount = activeCount
         };
+
+        private static double? CalculateChangePercent(decimal current, decimal previous)
+        {
+            if (previous <= 0m) return current > 0m ? 100.0 : 0.0;
+            return Math.Round((double)((current - previous) / previous * 100m), 1);
+        }
+
+        private static async Task<List<MonthlyRevenuePointDto>> BuildYearlyMonthlyRevenueAsync(
+            IQueryable<Appointment> baseQuery,
+            int year,
+            CancellationToken cancellationToken)
+        {
+            var yearStartUtc = new DateTimeOffset(year, 1, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var yearEndUtc = new DateTimeOffset(year + 1, 1, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+
+            // SQL tarafında Türkiye (UTC+3) ay bazlı toplama (en fazla 12 satır döner)
+            var grouped = await baseQuery
+                .Where(a => a.Status == AppointmentStatus.Completed &&
+                            a.StartAt >= yearStartUtc && a.StartAt < yearEndUtc)
+                .GroupBy(a => a.StartAt.AddHours(3).Month)
+                .Select(g => new
+                {
+                    Month = g.Key,
+                    Revenue = g.Sum(x => x.PriceSnapshot),
+                    Count = g.Count()
+                })
+                .ToDictionaryAsync(x => x.Month, cancellationToken);
+
+            var points = new List<MonthlyRevenuePointDto>(12);
+            for (var m = 1; m <= 12; m++)
+            {
+                grouped.TryGetValue(m, out var row);
+                points.Add(new MonthlyRevenuePointDto
+                {
+                    Year = year,
+                    Month = m,
+                    Label = TurkishMonthLabels[m - 1],
+                    Revenue = row?.Revenue ?? 0m,
+                    CompletedAppointments = row?.Count ?? 0
+                });
+            }
+
+            return points;
+        }
     }
 }

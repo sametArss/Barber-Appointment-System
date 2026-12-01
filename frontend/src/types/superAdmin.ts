@@ -1,3 +1,11 @@
+export interface MonthlyRevenuePoint {
+  year: number;
+  month: number;
+  label: string;
+  revenue: number;
+  completedAppointments: number;
+}
+
 export interface SuperAdminBusinessItem {
   id: string;
   name: string;
@@ -9,6 +17,7 @@ export interface SuperAdminBusinessItem {
   staffCount: number;
   totalAppointments: number;
   totalRevenue: number;
+  currentMonthRevenue: number;
   activePlanName: string | null;
   subscriptionEndDate: string | null;
 }
@@ -24,6 +33,12 @@ export interface PlatformOverview {
   completedAppointments: number;
   pendingAppointments: number;
   totalPlatformRevenue: number;
+  currentMonthRevenue: number;
+  previousMonthRevenue: number;
+  monthlyRevenueChangePercent: number | null;
+  selectedYear: number;
+  selectedYearRevenue: number;
+  monthlyRevenue: MonthlyRevenuePoint[];
   activeSubscriptions: number;
   totalReviews: number;
   averagePlatformRating: number;
@@ -87,6 +102,7 @@ export interface SuperAdminBranchStats {
   cancelledAppointments: number;
   noShowAppointments: number;
   totalRevenue: number;
+  currentMonthRevenue: number;
   averageRating: number;
   reviewCount: number;
 }
@@ -117,6 +133,12 @@ export interface SuperAdminBusinessDetail {
   cancelledAppointments: number;
   noShowAppointments: number;
   totalRevenue: number;
+  currentMonthRevenue: number;
+  previousMonthRevenue: number;
+  monthlyRevenueChangePercent: number | null;
+  selectedYear: number;
+  selectedYearRevenue: number;
+  monthlyRevenue: MonthlyRevenuePoint[];
   averageRating: number;
   reviewCount: number;
   branches: SuperAdminBranchStats[];

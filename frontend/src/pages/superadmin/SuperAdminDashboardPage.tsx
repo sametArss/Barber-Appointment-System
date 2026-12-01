@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
+import { MonthlyRevenueChart } from '@/components/superadmin/MonthlyRevenueChart';
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Skeleton } from '@/components/ui';
 import { formatCurrency, getApiErrorMessage } from '@/lib/utils';
 import { superAdminService } from '@/services/superAdminService';
@@ -19,12 +20,13 @@ import type { PlatformOverview } from '@/types/superAdmin';
 
 export const SuperAdminDashboardPage: React.FC = () => {
   const [overview, setOverview] = useState<PlatformOverview | null>(null);
+  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
   const [loading, setLoading] = useState(true);
 
-  const loadOverview = useCallback(async () => {
+  const loadOverview = useCallback(async (year: number) => {
     setLoading(true);
     try {
-      const res = await superAdminService.getOverview();
+      const res = await superAdminService.getOverview(year);
       if (res.success && res.data) {
         setOverview(res.data);
       } else {
@@ -38,8 +40,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    void loadOverview();
-  }, [loadOverview]);
+    void loadOverview(selectedYear);
+  }, [loadOverview, selectedYear]);
 
   return (
     <div className="space-y-8">
@@ -59,7 +61,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => void loadOverview()}
+          onClick={() => void loadOverview(selectedYear)}
           isLoading={loading}
           className="h-10 gap-2 rounded-xl"
         >
@@ -139,8 +141,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 <p className="mt-2 font-serif text-3xl font-bold text-slate-900 dark:text-white">
                   {formatCurrency(overview.totalPlatformRevenue)}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  {overview.completedAppointments} tamamlanan randevu
+                <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+                  Bu ay: <strong>{formatCurrency(overview.currentMonthRevenue)}</strong> •{' '}
+                  {overview.completedAppointments} tamamlanan
                 </p>
               </CardContent>
             </Card>
@@ -183,6 +186,18 @@ export const SuperAdminDashboardPage: React.FC = () => {
             </Card>
           </div>
 
+          <MonthlyRevenueChart
+            title="Platform 12 Aylık Ciro Dağılımı"
+            selectedYear={overview.selectedYear}
+            selectedYearRevenue={overview.selectedYearRevenue}
+            currentMonthRevenue={overview.currentMonthRevenue}
+            previousMonthRevenue={overview.previousMonthRevenue}
+            changePercent={overview.monthlyRevenueChangePercent}
+            points={overview.monthlyRevenue}
+            onYearChange={(yr) => setSelectedYear(yr)}
+            loading={loading}
+          />
+
           <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="font-serif text-lg">Son Katılan İşletmeler</CardTitle>
@@ -224,8 +239,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
                       <p className="text-sm font-bold text-slate-900 dark:text-white">
                         {formatCurrency(biz.totalRevenue)}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {biz.totalAppointments} randevu
+                      <p className="text-[11px] text-emerald-700 dark:text-emerald-400">
+                        Bu ay: {formatCurrency(biz.currentMonthRevenue)} • {biz.totalAppointments}{' '}
+                        randevu
                       </p>
                     </div>
                   </div>

@@ -19,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { MonthlyRevenueChart } from '@/components/superadmin/MonthlyRevenueChart';
 import { Badge, Button, Card, CardContent, Skeleton } from '@/components/ui';
 import { formatCurrency, getApiErrorMessage } from '@/lib/utils';
 import { superAdminService } from '@/services/superAdminService';
@@ -27,27 +28,31 @@ import type { SuperAdminBusinessDetail } from '@/types/superAdmin';
 export const SuperAdminBusinessDetailPage: React.FC = () => {
   const { businessId } = useParams<{ businessId: string }>();
   const [detail, setDetail] = useState<SuperAdminBusinessDetail | null>(null);
+  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
   const [loading, setLoading] = useState(true);
   const [toggling, setToggling] = useState(false);
 
-  const loadDetail = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
-    try {
-      const res = await superAdminService.getBusinessDetail(businessId);
-      if (res.success && res.data) {
-        setDetail(res.data);
+  const loadDetail = useCallback(
+    async (year: number) => {
+      if (!businessId) return;
+      setLoading(true);
+      try {
+        const res = await superAdminService.getBusinessDetail(businessId, year);
+        if (res.success && res.data) {
+          setDetail(res.data);
+        }
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'İşletme detayı yüklenemedi.'));
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      toast.error(getApiErrorMessage(error, 'İşletme detayı yüklenemedi.'));
-    } finally {
-      setLoading(false);
-    }
-  }, [businessId]);
+    },
+    [businessId],
+  );
 
   useEffect(() => {
-    void loadDetail();
-  }, [loadDetail]);
+    void loadDetail(selectedYear);
+  }, [loadDetail, selectedYear]);
 
   const handleToggleStatus = async () => {
     if (!detail) return;
@@ -294,10 +299,25 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
             <p className="mt-2 font-serif text-2xl font-bold text-slate-900 dark:text-white">
               {formatCurrency(detail.totalRevenue)}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">Tamamlanan randevular</p>
+            <p className="mt-0.5 text-[11px] text-emerald-700 dark:text-emerald-400">
+              Bu ay: <strong>{formatCurrency(detail.currentMonthRevenue)}</strong>
+            </p>
           </CardContent>
         </Card>
       </div>
+
+      {/* 12 Aylık Yıl Bazlı Ciro Grafiği */}
+      <MonthlyRevenueChart
+        title={`${detail.name} — 12 Aylık Ciro Dağılımı`}
+        selectedYear={detail.selectedYear}
+        selectedYearRevenue={detail.selectedYearRevenue}
+        currentMonthRevenue={detail.currentMonthRevenue}
+        previousMonthRevenue={detail.previousMonthRevenue}
+        changePercent={detail.monthlyRevenueChangePercent}
+        points={detail.monthlyRevenue}
+        onYearChange={(yr) => setSelectedYear(yr)}
+        loading={loading}
+      />
 
       {/* Şubeler Listesi */}
       <div className="space-y-3">
@@ -369,7 +389,10 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Wallet className="h-3.5 w-3.5 text-slate-400" />
-                      Ciro: <strong>{formatCurrency(br.totalRevenue)}</strong>
+                      Toplam: <strong>{formatCurrency(br.totalRevenue)}</strong>{' '}
+                      <span className="text-emerald-700 dark:text-emerald-400">
+                        (Bu ay: <strong>{formatCurrency(br.currentMonthRevenue)}</strong>)
+                      </span>
                     </span>
                   </div>
 

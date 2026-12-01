@@ -1,3 +1,5 @@
+using BarberBooking.Shared.DTOs.SuperAdmin;
+
 namespace BarberBooking.Shared.DTOs.Reporting
 {
     public class DashboardSummaryQueryDto
@@ -5,11 +7,18 @@ namespace BarberBooking.Shared.DTOs.Reporting
         public Guid? BranchId { get; set; }
         public DateTimeOffset? StartDate { get; set; }
         public DateTimeOffset? EndDate { get; set; }
+        public int? Year { get; set; }
     }
 
     public class DashboardSummaryResponseDto
     {
         public decimal TotalRevenue { get; set; }
+        public decimal CurrentMonthRevenue { get; set; }
+        public decimal PreviousMonthRevenue { get; set; }
+        public double? MonthlyRevenueChangePercent { get; set; }
+        public int SelectedYear { get; set; }
+        public decimal SelectedYearRevenue { get; set; }
+        public List<MonthlyRevenuePointDto> MonthlyRevenue { get; set; } = new();
         public int TotalAppointments { get; set; }
         public int CompletedAppointments { get; set; }
         public int CancelledAppointments { get; set; }

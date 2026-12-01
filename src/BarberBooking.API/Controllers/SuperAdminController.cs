@@ -27,9 +27,9 @@ namespace BarberBooking.API.Controllers
         }
 
         [HttpGet("overview")]
-        public async Task<IActionResult> GetOverview(CancellationToken cancellationToken)
+        public async Task<IActionResult> GetOverview([FromQuery] int? year = null, CancellationToken cancellationToken = default)
         {
-            var result = await _superAdminService.GetPlatformOverviewAsync(cancellationToken);
+            var result = await _superAdminService.GetPlatformOverviewAsync(year, cancellationToken);
             if (!result.Success) return StatusCode(result.StatusCode, result);
             return Ok(result);
         }
@@ -48,9 +48,12 @@ namespace BarberBooking.API.Controllers
         }
 
         [HttpGet("businesses/{businessId:guid}")]
-        public async Task<IActionResult> GetBusinessDetail([FromRoute] Guid businessId, CancellationToken cancellationToken)
+        public async Task<IActionResult> GetBusinessDetail(
+            [FromRoute] Guid businessId,
+            [FromQuery] int? year = null,
+            CancellationToken cancellationToken = default)
         {
-            var result = await _superAdminService.GetBusinessDetailAsync(businessId, cancellationToken);
+            var result = await _superAdminService.GetBusinessDetailAsync(businessId, year, cancellationToken);
             if (!result.Success) return StatusCode(result.StatusCode, result);
             return Ok(result);
         }

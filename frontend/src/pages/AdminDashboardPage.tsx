@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
+import { MonthlyRevenueChart } from '@/components/superadmin/MonthlyRevenueChart';
 import {
   Badge,
   Button,
@@ -94,6 +95,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [branches, setBranches] = useState<BranchResponse[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<string>('');
   const [datePreset, setDatePreset] = useState<DatePreset>('all');
+  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
 
   const [dashboard, setDashboard] = useState<DashboardSummaryResponse | null>(null);
   const [subscription, setSubscription] = useState<BusinessSubscriptionDetails | null>(null);
@@ -138,7 +140,11 @@ export const AdminDashboardPage: React.FC = () => {
       }
 
       try {
-        const dashRes = await adminService.getDashboardSummary({ branchId: selectedBranchId || undefined, startDate });
+        const dashRes = await adminService.getDashboardSummary({
+          branchId: selectedBranchId || undefined,
+          startDate,
+          year: selectedYear,
+        });
         if (dashRes.success && dashRes.data) setDashboard(dashRes.data);
         else toast.error(dashRes.message || 'Genel bakış verileri alınamadı.');
       } catch (error) {
@@ -147,7 +153,7 @@ export const AdminDashboardPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [datePreset, selectedBranchId]);
+  }, [datePreset, selectedBranchId, selectedYear]);
 
   useEffect(() => {
     fetchDashboardData();
@@ -267,8 +273,8 @@ export const AdminDashboardPage: React.FC = () => {
               <p className="mt-3 text-2xl font-bold text-amber-700 dark:text-amber-400">
                 {formatCurrency(dashboard?.totalRevenue ?? 0)}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
-                Tamamlanan randevular toplamı
+              <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+                Bu ay: <strong>{formatCurrency(dashboard?.currentMonthRevenue ?? 0)}</strong>
               </p>
             </CardContent>
           </Card>
@@ -333,6 +339,19 @@ export const AdminDashboardPage: React.FC = () => {
       ) : null}
 
       {branches.length > 0 && dashboard && <>
+      {/* 12 Aylık Yıl Bazlı Ciro Grafiği */}
+      <MonthlyRevenueChart
+        title="Salon 12 Aylık Ciro Dağılımı"
+        selectedYear={dashboard.selectedYear}
+        selectedYearRevenue={dashboard.selectedYearRevenue}
+        currentMonthRevenue={dashboard.currentMonthRevenue}
+        previousMonthRevenue={dashboard.previousMonthRevenue}
+        changePercent={dashboard.monthlyRevenueChangePercent}
+        points={dashboard.monthlyRevenue}
+        onYearChange={(yr) => setSelectedYear(yr)}
+        loading={loading}
+      />
+
       {/* Popular Services + Staff Performance + SaaS Quota */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Top Services */}

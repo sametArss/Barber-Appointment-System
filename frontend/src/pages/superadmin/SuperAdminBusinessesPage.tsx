@@ -150,8 +150,11 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                     </p>
                     <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
                       <strong>{biz.branchCount}</strong> şube • <strong>{biz.staffCount}</strong>{' '}
-                      personel • <strong>{biz.totalAppointments}</strong> randevu • Ciro:{' '}
-                      <strong>{formatCurrency(biz.totalRevenue)}</strong>
+                      personel • <strong>{biz.totalAppointments}</strong> randevu • Toplam Ciro:{' '}
+                      <strong>{formatCurrency(biz.totalRevenue)}</strong>{' '}
+                      <span className="text-emerald-700 dark:text-emerald-400">
+                        (Bu ay: <strong>{formatCurrency(biz.currentMonthRevenue)}</strong>)
+                      </span>
                     </p>
                   </div>
                 </div>

@@ -5,9 +5,9 @@ namespace BarberBooking.Business.Services
 {
     public interface ISuperAdminService
     {
-        Task<IDataResult<PlatformOverviewDto>> GetPlatformOverviewAsync(CancellationToken cancellationToken = default);
+        Task<IDataResult<PlatformOverviewDto>> GetPlatformOverviewAsync(int? year = null, CancellationToken cancellationToken = default);
         Task<IDataResult<IReadOnlyList<SuperAdminBusinessItemDto>>> GetBusinessesAsync(string? search = null, bool? isActive = null, int skip = 0, int take = 20, CancellationToken cancellationToken = default);
-        Task<IDataResult<SuperAdminBusinessDetailDto>> GetBusinessDetailAsync(Guid businessId, CancellationToken cancellationToken = default);
+        Task<IDataResult<SuperAdminBusinessDetailDto>> GetBusinessDetailAsync(Guid businessId, int? year = null, CancellationToken cancellationToken = default);
         Task<IResult> ToggleBusinessStatusAsync(Guid businessId, CancellationToken cancellationToken = default);
         Task<IDataResult<IReadOnlyList<SuperAdminUserItemDto>>> GetUsersAsync(string? search = null, string? role = null, int skip = 0, int take = 20, CancellationToken cancellationToken = default);
         Task<IResult> ToggleUserStatusAsync(Guid userId, CancellationToken cancellationToken = default);

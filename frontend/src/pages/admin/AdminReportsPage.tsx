@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { MonthlyRevenueChart } from '@/components/superadmin/MonthlyRevenueChart';
 import {
   Card,
   CardContent,
@@ -11,14 +12,31 @@ import {
 import { formatCurrency, getApiErrorMessage } from '@/lib/utils';
 import { adminService } from '@/services/adminService';
 import type { DashboardSummaryResponse } from '@/types/dashboard';
+import type { BranchResponse } from '@/types/subscription';
 
 export const AdminReportsPage: React.FC = () => {
   const [data, setData] = useState<DashboardSummaryResponse | null>(null);
+  const [branches, setBranches] = useState<BranchResponse[]>([]);
+  const [selectedBranchId, setSelectedBranchId] = useState<string>('');
+  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     adminService
-      .getDashboardSummary()
+      .getMyBranches()
+      .then((res) => {
+        if (res.success && res.data) setBranches(res.data);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setLoading(true);
+    adminService
+      .getDashboardSummary({
+        branchId: selectedBranchId || undefined,
+        year: selectedYear,
+      })
       .then((res) => {
         if (res.success && res.data) {
           setData(res.data);
@@ -30,17 +48,35 @@ export const AdminReportsPage: React.FC = () => {
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [selectedBranchId, selectedYear]);
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
-          Gelir &amp; Finansal Analitik
-        </h1>
-        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
-          Salon cironuz, randevu tamamlama oranlarınız ve en çok tercih edilen hizmetleriniz.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+            Gelir &amp; Finansal Analitik
+          </h1>
+          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            Salon cironuz, 12 aylık yıl bazlı gelir dağılımınız, randevu tamamlama oranlarınız ve en çok tercih edilen hizmetleriniz.
+          </p>
+        </div>
+
+        {branches.length > 0 && (
+          <select
+            value={selectedBranchId}
+            onChange={(e) => setSelectedBranchId(e.target.value)}
+            aria-label="Şube Filtresi"
+            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+          >
+            <option value="">Tüm Şubeler</option>
+            {branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
       {loading ? (
@@ -60,8 +96,8 @@ export const AdminReportsPage: React.FC = () => {
                 <p className="text-2xl font-black text-amber-600 dark:text-amber-400">
                   {formatCurrency(data.totalRevenue)}
                 </p>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                  Tamamlanan randevulardan
+                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  Bu ay: {formatCurrency(data.currentMonthRevenue)}
                 </span>
               </CardContent>
             </Card>
@@ -108,6 +144,18 @@ export const AdminReportsPage: React.FC = () => {
               </CardContent>
             </Card>
           </div>
+
+          <MonthlyRevenueChart
+            title="12 Aylık Salon Ciro Dağılımı"
+            selectedYear={data.selectedYear}
+            selectedYearRevenue={data.selectedYearRevenue}
+            currentMonthRevenue={data.currentMonthRevenue}
+            previousMonthRevenue={data.previousMonthRevenue}
+            changePercent={data.monthlyRevenueChangePercent}
+            points={data.monthlyRevenue}
+            onYearChange={(yr) => setSelectedYear(yr)}
+            loading={loading}
+          />
 
           <div className="grid gap-6 md:grid-cols-2">
             <Card>

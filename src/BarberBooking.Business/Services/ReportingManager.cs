@@ -3,6 +3,7 @@ using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Common;
 using BarberBooking.Entities.Reviews;
 using BarberBooking.Shared.DTOs.Reporting;
+using BarberBooking.Shared.DTOs.SuperAdmin;
 using BarberBooking.Shared.Results;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,13 @@ namespace BarberBooking.Business.Services
 {
     public class ReportingManager : IReportingService
     {
+        private static readonly TimeSpan TurkeyOffset = TimeSpan.FromHours(3);
+        private static readonly string[] TurkishMonthLabels =
+        {
+            "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+            "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"
+        };
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
 
@@ -137,9 +145,69 @@ namespace BarberBooking.Business.Services
                 AverageRating = staffRatingMap.TryGetValue(s.StaffProfileId, out var avg) ? avg : 0.0
             }).ToList();
 
+            // 5) Türkiye (UTC+3) aylık ciro ve 12 aylık yıl bazlı dağılım
+            var trNow = DateTimeOffset.UtcNow.ToOffset(TurkeyOffset);
+            var selectedYear = Math.Clamp(query.Year ?? trNow.Year, 2020, 2100);
+            var currentMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var nextMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(1).ToUniversalTime();
+            var prevMonthStartUtc = new DateTimeOffset(trNow.Year, trNow.Month, 1, 0, 0, 0, TurkeyOffset).AddMonths(-1).ToUniversalTime();
+            var yearStartUtc = new DateTimeOffset(selectedYear, 1, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+            var yearEndUtc = new DateTimeOffset(selectedYear + 1, 1, 1, 0, 0, 0, TurkeyOffset).ToUniversalTime();
+
+            var monthlyBaseQuery = _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                .Where(a => a.BusinessId == businessId.Value && a.Status == AppointmentStatus.Completed);
+
+            if (query.BranchId.HasValue)
+            {
+                monthlyBaseQuery = monthlyBaseQuery.Where(a => a.BranchId == query.BranchId.Value);
+            }
+
+            var currentMonthRevenue = await monthlyBaseQuery
+                .Where(a => a.StartAt >= currentMonthStartUtc && a.StartAt < nextMonthStartUtc)
+                .SumAsync(a => (decimal?)a.PriceSnapshot, cancellationToken) ?? 0m;
+
+            var prevMonthRevenue = await monthlyBaseQuery
+                .Where(a => a.StartAt >= prevMonthStartUtc && a.StartAt < currentMonthStartUtc)
+                .SumAsync(a => (decimal?)a.PriceSnapshot, cancellationToken) ?? 0m;
+
+            var yearlyGrouped = await monthlyBaseQuery
+                .Where(a => a.StartAt >= yearStartUtc && a.StartAt < yearEndUtc)
+                .GroupBy(a => a.StartAt.AddHours(3).Month)
+                .Select(g => new
+                {
+                    Month = g.Key,
+                    Revenue = g.Sum(x => x.PriceSnapshot),
+                    Count = g.Count()
+                })
+                .ToDictionaryAsync(x => x.Month, cancellationToken);
+
+            var monthlyPoints = new List<MonthlyRevenuePointDto>(12);
+            for (var m = 1; m <= 12; m++)
+            {
+                yearlyGrouped.TryGetValue(m, out var row);
+                monthlyPoints.Add(new MonthlyRevenuePointDto
+                {
+                    Year = selectedYear,
+                    Month = m,
+                    Label = TurkishMonthLabels[m - 1],
+                    Revenue = row?.Revenue ?? 0m,
+                    CompletedAppointments = row?.Count ?? 0
+                });
+            }
+
+            double? changePercent = prevMonthRevenue <= 0m
+                ? (currentMonthRevenue > 0m ? 100.0 : 0.0)
+                : Math.Round((double)((currentMonthRevenue - prevMonthRevenue) / prevMonthRevenue * 100m), 1);
+
             var response = new DashboardSummaryResponseDto
             {
                 TotalRevenue = totalRevenue,
+                CurrentMonthRevenue = currentMonthRevenue,
+                PreviousMonthRevenue = prevMonthRevenue,
+                MonthlyRevenueChangePercent = changePercent,
+                SelectedYear = selectedYear,
+                SelectedYearRevenue = monthlyPoints.Sum(p => p.Revenue),
+                MonthlyRevenue = monthlyPoints,
                 TotalAppointments = total,
                 CompletedAppointments = completed,
                 CancelledAppointments = cancelled,

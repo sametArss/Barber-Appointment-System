@@ -13,8 +13,10 @@ import type {
 } from '@/types/superAdmin';
 
 export const superAdminService = {
-  async getOverview(): Promise<DataResult<PlatformOverview>> {
-    const { data } = await apiClient.get<DataResult<PlatformOverview>>('/api/superadmin/overview');
+  async getOverview(year?: number): Promise<DataResult<PlatformOverview>> {
+    const { data } = await apiClient.get<DataResult<PlatformOverview>>('/api/superadmin/overview', {
+      params: year ? { year } : undefined,
+    });
     return data;
   },
 
@@ -31,9 +33,13 @@ export const superAdminService = {
     return data;
   },
 
-  async getBusinessDetail(businessId: string): Promise<DataResult<SuperAdminBusinessDetail>> {
+  async getBusinessDetail(
+    businessId: string,
+    year?: number,
+  ): Promise<DataResult<SuperAdminBusinessDetail>> {
     const { data } = await apiClient.get<DataResult<SuperAdminBusinessDetail>>(
       `/api/superadmin/businesses/${businessId}`,
+      { params: year ? { year } : undefined },
     );
     return data;
   },

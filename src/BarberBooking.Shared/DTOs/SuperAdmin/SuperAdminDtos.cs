@@ -1,5 +1,14 @@
 namespace BarberBooking.Shared.DTOs.SuperAdmin
 {
+    public class MonthlyRevenuePointDto
+    {
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public string Label { get; set; } = string.Empty;
+        public decimal Revenue { get; set; }
+        public int CompletedAppointments { get; set; }
+    }
+
     public class PlatformOverviewDto
     {
         public int TotalBusinesses { get; set; }
@@ -12,6 +21,12 @@ namespace BarberBooking.Shared.DTOs.SuperAdmin
         public int CompletedAppointments { get; set; }
         public int PendingAppointments { get; set; }
         public decimal TotalPlatformRevenue { get; set; }
+        public decimal CurrentMonthRevenue { get; set; }
+        public decimal PreviousMonthRevenue { get; set; }
+        public double? MonthlyRevenueChangePercent { get; set; }
+        public int SelectedYear { get; set; }
+        public decimal SelectedYearRevenue { get; set; }
+        public List<MonthlyRevenuePointDto> MonthlyRevenue { get; set; } = new();
         public int ActiveSubscriptions { get; set; }
         public int TotalReviews { get; set; }
         public double AveragePlatformRating { get; set; }
@@ -30,6 +45,7 @@ namespace BarberBooking.Shared.DTOs.SuperAdmin
         public int StaffCount { get; set; }
         public int TotalAppointments { get; set; }
         public decimal TotalRevenue { get; set; }
+        public decimal CurrentMonthRevenue { get; set; }
         public string? ActivePlanName { get; set; }
         public DateTimeOffset? SubscriptionEndDate { get; set; }
     }
@@ -110,6 +126,12 @@ namespace BarberBooking.Shared.DTOs.SuperAdmin
         public int CancelledAppointments { get; set; }
         public int NoShowAppointments { get; set; }
         public decimal TotalRevenue { get; set; }
+        public decimal CurrentMonthRevenue { get; set; }
+        public decimal PreviousMonthRevenue { get; set; }
+        public double? MonthlyRevenueChangePercent { get; set; }
+        public int SelectedYear { get; set; }
+        public decimal SelectedYearRevenue { get; set; }
+        public List<MonthlyRevenuePointDto> MonthlyRevenue { get; set; } = new();
         public double AverageRating { get; set; }
         public int ReviewCount { get; set; }
 
@@ -134,6 +156,7 @@ namespace BarberBooking.Shared.DTOs.SuperAdmin
         public int CancelledAppointments { get; set; }
         public int NoShowAppointments { get; set; }
         public decimal TotalRevenue { get; set; }
+        public decimal CurrentMonthRevenue { get; set; }
         public double AverageRating { get; set; }
         public int ReviewCount { get; set; }
     }
