@@ -30,5 +30,9 @@ namespace BarberBooking.Shared.DTOs.Search
         public double AverageRating { get; set; }
         public int TotalReviewCount { get; set; }
         public List<string> OfferedServices { get; set; } = new();
+        public string? CoverImageUrl { get; set; }
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
     }
 }

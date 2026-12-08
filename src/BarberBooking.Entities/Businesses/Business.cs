@@ -15,6 +15,12 @@ namespace BarberBooking.Entities.Businesses
 
         public string? WebsiteUrl { get; set; }
 
+        public string? InstagramUrl { get; set; }
+
+        public string? FacebookUrl { get; set; }
+
+        public string? WhatsAppPhone { get; set; }
+
         public string? LogoUrl { get; set; }
 
         public bool IsActive { get; set; } = true;

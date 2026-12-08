@@ -16,6 +16,10 @@ namespace BarberBooking.DataAccess.Configurations
                 .HasMethod("GIST");
 
             builder.HasIndex(b => new { b.IsActive, b.City, b.District });
+
+            builder.Property(b => b.InstagramUrl).HasMaxLength(250);
+            builder.Property(b => b.FacebookUrl).HasMaxLength(250);
+            builder.Property(b => b.WhatsAppPhone).HasMaxLength(20);
         }
     }
 }

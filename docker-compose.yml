@@ -40,6 +40,7 @@ services:
       - "5000:8080"
     volumes:
       - ./logs:/app/logs
+      - ./uploads:/app/uploads
     networks:
       - barber-network
 

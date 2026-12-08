@@ -46,6 +46,10 @@ export interface BranchSearchResponse {
   averageRating?: number;
   totalReviewCount?: number;
   offeredServices: string[];
+  coverImageUrl?: string | null;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  whatsAppPhone?: string | null;
 }
 
 /**

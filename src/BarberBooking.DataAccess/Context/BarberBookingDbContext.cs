@@ -41,6 +41,7 @@ namespace BarberBooking.DataAccess.Context
         // Businesses & Branches & Staff
         public DbSet<Business> Businesses => Set<Business>();
         public DbSet<Branch> Branches => Set<Branch>();
+        public DbSet<BusinessMedia> BusinessMedias => Set<BusinessMedia>();
         public DbSet<BusinessMember> BusinessMembers => Set<BusinessMember>();
         public DbSet<StaffProfile> StaffProfiles => Set<StaffProfile>();
         public DbSet<StaffBranchAssignment> StaffBranchAssignments => Set<StaffBranchAssignment>();

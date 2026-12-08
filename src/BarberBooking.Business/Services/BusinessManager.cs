@@ -1,3 +1,4 @@
+using BarberBooking.Business.Helpers;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Common;
@@ -185,6 +186,13 @@ namespace BarberBooking.Business.Services
                 return DataResult<BranchResponseDto>.Fail(limitCheck.Message ?? "Paket şube limitine ulaşıldı.", 403);
             }
 
+            var ig = SocialLinkSanitizer.SanitizeInstagram(request.InstagramUrl);
+            if (!ig.IsValid) return DataResult<BranchResponseDto>.Fail(ig.Error!, 400);
+            var fb = SocialLinkSanitizer.SanitizeFacebook(request.FacebookUrl);
+            if (!fb.IsValid) return DataResult<BranchResponseDto>.Fail(fb.Error!, 400);
+            var wa = SocialLinkSanitizer.SanitizeWhatsAppPhone(request.WhatsAppPhone);
+            if (!wa.IsValid) return DataResult<BranchResponseDto>.Fail(wa.Error!, 400);
+
             var branchLocation = new Point(request.Longitude, request.Latitude) { SRID = 4326 };
             var branch = new Branch
             {
@@ -195,6 +203,9 @@ namespace BarberBooking.Business.Services
                 City = request.City.Trim(),
                 District = request.District.Trim(),
                 Location = branchLocation,
+                InstagramUrl = ig.Normalized,
+                FacebookUrl = fb.Normalized,
+                WhatsAppPhone = wa.Normalized,
                 TimeZoneId = "Europe/Istanbul",
                 IsActive = true
             };
@@ -213,6 +224,9 @@ namespace BarberBooking.Business.Services
                 PhoneNumber = request.PhoneNumber,
                 Longitude = branch.Location.X,
                 Latitude = branch.Location.Y,
+                InstagramUrl = branch.InstagramUrl,
+                FacebookUrl = branch.FacebookUrl,
+                WhatsAppPhone = branch.WhatsAppPhone,
                 IsActive = branch.IsActive
             };
 
@@ -227,6 +241,13 @@ namespace BarberBooking.Business.Services
             if (request.Latitude is < -90 or > 90 || request.Longitude is < -180 or > 180)
                 return DataResult<BranchResponseDto>.Fail("Konum koordinatları geçersiz.", 400);
 
+            var ig = SocialLinkSanitizer.SanitizeInstagram(request.InstagramUrl);
+            if (!ig.IsValid) return DataResult<BranchResponseDto>.Fail(ig.Error!, 400);
+            var fb = SocialLinkSanitizer.SanitizeFacebook(request.FacebookUrl);
+            if (!fb.IsValid) return DataResult<BranchResponseDto>.Fail(fb.Error!, 400);
+            var wa = SocialLinkSanitizer.SanitizeWhatsAppPhone(request.WhatsAppPhone);
+            if (!wa.IsValid) return DataResult<BranchResponseDto>.Fail(wa.Error!, 400);
+
             var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(
                 b => b.Id == request.Id && b.BusinessId == businessId.Value, cancellationToken);
             if (branch == null)
@@ -237,6 +258,9 @@ namespace BarberBooking.Business.Services
             branch.City = request.City.Trim();
             branch.District = request.District.Trim();
             branch.Location = new Point(request.Longitude, request.Latitude) { SRID = 4326 };
+            branch.InstagramUrl = ig.Normalized;
+            branch.FacebookUrl = fb.Normalized;
+            branch.WhatsAppPhone = wa.Normalized;
             branch.IsActive = request.IsActive;
             branch.UpdatedAt = DateTimeOffset.UtcNow;
             _unitOfWork.Repository<Branch>().Update(branch);
@@ -254,6 +278,9 @@ namespace BarberBooking.Business.Services
                 PhoneNumber = business?.PhoneNumber ?? string.Empty,
                 Longitude = branch.Location.X,
                 Latitude = branch.Location.Y,
+                InstagramUrl = branch.InstagramUrl,
+                FacebookUrl = branch.FacebookUrl,
+                WhatsAppPhone = branch.WhatsAppPhone,
                 IsActive = branch.IsActive
             }, "Şube bilgileri güncellendi.");
         }
@@ -264,6 +291,13 @@ namespace BarberBooking.Business.Services
             if (!businessId.HasValue)
                 return DataResult<BusinessResponseDto>.Fail("İşletme yetkiniz bulunamadı.", 403);
 
+            var ig = SocialLinkSanitizer.SanitizeInstagram(request.InstagramUrl);
+            if (!ig.IsValid) return DataResult<BusinessResponseDto>.Fail(ig.Error!, 400);
+            var fb = SocialLinkSanitizer.SanitizeFacebook(request.FacebookUrl);
+            if (!fb.IsValid) return DataResult<BusinessResponseDto>.Fail(fb.Error!, 400);
+            var wa = SocialLinkSanitizer.SanitizeWhatsAppPhone(request.WhatsAppPhone);
+            if (!wa.IsValid) return DataResult<BusinessResponseDto>.Fail(wa.Error!, 400);
+
             var business = await _unitOfWork.Repository<BusinessEntity>().GetByIdAsync(businessId.Value, cancellationToken);
             if (business == null)
                 return DataResult<BusinessResponseDto>.Fail("İşletme kaydı bulunamadı.", 404);
@@ -271,6 +305,9 @@ namespace BarberBooking.Business.Services
             business.Name = request.Name.Trim();
             business.Description = request.Description?.Trim();
             business.PhoneNumber = request.PhoneNumber.Trim();
+            business.InstagramUrl = ig.Normalized;
+            business.FacebookUrl = fb.Normalized;
+            business.WhatsAppPhone = wa.Normalized;
             business.UpdatedAt = DateTimeOffset.UtcNow;
             _unitOfWork.Repository<BusinessEntity>().Update(business);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -281,6 +318,9 @@ namespace BarberBooking.Business.Services
                 Name = business.Name,
                 Description = business.Description,
                 PhoneNumber = business.PhoneNumber,
+                InstagramUrl = business.InstagramUrl,
+                FacebookUrl = business.FacebookUrl,
+                WhatsAppPhone = business.WhatsAppPhone,
                 IsActive = business.IsActive
             }, "İşletme profili güncellendi.");
         }
@@ -308,6 +348,9 @@ namespace BarberBooking.Business.Services
                 Name = business.Name,
                 Description = business.Description,
                 PhoneNumber = business.PhoneNumber,
+                InstagramUrl = business.InstagramUrl,
+                FacebookUrl = business.FacebookUrl,
+                WhatsAppPhone = business.WhatsAppPhone,
                 IsActive = business.IsActive,
                 Branches = business.Branches.Select(br => new BranchResponseDto
                 {
@@ -320,6 +363,9 @@ namespace BarberBooking.Business.Services
                     PhoneNumber = business.PhoneNumber,
                     Longitude = br.Location?.X ?? 0,
                     Latitude = br.Location?.Y ?? 0,
+                    InstagramUrl = br.InstagramUrl,
+                    FacebookUrl = br.FacebookUrl,
+                    WhatsAppPhone = br.WhatsAppPhone,
                     IsActive = br.IsActive
                 }).ToList()
             };
@@ -341,6 +387,18 @@ namespace BarberBooking.Business.Services
             var business = await _unitOfWork.Repository<BusinessEntity>().GetByIdAsync(businessId.Value, cancellationToken);
             var phone = business?.PhoneNumber ?? string.Empty;
 
+            var covers = await _unitOfWork.Repository<BusinessMedia>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => m.BusinessId == businessId.Value && m.IsCover)
+                .Select(m => new { m.BranchId, m.Url })
+                .ToListAsync(cancellationToken);
+
+            var sharedCover = covers.FirstOrDefault(c => c.BranchId == null)?.Url;
+            var branchCoverMap = covers
+                .Where(c => c.BranchId.HasValue)
+                .GroupBy(c => c.BranchId!.Value)
+                .ToDictionary(g => g.Key, g => g.First().Url);
+
             var response = branches.Select(br => new BranchResponseDto
             {
                 Id = br.Id,
@@ -352,6 +410,10 @@ namespace BarberBooking.Business.Services
                 PhoneNumber = phone,
                 Longitude = br.Location?.X ?? 0,
                 Latitude = br.Location?.Y ?? 0,
+                InstagramUrl = br.InstagramUrl,
+                FacebookUrl = br.FacebookUrl,
+                WhatsAppPhone = br.WhatsAppPhone,
+                CoverImageUrl = branchCoverMap.TryGetValue(br.Id, out var cUrl) ? cUrl : sharedCover,
                 IsActive = br.IsActive
             }).ToList();
 

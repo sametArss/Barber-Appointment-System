@@ -15,6 +15,10 @@ namespace BarberBooking.DataAccess.Configurations
                 .IsRequired()
                 .HasMaxLength(150);
 
+            builder.Property(b => b.InstagramUrl).HasMaxLength(250);
+            builder.Property(b => b.FacebookUrl).HasMaxLength(250);
+            builder.Property(b => b.WhatsAppPhone).HasMaxLength(20);
+
             builder.HasIndex(b => b.Name);
 
             builder.HasMany(b => b.Branches)

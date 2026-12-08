@@ -19,6 +19,7 @@ import { BranchMap } from '@/components/explore/BranchMap';
 import { Button, Card, CardContent, Skeleton } from '@/components/ui';
 import { cn, formatDistance, getApiErrorMessage } from '@/lib/utils';
 import { favoriteService } from '@/services/favoriteService';
+import { resolveMediaUrl } from '@/services/mediaService';
 import { searchService } from '@/services/searchService';
 import { useAuthStore } from '@/store/useAuthStore';
 import type { BranchSearchResponse } from '@/types/booking';
@@ -528,6 +529,7 @@ export const ExplorePage: React.FC = () => {
             displayedBranches.map((branch) => {
               const isSelected = branch.branchId === selectedBranchId;
               const isFav = favoriteIds.has(branch.branchId);
+              const coverUrl = resolveMediaUrl(branch.coverImageUrl);
               return (
                 <Card
                   key={branch.branchId}
@@ -540,8 +542,18 @@ export const ExplorePage: React.FC = () => {
                       'border-amber-500 ring-1 ring-amber-500/30 dark:border-amber-400 dark:ring-amber-400/35',
                   )}
                 >
+                  {coverUrl && (
+                    <div className="h-36 w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+                      <img
+                        src={coverUrl}
+                        alt={branch.branchName}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
                   {/* Floating Rating Badge + Favorite Heart */}
-                  <div className="absolute right-3.5 top-3.5 flex items-center gap-1.5">
+                  <div className="absolute right-3.5 top-3.5 z-10 flex items-center gap-1.5">
                     <div className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 shadow-sm backdrop-blur-md dark:border-amber-400/35 dark:bg-slate-950/80 dark:text-amber-300">
                       <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
                       <span>

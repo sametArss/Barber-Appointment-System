@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, MapPin, Phone, Sparkles } from 'lucide-react';
+import { Building2, Facebook, Instagram, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { MediaGalleryManager } from '@/components/admin/MediaGalleryManager';
 import { Button, Skeleton } from '@/components/ui';
 import { getApiErrorMessage } from '@/lib/utils';
 import { adminService } from '@/services/adminService';
@@ -13,6 +14,9 @@ export const AdminBusinessProfilePage: React.FC = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [instagramUrl, setInstagramUrl] = useState('');
+  const [facebookUrl, setFacebookUrl] = useState('');
+  const [whatsAppPhone, setWhatsAppPhone] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -25,6 +29,9 @@ export const AdminBusinessProfilePage: React.FC = () => {
           setName(res.data.name);
           setDescription(res.data.description ?? '');
           setPhoneNumber(res.data.phoneNumber);
+          setInstagramUrl(res.data.instagramUrl ?? '');
+          setFacebookUrl(res.data.facebookUrl ?? '');
+          setWhatsAppPhone(res.data.whatsAppPhone ?? '');
         } else {
           toast.error(res.message || 'İşletme bilgileri alınamadı.');
         }
@@ -37,7 +44,10 @@ export const AdminBusinessProfilePage: React.FC = () => {
     profile !== null &&
     (name.trim() !== profile.name ||
       description.trim() !== (profile.description ?? '') ||
-      phoneNumber.trim() !== profile.phoneNumber);
+      phoneNumber.trim() !== profile.phoneNumber ||
+      instagramUrl.trim() !== (profile.instagramUrl ?? '') ||
+      facebookUrl.trim() !== (profile.facebookUrl ?? '') ||
+      whatsAppPhone.trim() !== (profile.whatsAppPhone ?? ''));
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -51,6 +61,9 @@ export const AdminBusinessProfilePage: React.FC = () => {
         name: name.trim(),
         description: description.trim(),
         phoneNumber: phoneNumber.trim(),
+        instagramUrl: instagramUrl.trim() || null,
+        facebookUrl: facebookUrl.trim() || null,
+        whatsAppPhone: whatsAppPhone.trim() || null,
       });
       if (!res.success || !res.data) {
         toast.error(res.message || 'Değişiklikler kaydedilemedi.');
@@ -60,6 +73,9 @@ export const AdminBusinessProfilePage: React.FC = () => {
         ...res.data!,
         branches: res.data!.branches?.length ? res.data!.branches : (prev?.branches ?? []),
       }));
+      setInstagramUrl(res.data.instagramUrl ?? '');
+      setFacebookUrl(res.data.facebookUrl ?? '');
+      setWhatsAppPhone(res.data.whatsAppPhone ?? '');
       toast.success('İşletme profili güncellendi.');
     } catch (error) {
       toast.error(getApiErrorMessage(error, 'Değişiklikler kaydedilemedi.'));
@@ -110,6 +126,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
           </p>
         </div>
       ) : (
+        <>
         <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
           <section className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-14px_rgba(245,158,11,0.16)] sm:p-8">
             <div className="flex items-center gap-4">
@@ -196,6 +213,52 @@ export const AdminBusinessProfilePage: React.FC = () => {
                 />
               </div>
 
+              {/* Ortak Sosyal Medya & WhatsApp (Opsiyonel) */}
+              <div className="space-y-3 rounded-[18px] border border-slate-200/80 bg-slate-50/50 p-4 dark:border-white/10 dark:bg-slate-950/40">
+                <div>
+                  <p className="text-xs font-bold text-slate-800 dark:text-white">
+                    Ortak Sosyal Medya &amp; WhatsApp (Opsiyonel)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    Boş bırakabilirsiniz. Şubeye özel link girilmezse buradaki bağlantılar otomatik gösterilir.
+                  </p>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="relative">
+                    <Instagram className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-pink-500" />
+                    <input
+                      type="text"
+                      value={instagramUrl}
+                      onChange={(e) => setInstagramUrl(e.target.value)}
+                      placeholder="@salonadi veya https://instagram.com/..."
+                      className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Facebook className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-500" />
+                    <input
+                      type="url"
+                      value={facebookUrl}
+                      onChange={(e) => setFacebookUrl(e.target.value)}
+                      placeholder="https://facebook.com/salonadi"
+                      className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <MessageCircle className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+                  <input
+                    type="tel"
+                    value={whatsAppPhone}
+                    onChange={(e) => setWhatsAppPhone(e.target.value)}
+                    placeholder="WhatsApp Hattı (Örn: 0532 123 45 67)"
+                    className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                  />
+                </div>
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-white/10">
                 <span className="text-xs text-slate-400 dark:text-slate-500">
                   {hasChanges ? 'Kaydedilmemiş değişiklikleriniz var.' : 'Tüm bilgiler güncel.'}
@@ -280,6 +343,12 @@ export const AdminBusinessProfilePage: React.FC = () => {
             </div>
           </aside>
         </div>
+
+        {/* İşletme Ortak Fotoğraf Galerisi */}
+        <section className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 sm:p-8">
+          <MediaGalleryManager />
+        </section>
+        </>
       )}
     </div>
   );

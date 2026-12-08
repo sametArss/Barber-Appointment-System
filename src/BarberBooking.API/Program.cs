@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Scalar.AspNetCore;
@@ -114,12 +115,18 @@ builder.Services.AddRateLimiter(options =>
         var clientIp = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
         var path = httpContext.Request.Path.Value ?? string.Empty;
         var isAuthEndpoint = path.StartsWith("/api/auth/", StringComparison.OrdinalIgnoreCase);
+        var isUploadEndpoint = path.StartsWith("/api/media/upload", StringComparison.OrdinalIgnoreCase);
+
+        var partitionKey = isUploadEndpoint
+            ? $"upload:{clientIp}"
+            : (isAuthEndpoint ? $"auth:{clientIp}" : $"api:{clientIp}");
+        var permitLimit = isUploadEndpoint ? 20 : (isAuthEndpoint ? 30 : 200);
 
         return RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: isAuthEndpoint ? $"auth:{clientIp}" : $"api:{clientIp}",
+            partitionKey: partitionKey,
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = isAuthEndpoint ? 30 : 200,
+                PermitLimit = permitLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0,
                 AutoReplenishment = true
@@ -186,6 +193,20 @@ if (app.Environment.IsDevelopment())
     });
 }
 app.UseHttpsRedirection();
+
+// Yüklenen salon fotoğraflarını güvenli header'lar ile sun (X-Content-Type-Options: nosniff + 1 yıl cache)
+var uploadsDir = Path.Combine(app.Environment.ContentRootPath, "uploads");
+Directory.CreateDirectory(uploadsDir);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsDir),
+    RequestPath = "/uploads",
+    OnPrepareResponse = ctx =>
+    {
+        ctx.Context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=31536000, immutable";
+    }
+});
 
 app.UseCors("AllowFrontend");
 app.UseRateLimiter();

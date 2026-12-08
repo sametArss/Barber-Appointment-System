@@ -11,6 +11,10 @@ export interface BranchResponse {
   phoneNumber: string;
   longitude: number;
   latitude: number;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  whatsAppPhone?: string | null;
+  coverImageUrl?: string | null;
   isActive: boolean;
 }
 
@@ -57,6 +61,9 @@ export interface BusinessProfileResponse {
   name: string;
   description: string | null;
   phoneNumber: string;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  whatsAppPhone?: string | null;
   isActive: boolean;
   branches?: BranchResponse[];
 }

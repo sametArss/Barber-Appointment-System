@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BarberBooking.Business")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eec35ee329918ab451425dfbff05b5d3410cf16a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bd62f71313a4a06e212b99f371629830840e818")]
 [assembly: System.Reflection.AssemblyProductAttribute("BarberBooking.Business")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BarberBooking.Business")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

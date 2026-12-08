@@ -90,6 +90,9 @@ namespace BarberBooking.Business.Services
                     b.Address,
                     b.City,
                     b.District,
+                    InstagramUrl = b.InstagramUrl ?? b.Business.InstagramUrl,
+                    FacebookUrl = b.FacebookUrl ?? b.Business.FacebookUrl,
+                    WhatsAppPhone = b.WhatsAppPhone ?? b.Business.WhatsAppPhone,
                     Longitude = b.Location!.X,
                     Latitude = b.Location!.Y
                 })
@@ -108,6 +111,9 @@ namespace BarberBooking.Business.Services
                     x.Address,
                     x.City,
                     x.District,
+                    x.InstagramUrl,
+                    x.FacebookUrl,
+                    x.WhatsAppPhone,
                     x.Longitude,
                     x.Latitude,
                     DistanceMeters = CalculateDistanceMeters(query.Latitude, query.Longitude, x.Latitude, x.Longitude)
@@ -149,9 +155,31 @@ namespace BarberBooking.Business.Services
                 })
                 .ToDictionaryAsync(x => x.BranchId, cancellationToken);
 
+            var pageBizIds = nearbyCandidates.Select(b => b.BusinessId).Distinct().ToList();
+            var coverMedias = await _unitOfWork.Repository<BusinessMedia>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => pageBizIds.Contains(m.BusinessId) &&
+                            (m.BranchId == null || pageBranchIds.Contains(m.BranchId.Value)) &&
+                            m.IsCover)
+                .Select(m => new { m.BusinessId, m.BranchId, m.Url })
+                .ToListAsync(cancellationToken);
+
+            var branchCoverMap = coverMedias
+                .Where(m => m.BranchId.HasValue)
+                .GroupBy(m => m.BranchId!.Value)
+                .ToDictionary(g => g.Key, g => g.First().Url);
+            var bizSharedCoverMap = coverMedias
+                .Where(m => !m.BranchId.HasValue)
+                .GroupBy(m => m.BusinessId)
+                .ToDictionary(g => g.Key, g => g.First().Url);
+
             var results = nearbyCandidates.Select(x =>
             {
                 var hasStats = reviewStatsByBranchId.TryGetValue(x.Id, out var stats);
+                var coverUrl = branchCoverMap.TryGetValue(x.Id, out var bc)
+                    ? bc
+                    : (bizSharedCoverMap.TryGetValue(x.BusinessId, out var sc) ? sc : null);
+
                 return new NearbyBranchResponseDto
                 {
                     BranchId = x.Id,
@@ -168,7 +196,11 @@ namespace BarberBooking.Business.Services
                     DistanceMeters = Math.Round(x.DistanceMeters, 1),
                     AverageRating = hasStats && stats != null ? Math.Round(stats.AverageRating, 1) : 0.0,
                     TotalReviewCount = hasStats && stats != null ? stats.TotalReviewCount : 0,
-                    OfferedServices = servicesByBranchId.TryGetValue(x.Id, out var sList) ? sList : new List<string>()
+                    OfferedServices = servicesByBranchId.TryGetValue(x.Id, out var sList) ? sList : new List<string>(),
+                    CoverImageUrl = coverUrl,
+                    InstagramUrl = x.InstagramUrl,
+                    FacebookUrl = x.FacebookUrl,
+                    WhatsAppPhone = x.WhatsAppPhone
                 };
             }).ToList();
 
@@ -191,6 +223,9 @@ namespace BarberBooking.Business.Services
                     b.Address,
                     b.City,
                     b.District,
+                    InstagramUrl = b.InstagramUrl ?? b.Business.InstagramUrl,
+                    FacebookUrl = b.FacebookUrl ?? b.Business.FacebookUrl,
+                    WhatsAppPhone = b.WhatsAppPhone ?? b.Business.WhatsAppPhone,
                     Longitude = b.Location!.X,
                     Latitude = b.Location!.Y
                 })
@@ -216,6 +251,16 @@ namespace BarberBooking.Business.Services
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 
+            var coverImageUrl = await _unitOfWork.Repository<BusinessMedia>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => m.BusinessId == branch.BusinessId &&
+                            (m.BranchId == branch.Id || m.BranchId == null))
+                .OrderByDescending(m => m.BranchId != null)
+                .ThenByDescending(m => m.IsCover)
+                .ThenBy(m => m.DisplayOrder)
+                .Select(m => m.Url)
+                .FirstOrDefaultAsync(cancellationToken);
+
             return DataResult<NearbyBranchResponseDto>.Ok(new NearbyBranchResponseDto
             {
                 BranchId = branch.Id,
@@ -231,7 +276,11 @@ namespace BarberBooking.Business.Services
                 Latitude = branch.Latitude,
                 AverageRating = reviewStats != null ? Math.Round(reviewStats.Average, 1) : 0.0,
                 TotalReviewCount = reviewStats?.Count ?? 0,
-                OfferedServices = services
+                OfferedServices = services,
+                CoverImageUrl = coverImageUrl,
+                InstagramUrl = branch.InstagramUrl,
+                FacebookUrl = branch.FacebookUrl,
+                WhatsAppPhone = branch.WhatsAppPhone
             });
         }
 

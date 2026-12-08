@@ -1,4 +1,4 @@
-﻿namespace BarberBooking.Shared.DTOs.Businesses
+namespace BarberBooking.Shared.DTOs.Businesses
 {
     public class CreateBusinessRequestDto
     {
@@ -25,6 +25,9 @@
         public string PhoneNumber { get; set; } = string.Empty;
         public double Longitude { get; set; }
         public double Latitude { get; set; }
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
     }
 
     public class UpdateBusinessRequestDto
@@ -32,6 +35,9 @@
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string PhoneNumber { get; set; } = string.Empty;
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
     }
 
     public class UpdateBranchRequestDto
@@ -44,6 +50,9 @@
         public double Longitude { get; set; }
         public double Latitude { get; set; }
         public bool IsActive { get; set; } = true;
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
     }
 
     public class BusinessResponseDto
@@ -52,6 +61,9 @@
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string PhoneNumber { get; set; } = string.Empty;
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
         public bool IsActive { get; set; }
         public List<BranchResponseDto> Branches { get; set; } = new();
     }
@@ -67,6 +79,10 @@
         public string PhoneNumber { get; set; } = string.Empty;
         public double Longitude { get; set; }
         public double Latitude { get; set; }
+        public string? InstagramUrl { get; set; }
+        public string? FacebookUrl { get; set; }
+        public string? WhatsAppPhone { get; set; }
+        public string? CoverImageUrl { get; set; }
         public bool IsActive { get; set; }
     }
 }

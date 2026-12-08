@@ -2,8 +2,11 @@ import React from 'react';
 import {
   ArrowLeft,
   CalendarPlus,
+  Facebook,
   Heart,
+  Instagram,
   MapPin,
+  MessageCircle,
   Navigation,
   Phone,
   Scissors,
@@ -15,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { cn, formatCurrency, formatDistance } from '@/lib/utils';
+import { buildSafeWhatsAppUrl, resolveMediaUrl } from '@/services/mediaService';
 import type { BranchSearchResponse } from '@/types/booking';
 
 interface BranchHeroSectionProps {
@@ -51,6 +55,9 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
   const fullAddress =
     [branch?.address, branch?.district, branch?.city].filter(Boolean).join(', ') ||
     'Adres bilgisi bulunmuyor';
+  const coverUrl = resolveMediaUrl(branch?.coverImageUrl);
+  const whatsAppUrl = buildSafeWhatsAppUrl(branch?.whatsAppPhone);
+  const hasSocialLinks = Boolean(branch?.instagramUrl || branch?.facebookUrl || whatsAppUrl);
 
   return (
     <div className="space-y-4">
@@ -100,7 +107,19 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
       </div>
 
       {/* Editorial Hero Card */}
-      <section className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/90 p-6 shadow-[0_24px_70px_-30px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/70 dark:shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85),0_0_40px_-18px_rgba(245,158,11,0.18)] sm:p-9">
+      <section className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/90 shadow-[0_24px_70px_-30px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/70 dark:shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85),0_0_40px_-18px_rgba(245,158,11,0.18)]">
+        {coverUrl && (
+          <div className="relative h-52 w-full overflow-hidden sm:h-64">
+            <img
+              src={coverUrl}
+              alt={`${branch?.branchName ?? 'Salon'} kapak fotoğrafı`}
+              className="h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent" />
+          </div>
+        )}
+
+        <div className="relative p-6 sm:p-9">
         {/* Subtle Warm Editorial Glow */}
         <div
           aria-hidden="true"
@@ -165,6 +184,44 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
                 </a>
               )}
             </div>
+
+            {hasSocialLinks && (
+              <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                {branch?.instagramUrl && (
+                  <a
+                    href={branch.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-pink-500/30 bg-pink-500/10 px-3 py-1.5 text-xs font-semibold text-pink-700 transition hover:bg-pink-500/20 dark:text-pink-300"
+                  >
+                    <Instagram className="h-3.5 w-3.5" />
+                    Instagram
+                  </a>
+                )}
+                {branch?.facebookUrl && (
+                  <a
+                    href={branch.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-500/20 dark:text-blue-300"
+                  >
+                    <Facebook className="h-3.5 w-3.5" />
+                    Facebook
+                  </a>
+                )}
+                {whatsAppUrl && (
+                  <a
+                    href={whatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Primary CTAs */}
@@ -233,6 +290,7 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
               {minPrice !== null ? formatCurrency(minPrice) : '—'}
             </p>
           </div>
+        </div>
         </div>
       </section>
     </div>

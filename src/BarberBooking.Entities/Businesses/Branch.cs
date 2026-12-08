@@ -24,6 +24,12 @@ namespace BarberBooking.Entities.Businesses
 
         public Point? Location { get; set; }
 
+        public string? InstagramUrl { get; set; }
+
+        public string? FacebookUrl { get; set; }
+
+        public string? WhatsAppPhone { get; set; }
+
         public bool IsActive { get; set; } = true;
 
         // Navigation Properties

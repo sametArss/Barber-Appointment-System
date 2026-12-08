@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
+  BranchGallerySection,
   BranchHeroSection,
   BranchReviewsSection,
   BranchServicesSection,
@@ -10,6 +11,7 @@ import {
 import { getApiErrorMessage } from '@/lib/utils';
 import { bookingService } from '@/services/bookingService';
 import { favoriteService } from '@/services/favoriteService';
+import { mediaService, type BusinessMediaItem } from '@/services/mediaService';
 import { reviewService } from '@/services/reviewService';
 import { searchService } from '@/services/searchService';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -41,6 +43,7 @@ export const BranchDetailPage: React.FC = () => {
   const [services, setServices] = useState<BranchServiceResponse[]>([]);
   const [staff, setStaff] = useState<StaffResponse[]>([]);
   const [reviews, setReviews] = useState<ReviewResponse[]>([]);
+  const [gallery, setGallery] = useState<BusinessMediaItem[]>([]);
   const [myAppointments, setMyAppointments] = useState<AppointmentResponse[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
   const [togglingFavorite, setTogglingFavorite] = useState(false);
@@ -50,11 +53,12 @@ export const BranchDetailPage: React.FC = () => {
     if (!id) return;
     setLoading(true);
     try {
-      const [branchRes, srvRes, staffRes, revRes, myApptRes, favRes] = await Promise.all([
+      const [branchRes, srvRes, staffRes, revRes, galleryRes, myApptRes, favRes] = await Promise.all([
         searchService.getBranch(id),
         bookingService.getBranchServices(id),
         bookingService.getBranchStaff(id),
         reviewService.getBranchReviews(id),
+        mediaService.getPublicBranchGallery(id).catch(() => null),
         isAuthenticated ? bookingService.getMyAppointments().catch(() => null) : Promise.resolve(null),
         isAuthenticated ? favoriteService.getMyFavoriteBranchIds().catch(() => null) : Promise.resolve(null),
       ]);
@@ -69,6 +73,9 @@ export const BranchDetailPage: React.FC = () => {
       setServices((srvRes.data ?? []).filter((s) => s.isActive));
       setStaff((staffRes.data ?? []).filter((s) => s.isBookable));
       setReviews(revRes.data ?? []);
+      if (galleryRes?.success && galleryRes.data) {
+        setGallery(galleryRes.data);
+      }
       if (myApptRes?.success && myApptRes.data) {
         setMyAppointments(myApptRes.data);
       }
@@ -179,6 +186,9 @@ export const BranchDetailPage: React.FC = () => {
         onShare={handleShare}
         onBook={() => navigate(`/book/${id}`, { state: { branch } })}
       />
+
+      {/* Salon Photo Gallery (Branch + Shared Business Photos) */}
+      <BranchGallerySection photos={gallery} salonName={branch?.branchName} />
 
       {/* Services & Staff Grid */}
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">

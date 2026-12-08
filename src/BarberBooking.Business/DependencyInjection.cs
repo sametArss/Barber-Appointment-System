@@ -39,6 +39,8 @@ namespace BarberBooking.Business
             services.AddScoped<IFavoriteService, FavoriteManager>();
             services.AddScoped<IAppointmentReminderProcessor, AppointmentReminderProcessor>();
             services.AddScoped<ISuperAdminService, SuperAdminManager>();
+            services.AddSingleton<IFileStorageService, LocalFileStorageService>();
+            services.AddScoped<IMediaService, MediaManager>();
 
             return services;
         }

@@ -1,10 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, LocateFixed, MapPin, Pencil, Phone, Plus, X } from 'lucide-react';
+import {
+  Building2,
+  Facebook,
+  Images,
+  Instagram,
+  LocateFixed,
+  MapPin,
+  MessageCircle,
+  Pencil,
+  Phone,
+  Plus,
+  X,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { MediaGalleryManager } from '@/components/admin/MediaGalleryManager';
 import { Button, Input, Skeleton } from '@/components/ui';
 import { cn, getApiErrorMessage } from '@/lib/utils';
 import { adminService } from '@/services/adminService';
+import { resolveMediaUrl } from '@/services/mediaService';
 import type { BranchResponse, BusinessSubscriptionDetails } from '@/types/subscription';
 
 export const AdminBranchesPage: React.FC = () => {
@@ -13,6 +27,7 @@ export const AdminBranchesPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [openModal, setOpenModal] = useState(false);
   const [editingBranch, setEditingBranch] = useState<BranchResponse | null>(null);
+  const [galleryBranch, setGalleryBranch] = useState<BranchResponse | null>(null);
   const [creating, setCreating] = useState(false);
   const [locating, setLocating] = useState(false);
   const [subscription, setSubscription] = useState<BusinessSubscriptionDetails | null>(null);
@@ -24,6 +39,9 @@ export const AdminBranchesPage: React.FC = () => {
   const [address, setAddress] = useState('');
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
+  const [instagramUrl, setInstagramUrl] = useState('');
+  const [facebookUrl, setFacebookUrl] = useState('');
+  const [whatsAppPhone, setWhatsAppPhone] = useState('');
 
   const resetBranchForm = () => {
     setName('');
@@ -32,6 +50,9 @@ export const AdminBranchesPage: React.FC = () => {
     setAddress('');
     setLatitude('');
     setLongitude('');
+    setInstagramUrl('');
+    setFacebookUrl('');
+    setWhatsAppPhone('');
     setEditingBranch(null);
     setBranchActive(true);
   };
@@ -49,6 +70,9 @@ export const AdminBranchesPage: React.FC = () => {
     setAddress(branch.address);
     setLatitude(String(branch.latitude));
     setLongitude(String(branch.longitude));
+    setInstagramUrl(branch.instagramUrl ?? '');
+    setFacebookUrl(branch.facebookUrl ?? '');
+    setWhatsAppPhone(branch.whatsAppPhone ?? '');
     setBranchActive(branch.isActive);
     setOpenModal(true);
   };
@@ -123,6 +147,9 @@ export const AdminBranchesPage: React.FC = () => {
         address: address.trim(),
         latitude: lat,
         longitude: lng,
+        instagramUrl: instagramUrl.trim() || null,
+        facebookUrl: facebookUrl.trim() || null,
+        whatsAppPhone: whatsAppPhone.trim() || null,
       };
       const res = editingBranch
         ? await adminService.updateBranch({
@@ -247,9 +274,17 @@ export const AdminBranchesPage: React.FC = () => {
                 </div>
 
                 <div className="mt-4 flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-[#D97706] dark:border-amber-400/30 dark:text-amber-400">
-                    <Building2 className="h-5 w-5" />
-                  </div>
+                  {resolveMediaUrl(b.coverImageUrl) ? (
+                    <img
+                      src={resolveMediaUrl(b.coverImageUrl)!}
+                      alt={b.name}
+                      className="h-11 w-11 shrink-0 rounded-2xl border border-amber-500/25 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-[#D97706] dark:border-amber-400/30 dark:text-amber-400">
+                      <Building2 className="h-5 w-5" />
+                    </div>
+                  )}
                   <h2 className="truncate font-serif text-lg font-bold text-slate-900 dark:text-white">
                     {b.name}
                   </h2>
@@ -264,18 +299,46 @@ export const AdminBranchesPage: React.FC = () => {
                     <Phone className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
                     <span>{b.phoneNumber || 'Telefon belirtilmedi'}</span>
                   </p>
+                  {(b.instagramUrl || b.facebookUrl || b.whatsAppPhone) && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      {b.instagramUrl && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/10 px-2 py-0.5 text-[10px] font-semibold text-pink-600 dark:text-pink-300">
+                          <Instagram className="h-3 w-3" /> IG
+                        </span>
+                      )}
+                      {b.facebookUrl && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-600 dark:text-blue-300">
+                          <Facebook className="h-3 w-3" /> FB
+                        </span>
+                      )}
+                      {b.whatsAppPhone && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
+                          <MessageCircle className="h-3 w-3" /> WA
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-slate-100 pt-3.5 dark:border-white/10">
+              <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5 dark:border-white/10">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 w-full gap-2 rounded-[12px] text-xs font-semibold"
+                  className="h-9 w-full gap-1.5 rounded-[12px] text-xs font-semibold"
                   onClick={() => openEditModal(b)}
                 >
                   <Pencil className="h-3.5 w-3.5" />
-                  Şubeyi Düzenle
+                  Düzenle
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 w-full gap-1.5 rounded-[12px] border-amber-500/30 text-xs font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
+                  onClick={() => setGalleryBranch(b)}
+                >
+                  <Images className="h-3.5 w-3.5" />
+                  Fotoğraflar
                 </Button>
               </div>
             </article>
@@ -384,6 +447,38 @@ export const AdminBranchesPage: React.FC = () => {
                 />
               </div>
 
+              {/* Şubeye Özel Sosyal Medya & WhatsApp (Opsiyonel) */}
+              <div className="space-y-3 rounded-[16px] border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-white/10 dark:bg-slate-950/50">
+                <div>
+                  <p className="text-xs font-bold text-slate-800 dark:text-white">
+                    Sosyal Medya &amp; WhatsApp (Opsiyonel)
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Boş bırakırsanız işletme profilindeki ortak bağlantılar kullanılır.
+                  </p>
+                </div>
+                <Input
+                  label="Instagram"
+                  placeholder="@subeadi veya https://instagram.com/..."
+                  value={instagramUrl}
+                  onChange={(e) => setInstagramUrl(e.target.value)}
+                />
+                <Input
+                  label="Facebook"
+                  type="url"
+                  placeholder="https://facebook.com/..."
+                  value={facebookUrl}
+                  onChange={(e) => setFacebookUrl(e.target.value)}
+                />
+                <Input
+                  label="WhatsApp Numarası"
+                  type="tel"
+                  placeholder="0532 123 45 67"
+                  value={whatsAppPhone}
+                  onChange={(e) => setWhatsAppPhone(e.target.value)}
+                />
+              </div>
+
               {editingBranch && (
                 <label className="flex cursor-pointer items-center gap-2.5 rounded-[14px] border border-slate-200 bg-slate-50/70 p-3 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">
                   <input
@@ -418,6 +513,43 @@ export const AdminBranchesPage: React.FC = () => {
                 </Button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Branch Photo Gallery Modal */}
+      {galleryBranch && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setGalleryBranch(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95 sm:p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-white/10">
+              <div>
+                <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+                  {galleryBranch.name} — Fotoğraflar
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {galleryBranch.district}, {galleryBranch.city}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGalleryBranch(null)}
+                className="rounded-lg p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                aria-label="Kapat"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <MediaGalleryManager
+              branchId={galleryBranch.id}
+              onChanged={() => void fetchBranches()}
+            />
           </div>
         </div>
       )}

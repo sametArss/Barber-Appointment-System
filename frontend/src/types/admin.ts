@@ -18,6 +18,9 @@ export interface CreateBranchRequest {
   phoneNumber?: string;
   latitude: number;
   longitude: number;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  whatsAppPhone?: string | null;
 }
 
 export interface UpdateBranchRequest extends Omit<CreateBranchRequest, 'phoneNumber'> {
@@ -29,6 +32,9 @@ export interface UpdateBusinessRequest {
   name: string;
   description?: string;
   phoneNumber: string;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  whatsAppPhone?: string | null;
 }
 
 export interface CreateStaffRequest {
