@@ -15,6 +15,7 @@ namespace BarberBooking.Business
         public static IServiceCollection AddBusinessServices(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
+            services.Configure<GoogleAuthSettings>(configuration.GetSection("GoogleAuth"));
 
             services.AddHttpContextAccessor();
             services.AddScoped<ICurrentTenantService, CurrentTenantService>();

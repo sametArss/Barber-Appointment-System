@@ -1,4 +1,4 @@
-﻿using BarberBooking.Shared.DTOs.Auth;
+using BarberBooking.Shared.DTOs.Auth;
 using BarberBooking.Shared.Results;
 
 namespace BarberBooking.Business.Services
@@ -7,6 +7,7 @@ namespace BarberBooking.Business.Services
     {
         Task<IDataResult<AuthResponseDto>> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default);
         Task<IDataResult<AuthResponseDto>> LoginAsync(LoginRequestDto request, CancellationToken cancellationToken = default);
+        Task<IDataResult<AuthResponseDto>> LoginWithGoogleAsync(GoogleLoginRequestDto request, CancellationToken cancellationToken = default);
         Task<IDataResult<AuthResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto request, CancellationToken cancellationToken = default);
     }
 }

@@ -20,6 +20,11 @@ namespace BarberBooking.Shared.DTOs.Auth
         public string RefreshToken { get; set; } = string.Empty;
     }
 
+    public class GoogleLoginRequestDto
+    {
+        public string IdToken { get; set; } = string.Empty;
+    }
+
     public class AuthResponseDto
     {
         public string AccessToken { get; set; } = string.Empty;

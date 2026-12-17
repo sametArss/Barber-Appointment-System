@@ -20,6 +20,7 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { Button } from '@/components/ui';
 import { cn, getApiErrorMessage } from '@/lib/utils';
 import { adminService } from '@/services/adminService';
@@ -1041,6 +1042,12 @@ export const RegisterPage: React.FC = () => {
               </div>
             )}
           </form>
+
+          {mode === 'customer' && (
+            <div className="mt-5">
+              <GoogleSignInButton mode="signup" />
+            </div>
+          )}
         </motion.div>
 
         {/* Below Card Login Link */}

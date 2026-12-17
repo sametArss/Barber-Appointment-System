@@ -4,6 +4,7 @@ import { ArrowRight, Eye, EyeOff, Lock, Mail, Scissors } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { Button } from '@/components/ui';
 import { cn, getApiErrorMessage } from '@/lib/utils';
 import { authService } from '@/services/authService';
@@ -225,6 +226,10 @@ export const LoginPage: React.FC = () => {
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
+
+          <div className="mt-5">
+            <GoogleSignInButton mode="signin" />
+          </div>
 
           {import.meta.env.DEV && (
             <>

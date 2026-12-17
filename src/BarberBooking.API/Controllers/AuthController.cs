@@ -1,4 +1,4 @@
-﻿using BarberBooking.Business.Services;
+using BarberBooking.Business.Services;
 using BarberBooking.Shared.DTOs.Auth;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,6 +35,21 @@ namespace BarberBooking.API.Controllers
         public async Task<IActionResult> Login([FromBody] LoginRequestDto request, CancellationToken cancellationToken)
         {
             var result = await _authService.LoginAsync(request, cancellationToken);
+            if (!result.Success)
+            {
+                return StatusCode(result.StatusCode, result);
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPost("google")]
+        [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginRequestDto request, CancellationToken cancellationToken)
+        {
+            var result = await _authService.LoginWithGoogleAsync(request, cancellationToken);
             if (!result.Success)
             {
                 return StatusCode(result.StatusCode, result);

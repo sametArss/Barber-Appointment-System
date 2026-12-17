@@ -21,6 +21,8 @@ namespace BarberBooking.Entities.Identity
 
         public bool IsEmailVerified { get; set; } = false;
 
+        public string? GoogleSubjectId { get; set; }
+
         public bool IsActive { get; set; } = true;
 
         public int FailedLoginAttempts { get; set; } = 0;

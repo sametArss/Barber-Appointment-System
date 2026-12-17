@@ -14,6 +14,13 @@ namespace BarberBooking.DataAccess.Configurations
             // Login ve Register performans + eşzamanlı duplicate e-posta koruması
             builder.HasIndex(u => u.NormalizedEmail)
                 .IsUnique();
+
+            builder.Property(u => u.GoogleSubjectId)
+                .HasMaxLength(128);
+
+            builder.HasIndex(u => u.GoogleSubjectId)
+                .IsUnique()
+                .HasFilter("\"GoogleSubjectId\" IS NOT NULL");
         }
     }
 }
