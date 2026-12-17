@@ -1,3 +1,4 @@
+using BarberBooking.Business.Caching;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Common;
@@ -12,11 +13,13 @@ namespace BarberBooking.Business.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
+        private readonly ICacheService _cacheService;
 
-        public ServiceManager(IUnitOfWork unitOfWork, ICurrentTenantService tenantService)
+        public ServiceManager(IUnitOfWork unitOfWork, ICurrentTenantService tenantService, ICacheService cacheService)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
+            _cacheService = cacheService;
         }
 
         public async Task<IDataResult<ServiceResponseDto>> CreateServiceAsync(CreateServiceRequestDto request, CancellationToken cancellationToken = default)
@@ -95,6 +98,11 @@ namespace BarberBooking.Business.Services
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            foreach (var branchId in assignedBranchIds)
+            {
+                await _cacheService.RemoveAsync($"branch-services:{branchId}", cancellationToken);
+            }
 
             var response = new ServiceResponseDto
             {
@@ -260,6 +268,15 @@ namespace BarberBooking.Business.Services
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
+            var affectedBranchIds = existingBranchServices
+                .Select(bs => bs.BranchId)
+                .Concat(assignedBranchIds)
+                .Distinct();
+            foreach (var branchId in affectedBranchIds)
+            {
+                await _cacheService.RemoveAsync($"branch-services:{branchId}", cancellationToken);
+            }
+
             var response = new ServiceResponseDto
             {
                 Id = service.Id,
@@ -296,8 +313,19 @@ namespace BarberBooking.Business.Services
                 return Result.Fail("Hizmet bulunamadı.", 404);
             }
 
+            var affectedBranchIds = await _unitOfWork.Repository<BranchService>().QueryAsNoTracking()
+                .Where(bs => bs.ServiceId == serviceId)
+                .Select(bs => bs.BranchId)
+                .Distinct()
+                .ToListAsync(cancellationToken);
+
             serviceRepo.Remove(service);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            foreach (var branchId in affectedBranchIds)
+            {
+                await _cacheService.RemoveAsync($"branch-services:{branchId}", cancellationToken);
+            }
 
             return Result.Ok("Hizmet başarıyla silindi.");
         }
@@ -395,11 +423,19 @@ namespace BarberBooking.Business.Services
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _cacheService.RemoveAsync($"branch-services:{request.BranchId}", cancellationToken);
             return Result.Ok("Şube hizmet ayarları güncellendi.");
         }
 
         public async Task<IDataResult<IReadOnlyList<BranchServiceResponseDto>>> GetBranchServicesAsync(Guid branchId, CancellationToken cancellationToken = default)
         {
+            var cacheKey = $"branch-services:{branchId}";
+            var cached = await _cacheService.GetAsync<List<BranchServiceResponseDto>>(cacheKey, cancellationToken);
+            if (cached != null)
+            {
+                return DataResult<IReadOnlyList<BranchServiceResponseDto>>.Ok(cached);
+            }
+
             var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(b => b.Id == branchId && b.IsActive, cancellationToken);
             if (branch == null)
             {
@@ -425,6 +461,8 @@ namespace BarberBooking.Business.Services
                 FinalDurationMinutes = bs.DurationOverride ?? bs.Service.DurationMinutes,
                 IsActive = bs.IsActive
             }).ToList();
+
+            await _cacheService.SetAsync(cacheKey, response, TimeSpan.FromMinutes(10), cancellationToken);
 
             return DataResult<IReadOnlyList<BranchServiceResponseDto>>.Ok(response);
         }

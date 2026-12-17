@@ -1,5 +1,6 @@
 using System.Reflection;
 using FluentValidation;
+using BarberBooking.Business.Caching;
 using BarberBooking.Business.Security;
 using BarberBooking.Business.Services;
 using BarberBooking.Entities.Common;
@@ -18,6 +19,8 @@ namespace BarberBooking.Business
             services.Configure<GoogleAuthSettings>(configuration.GetSection("GoogleAuth"));
 
             services.AddHttpContextAccessor();
+            services.AddSingleton<ICacheService, RedisCacheService>();
+            services.AddSingleton<IDistributedLockService, RedisDistributedLockService>();
             services.AddScoped<ICurrentTenantService, CurrentTenantService>();
             services.AddSingleton<IPasswordHasher, PasswordHasher>();
             services.AddScoped<ITokenService, TokenService>();

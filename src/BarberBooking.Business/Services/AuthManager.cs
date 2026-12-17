@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using BarberBooking.Business.Caching;
 using BarberBooking.Business.Security;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Businesses;
@@ -19,17 +20,20 @@ namespace BarberBooking.Business.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenService _tokenService;
         private readonly GoogleAuthSettings _googleAuthSettings;
+        private readonly ICacheService _cacheService;
 
         public AuthManager(
             IUnitOfWork unitOfWork,
             IPasswordHasher passwordHasher,
             ITokenService tokenService,
-            IOptions<GoogleAuthSettings> googleAuthOptions)
+            IOptions<GoogleAuthSettings> googleAuthOptions,
+            ICacheService cacheService)
         {
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
             _googleAuthSettings = googleAuthOptions.Value;
+            _cacheService = cacheService;
         }
 
         public async Task<IDataResult<AuthResponseDto>> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default)
@@ -371,6 +375,43 @@ namespace BarberBooking.Business.Services
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return DataResult<AuthResponseDto>.Ok(tokenResponse, "Token başarıyla yenilendi.");
+        }
+
+        public async Task<IResult> LogoutAsync(
+            string? accessTokenJti,
+            DateTimeOffset? accessTokenExpiresAt,
+            string? refreshToken = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (!string.IsNullOrWhiteSpace(accessTokenJti))
+            {
+                var remainingTtl = accessTokenExpiresAt.HasValue
+                    ? accessTokenExpiresAt.Value - DateTimeOffset.UtcNow
+                    : TimeSpan.FromHours(1);
+
+                if (remainingTtl > TimeSpan.Zero)
+                {
+                    await _cacheService.SetAsync($"blacklist:{accessTokenJti}", "revoked", remainingTtl, cancellationToken);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(refreshToken))
+            {
+                var incomingTokenHash = HashToken(refreshToken.Trim());
+                var refreshTokenRepo = _unitOfWork.Repository<RefreshToken>();
+                var storedToken = await refreshTokenRepo.FirstOrDefaultAsync(
+                    rt => rt.TokenHash == incomingTokenHash && rt.RevokedAt == null,
+                    cancellationToken);
+
+                if (storedToken != null)
+                {
+                    storedToken.RevokedAt = DateTime.UtcNow;
+                    refreshTokenRepo.Update(storedToken);
+                    await _unitOfWork.SaveChangesAsync(cancellationToken);
+                }
+            }
+
+            return Result.Ok("Oturum başarıyla sonlandırıldı.");
         }
 
         private static string HashToken(string token)

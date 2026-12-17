@@ -3,6 +3,7 @@ using BarberBooking.API.Filters;
 using BarberBooking.API.Logging;
 using BarberBooking.API.Middlewares;
 using BarberBooking.Business;
+using BarberBooking.Business.Caching;
 using BarberBooking.DataAccess;
 using BarberBooking.DataAccess.Context;
 using BarberBooking.DataAccess.Seed;
@@ -19,6 +20,8 @@ using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Compact;
+using StackExchange.Redis;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
@@ -54,6 +57,22 @@ builder.Host.UseSerilog((context, services, configuration) =>
         .WriteTo.Sink(new InMemoryLogSink(liveLogBuffer));
 });
 
+// Redis Bağlantısı (Singleton, AbortOnConnectFail = false ile Graceful Degradation)
+var redisConnectionString = builder.Configuration.GetConnectionString("Redis") ?? "localhost:6379";
+var redisOptions = ConfigurationOptions.Parse(redisConnectionString);
+redisOptions.AbortOnConnectFail = false;
+redisOptions.ConnectTimeout = 2000;
+redisOptions.SyncTimeout = 2000;
+redisOptions.AsyncTimeout = 2000;
+
+var redisConnection = ConnectionMultiplexer.Connect(redisOptions);
+builder.Services.AddSingleton<IConnectionMultiplexer>(redisConnection);
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = redisConnectionString;
+    options.ConnectionMultiplexerFactory = () => Task.FromResult<IConnectionMultiplexer>(redisConnection);
+});
+
 // DataAccess & Business Kayıtları
 builder.Services.AddDataAccess(builder.Configuration);
 builder.Services.AddBusinessServices(builder.Configuration);
@@ -63,9 +82,10 @@ builder.Services.AddHostedService<AppointmentReminderBackgroundService>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-// Health Checks Kaydı (Database Kontrolü ile)
+// Health Checks Kaydı (Database + Redis Kontrolü ile)
 builder.Services.AddHealthChecks()
-    .AddDbContextCheck<BarberBookingDbContext>("Database");
+    .AddDbContextCheck<BarberBookingDbContext>("Database")
+    .AddRedis(redisConnectionString, name: "Redis");
 
 // JWT Authentication Kaydı (eksik veya zayıf secret varsa startup'ta hata fırlat)
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
@@ -92,6 +112,23 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = jwtSettings.Audience,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
         ClockSkew = TimeSpan.Zero
+    };
+
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var jti = context.Principal?.FindFirstValue(JwtRegisteredClaimNames.Jti);
+            if (!string.IsNullOrWhiteSpace(jti))
+            {
+                var cacheService = context.HttpContext.RequestServices.GetRequiredService<ICacheService>();
+                var isBlacklisted = await cacheService.ExistsAsync($"blacklist:{jti}", context.HttpContext.RequestAborted);
+                if (isBlacklisted)
+                {
+                    context.Fail("Oturum sonlandırılmış.");
+                }
+            }
+        }
     };
 });
 

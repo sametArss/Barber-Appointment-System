@@ -1,5 +1,8 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using BarberBooking.Business.Services;
 using BarberBooking.Shared.DTOs.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BarberBooking.API.Controllers
@@ -64,6 +67,29 @@ namespace BarberBooking.API.Controllers
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequestDto request, CancellationToken cancellationToken)
         {
             var result = await _authService.RefreshTokenAsync(request, cancellationToken);
+            if (!result.Success)
+            {
+                return StatusCode(result.StatusCode, result);
+            }
+
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpPost("logout")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> Logout([FromBody] LogoutRequestDto? request, CancellationToken cancellationToken)
+        {
+            var jti = User.FindFirstValue(JwtRegisteredClaimNames.Jti);
+            DateTimeOffset? expiresAt = null;
+            var expClaim = User.FindFirstValue(JwtRegisteredClaimNames.Exp);
+            if (!string.IsNullOrWhiteSpace(expClaim) && long.TryParse(expClaim, out var expUnix))
+            {
+                expiresAt = DateTimeOffset.FromUnixTimeSeconds(expUnix);
+            }
+
+            var result = await _authService.LogoutAsync(jti, expiresAt, request?.RefreshToken, cancellationToken);
             if (!result.Success)
             {
                 return StatusCode(result.StatusCode, result);

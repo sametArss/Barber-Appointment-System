@@ -1,3 +1,6 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using BarberBooking.Business.Caching;
 using BarberBooking.Business.Security;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Appointments;
@@ -8,6 +11,7 @@ using BarberBooking.Entities.Identity;
 using BarberBooking.Entities.Reviews;
 using BarberBooking.Shared.DTOs.Customer;
 using BarberBooking.Shared.Results;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using BusinessEntity = BarberBooking.Entities.Businesses.Business;
 
@@ -18,15 +22,21 @@ namespace BarberBooking.Business.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
         private readonly IPasswordHasher _passwordHasher;
+        private readonly ICacheService _cacheService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public CustomerManager(
             IUnitOfWork unitOfWork,
             ICurrentTenantService tenantService,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ICacheService cacheService,
+            IHttpContextAccessor httpContextAccessor)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
             _passwordHasher = passwordHasher;
+            _cacheService = cacheService;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<IDataResult<CustomerProfileResponseDto>> GetMyProfileAsync(CancellationToken cancellationToken = default)
@@ -133,6 +143,24 @@ namespace BarberBooking.Business.Services
                 .ExecuteUpdateAsync(
                     setters => setters.SetProperty(rt => rt.RevokedAt, nowUtc),
                     cancellationToken);
+
+            // Mevcut Access Token'ı da Redis blacklist'e ekle
+            var currentUser = _httpContextAccessor.HttpContext?.User;
+            var jti = currentUser?.FindFirst(JwtRegisteredClaimNames.Jti)?.Value;
+            if (!string.IsNullOrWhiteSpace(jti))
+            {
+                var remainingTtl = TimeSpan.FromHours(1);
+                var expClaim = currentUser?.FindFirst(JwtRegisteredClaimNames.Exp)?.Value;
+                if (!string.IsNullOrWhiteSpace(expClaim) && long.TryParse(expClaim, out var expUnix))
+                {
+                    remainingTtl = DateTimeOffset.FromUnixTimeSeconds(expUnix) - DateTimeOffset.UtcNow;
+                }
+
+                if (remainingTtl > TimeSpan.Zero)
+                {
+                    await _cacheService.SetAsync($"blacklist:{jti}", "revoked", remainingTtl, cancellationToken);
+                }
+            }
 
             return Result.Ok("Şifreniz başarıyla değiştirildi.");
         }

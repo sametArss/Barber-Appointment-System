@@ -1,3 +1,4 @@
+using BarberBooking.Business.Caching;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Businesses;
@@ -19,19 +20,32 @@ namespace BarberBooking.Business.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
         private readonly INotificationService _notificationService;
+        private readonly ICacheService _cacheService;
+        private readonly IDistributedLockService _distributedLockService;
 
         public AppointmentManager(
             IUnitOfWork unitOfWork,
             ICurrentTenantService tenantService,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            ICacheService cacheService,
+            IDistributedLockService distributedLockService)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
             _notificationService = notificationService;
+            _cacheService = cacheService;
+            _distributedLockService = distributedLockService;
         }
 
         public async Task<IDataResult<IReadOnlyList<AvailableSlotResponseDto>>> GetAvailableSlotsAsync(AvailableSlotsQueryDto query, CancellationToken cancellationToken = default)
         {
+            var cacheKey = $"slots:{query.BranchId}:{query.StaffProfileId}:{query.ServiceId}:{query.Date:yyyy-MM-dd}";
+            var cachedSlots = await _cacheService.GetAsync<List<AvailableSlotResponseDto>>(cacheKey, cancellationToken);
+            if (cachedSlots != null)
+            {
+                return DataResult<IReadOnlyList<AvailableSlotResponseDto>>.Ok(cachedSlots);
+            }
+
             var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(b => b.Id == query.BranchId, cancellationToken);
             if (branch == null || !branch.IsActive)
             {
@@ -168,6 +182,8 @@ namespace BarberBooking.Business.Services
                 });
             }
 
+            await _cacheService.SetAsync(cacheKey, availableSlots, TimeSpan.FromMinutes(2), cancellationToken);
+
             return DataResult<IReadOnlyList<AvailableSlotResponseDto>>.Ok(availableSlots);
         }
 
@@ -177,6 +193,15 @@ namespace BarberBooking.Business.Services
             if (!customerUserId.HasValue)
             {
                 return DataResult<AppointmentResponseDto>.Fail("Randevu oluşturmak için oturum açmalısınız.", 401);
+            }
+
+            var lockKey = $"lock:appointment:{request.StaffProfileId}:{request.StartAt.ToUniversalTime():yyyyMMddHHmm}";
+            await using var appointmentLock = await _distributedLockService.AcquireLockAsync(lockKey, TimeSpan.FromSeconds(10), cancellationToken);
+            if (appointmentLock == null)
+            {
+                return DataResult<AppointmentResponseDto>.Fail(
+                    "Seçilen zaman dilimi şu an başka bir işlem tarafından rezerve ediliyor. Lütfen tekrar deneyin.",
+                    409);
             }
 
             var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(b => b.Id == request.BranchId, cancellationToken);
@@ -354,6 +379,8 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.Repository<AppointmentStatusHistory>().AddAsync(statusHistory, cancellationToken);
                 await _unitOfWork.CommitTransactionAsync(cancellationToken);
 
+                await _cacheService.RemoveByPrefixAsync($"slots:{appointment.BranchId}:{appointment.StaffProfileId}", cancellationToken);
+
                 var customer = await _unitOfWork.Repository<User>().GetByIdAsync(customerUserId.Value, cancellationToken);
                 var staff = await _unitOfWork.Repository<StaffProfile>().Query()
                     .Include(sp => sp.BusinessMember).ThenInclude(bm => bm.User)
@@ -470,6 +497,8 @@ namespace BarberBooking.Business.Services
 
             await _unitOfWork.Repository<AppointmentStatusHistory>().AddAsync(history, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            await _cacheService.RemoveByPrefixAsync($"slots:{appointment.BranchId}:{appointment.StaffProfileId}", cancellationToken);
 
             var cancelDate = appointment.StartAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd.MM.yyyy HH:mm");
             if (isCustomer)
@@ -624,6 +653,8 @@ namespace BarberBooking.Business.Services
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            await _cacheService.RemoveByPrefixAsync($"slots:{appointment.BranchId}:{appointment.StaffProfileId}", cancellationToken);
 
             var apptDateStr = appointment.StartAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd.MM.yyyy HH:mm");
             var (notifType, notifTitle, notifMessage) = newStatus switch
@@ -1054,6 +1085,7 @@ namespace BarberBooking.Business.Services
                 try
                 {
                     await _unitOfWork.SaveChangesAsync(cancellationToken);
+                    await _cacheService.RemoveByPrefixAsync($"slots:{appointment.BranchId}:{appointment.StaffProfileId}", cancellationToken);
                 }
                 catch (DbUpdateException ex) when (IsOverlapExclusionViolation(ex))
                 {
