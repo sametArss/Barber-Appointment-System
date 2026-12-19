@@ -54,6 +54,8 @@ namespace BarberBooking.Business.Services
             var emailNormalized = emailTrimmed.ToUpperInvariant();
             var userRepo = _unitOfWork.Repository<User>();
 
+            return await _unitOfWork.ExecuteWithRetryAsync<IDataResult<StaffResponseDto>>(async () =>
+            {
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
@@ -228,6 +230,7 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 throw;
             }
+            }, cancellationToken);
         }
 
         public async Task<IResult> AssignBranchesAsync(AssignStaffBranchesRequestDto request, CancellationToken cancellationToken = default)

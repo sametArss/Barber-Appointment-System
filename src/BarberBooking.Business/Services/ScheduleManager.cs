@@ -65,6 +65,8 @@ namespace BarberBooking.Business.Services
                 }
             }
 
+            return await _unitOfWork.ExecuteWithRetryAsync<IResult>(async () =>
+            {
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
@@ -117,6 +119,7 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 throw;
             }
+            }, cancellationToken);
         }
 
         public async Task<IDataResult<IReadOnlyList<WorkingHourResponseDto>>> GetBranchWorkingHoursAsync(Guid branchId, CancellationToken cancellationToken = default)
@@ -275,6 +278,8 @@ namespace BarberBooking.Business.Services
                 }
             }
 
+            return await _unitOfWork.ExecuteWithRetryAsync<IResult>(async () =>
+            {
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
@@ -328,6 +333,7 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 throw;
             }
+            }, cancellationToken);
         }
 
         public async Task<IDataResult<IReadOnlyList<WorkingHourResponseDto>>> GetStaffWorkingHoursAsync(Guid staffProfileId, Guid branchId, CancellationToken cancellationToken = default)

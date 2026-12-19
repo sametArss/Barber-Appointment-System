@@ -32,6 +32,9 @@ namespace BarberBooking.Business.Services
 
         public async Task<(int RemindersSent, int ExpiredReschedules)> ProcessAsync(CancellationToken cancellationToken = default)
         {
+            var strategy = _dbContext.Database.CreateExecutionStrategy();
+            return await strategy.ExecuteAsync(async () =>
+            {
             // Multi-replica güvenliği: transaction-scoped PostgreSQL advisory lock
             // Aynı anda birden fazla API sunucusu çalışsa bile bu turu yalnızca 1 sunucu yürütür
             await using var lockTx = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
@@ -246,6 +249,7 @@ namespace BarberBooking.Business.Services
 
             await lockTx.CommitAsync(cancellationToken);
             return (remindersSent, expiredCount);
+            });
         }
 
         private static string FormatLocalTime(DateTimeOffset utc, string? timeZoneId, string format)

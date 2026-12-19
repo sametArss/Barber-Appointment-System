@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using BarberBooking.DataAccess.Context;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace BarberBooking.DataAccess.Repositories
@@ -81,6 +82,12 @@ namespace BarberBooking.DataAccess.Repositories
                     _currentTransaction = null;
                 }
             }
+        }
+
+        public async Task<TResult> ExecuteWithRetryAsync<TResult>(Func<Task<TResult>> operation, CancellationToken cancellationToken = default)
+        {
+            var strategy = _context.Database.CreateExecutionStrategy();
+            return await strategy.ExecuteAsync(async () => await operation());
         }
 
         public void Dispose()

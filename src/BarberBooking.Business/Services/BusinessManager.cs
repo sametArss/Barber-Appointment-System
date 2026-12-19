@@ -43,6 +43,8 @@ namespace BarberBooking.Business.Services
                 return DataResult<BusinessResponseDto>.Fail("Zaten bir işletmeye sahipsiniz veya üyesisiniz.", 400);
             }
 
+            return await _unitOfWork.ExecuteWithRetryAsync<IDataResult<BusinessResponseDto>>(async () =>
+            {
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
@@ -170,6 +172,7 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 throw;
             }
+            }, cancellationToken);
         }
 
         public async Task<IDataResult<BranchResponseDto>> AddBranchAsync(CreateBranchRequestDto request, CancellationToken cancellationToken = default)

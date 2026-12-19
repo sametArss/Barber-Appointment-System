@@ -374,6 +374,8 @@ namespace BarberBooking.Business.Services
                 return DataResult<AppointmentResponseDto>.Fail("Personel seçilen saat aralığında kapalı veya izinlidir.", 400);
             }
 
+            return await _unitOfWork.ExecuteWithRetryAsync<IDataResult<AppointmentResponseDto>>(async () =>
+            {
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
@@ -474,6 +476,7 @@ namespace BarberBooking.Business.Services
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 throw;
             }
+            }, cancellationToken);
         }
 
         private static bool IsOverlapExclusionViolation(DbUpdateException ex)
