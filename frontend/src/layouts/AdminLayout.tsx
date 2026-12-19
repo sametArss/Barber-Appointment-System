@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { MakasLogo } from '@/components/common/MakasLogo';
 import { NotificationBell } from '@/components/common/NotificationBell';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { Badge, Button } from '@/components/ui';
@@ -60,39 +61,27 @@ export const AdminLayout: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#FAFAFA] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
+    <div className="flex min-h-screen bg-[#FAF9F6] text-[#18181B] dark:bg-[#0C0C0E] dark:text-[#FAF9F6] transition-colors duration-150">
       {/* Mobile Sidebar Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
-      {/* Collapsible Modern Dashboard Sidebar (250px) */}
+      {/* Collapsible Minimal Dashboard Sidebar (250px) */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200/80 bg-white/85 dark:border-amber-500/15 dark:bg-[#0F172A]/90 backdrop-blur-2xl transition-all duration-200 lg:static shadow-sm',
+          'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417] transition-all duration-150 lg:static',
           collapsed ? 'lg:w-20' : 'lg:w-[250px]',
           mobileMenuOpen ? 'w-[250px] translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-200/70 dark:border-amber-500/15 px-4">
-          <Link to="/admin/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 text-[#D97706] dark:border-amber-400/40 dark:text-amber-400 shadow-sm dark:shadow-[0_0_16px_rgba(245,158,11,0.25)]">
-              <Scissors className="h-5 w-5" />
-            </div>
-            {!collapsed && (
-              <div className="truncate">
-                <span className="block font-serif text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-                  Salon<span className="text-[#D97706] dark:text-amber-400">Yönetim</span>
-                </span>
-                <span className="block text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
-                  {employeeOnly ? 'Çalışan Portalı' : 'İşletme Portalı'}
-                </span>
-              </div>
-            )}
+        <div className="flex h-[72px] items-center justify-between border-b border-[#E4E4E7] dark:border-zinc-800 px-4">
+          <Link to="/admin/dashboard" className="flex items-center gap-2 overflow-hidden">
+            <MakasLogo size="sm" showWordmark={!collapsed} />
           </Link>
 
           <button

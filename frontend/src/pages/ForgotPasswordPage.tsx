@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, KeyRound, Lock, Mail, Scissors, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, KeyRound, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import { MakasLogo } from '@/components/common/MakasLogo';
 import { Button } from '@/components/ui';
 import { getApiErrorMessage } from '@/lib/utils';
 import { authService } from '@/services/authService';
@@ -63,17 +64,15 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-10 dark:bg-[#0B0F19]">
-      <div className="w-full max-w-md rounded-[28px] border border-slate-200/80 bg-white/95 p-8 shadow-xl backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/90">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-            <Scissors className="h-5 w-5" />
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] px-4 py-10 dark:bg-[#0C0C0E]">
+      <div className="w-full max-w-md rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-8 dark:border-zinc-800 dark:bg-[#141417]">
+        <div className="mb-6 flex flex-col gap-4">
+          <MakasLogo size="md" />
           <div>
-            <h1 className="font-serif text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl font-bold text-[#18181B] dark:text-[#FAF9F6]">
               Şifre Sıfırlama
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
               {step === 'request'
                 ? 'Kayıtlı e-posta adresinize 6 haneli doğrulama kodu gönderin.'
                 : 'E-postanıza gelen 6 haneli kodu ve yeni şifrenizi girin.'}

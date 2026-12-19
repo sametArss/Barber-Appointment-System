@@ -13,6 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { MakasLogo } from '@/components/common/MakasLogo';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -38,36 +39,24 @@ export const SuperAdminLayout: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#FAFAFA] text-slate-900 transition-colors duration-300 dark:bg-[#0B1120] dark:text-slate-100">
+    <div className="flex min-h-screen bg-[#FAF9F6] text-[#18181B] transition-colors duration-150 dark:bg-[#0C0C0E] dark:text-[#FAF9F6]">
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-2xl transition-all duration-200 dark:border-amber-500/15 dark:bg-[#0F172A]/95 lg:static',
+          'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#E4E4E7] bg-[#FFFFFF] transition-all duration-150 dark:border-zinc-800 dark:bg-[#141417] lg:static',
           collapsed ? 'lg:w-20' : 'lg:w-[250px]',
           mobileMenuOpen ? 'w-[250px] translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200/70 px-4 dark:border-amber-500/15">
-          <Link to="/superadmin/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 text-[#D97706] shadow-sm dark:border-amber-400/40 dark:text-amber-400">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            {!collapsed && (
-              <div className="truncate">
-                <span className="block font-serif text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-                  Barber<span className="text-[#D97706] dark:text-amber-400">SaaS</span>
-                </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                  SuperAdmin Portalı
-                </span>
-              </div>
-            )}
+        <div className="flex h-[72px] items-center justify-between border-b border-[#E4E4E7] px-4 dark:border-zinc-800">
+          <Link to="/superadmin/dashboard" className="flex items-center gap-2 overflow-hidden">
+            <MakasLogo size="sm" showWordmark={!collapsed} />
           </Link>
 
           <button
@@ -101,8 +90,8 @@ export const SuperAdminLayout: React.FC = () => {
                   cn(
                     'flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm font-medium transition-all duration-200',
                     isActive
-                      ? 'bg-[#D97706] font-semibold text-white shadow-md shadow-amber-600/20 dark:bg-amber-500 dark:text-slate-950'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white',
+                      ? 'bg-[#18181B] font-semibold text-[#FFFFFF] dark:bg-[#FAF9F6] dark:text-[#18181B]'
+                      : 'text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100',
                     collapsed && 'lg:justify-center lg:px-2',
                   )
                 }

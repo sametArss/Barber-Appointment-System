@@ -16,7 +16,7 @@ const CONTENT: Record<
     sections: [
       {
         heading: '1. Veri Sorumlusu ve İşleme Amacı',
-        body: 'BarberBooking platformu kapsamında ad, soyad, e-posta adresi, telefon numarası, konum ve randevu geçmişi verileriniz; online randevu oluşturulması, salon ve personel eşleştirmesi, hatırlatma bildirimlerinin iletilmesi ve platform güvenliğinin sağlanması amaçlarıyla işlenmektedir.',
+        body: 'MakasStudio platformu kapsamında ad, soyad, e-posta adresi, telefon numarası, konum ve randevu geçmişi verileriniz; online randevu oluşturulması, salon ve uzman eşleştirmesi, hatırlatma bildirimlerinin iletilmesi ve platform güvenliğinin sağlanması amaçlarıyla işlenmektedir.',
       },
       {
         heading: '2. Verilerin Aktarılması',
@@ -44,7 +44,7 @@ const CONTENT: Record<
   },
   terms: {
     title: 'Kullanım Koşulları',
-    subtitle: 'BarberBooking Müşteri ve İşletme Kullanım Şartları',
+    subtitle: 'MakasStudio Müşteri ve İşletme Kullanım Şartları',
     sections: [
       {
         heading: '1. Randevu ve İptal Politikası',
@@ -71,16 +71,16 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
         Ana Sayfaya Dön
       </Link>
 
-      <div className="rounded-[24px] border border-slate-200/80 bg-white/95 p-8 shadow-sm dark:border-white/10 dark:bg-slate-900/80">
+      <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-8 dark:border-zinc-800 dark:bg-[#141417]">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] text-[#C87D55] dark:border-zinc-800 dark:bg-zinc-900">
             {type === 'terms' ? <FileText className="h-5 w-5" /> : <Shield className="h-5 w-5" />}
           </div>
           <div>
-            <h1 className="font-serif text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl font-bold text-[#18181B] dark:text-[#FAF9F6]">
               {doc.title}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{doc.subtitle}</p>
+            <p className="text-xs text-[#71717A] dark:text-zinc-400">{doc.subtitle}</p>
           </div>
         </div>
 
