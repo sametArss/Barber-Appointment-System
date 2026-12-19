@@ -50,24 +50,59 @@
 
 ---
 
-## 4. Object Storage & CDN (Salon Fotoğrafları — Çoklu Sunucu Ölçekleme)
+## 4. Object Storage & CDN (Salon Fotoğrafları — Sistem %100 Hazır, Sadece Anahtar Girilecek)
 **Önerilen Sağlayıcılar:** Cloudflare R2 (egress ücretsiz, S3 uyumlu) veya AWS S3 / MinIO.
 
-* **Hazır Altyapı:** `IFileStorageService` arayüzü ve `MediaManager` (ImageSharp WebP dönüşümü + EXIF temizleme + magic-bytes doğrulama) hazır.
-* **Gerekli Ortam Değişkenleri:**
-  * `Storage__Provider=S3`
-  * `Storage__Endpoint=https://<account_id>.r2.cloudflarestorage.com`
-  * `Storage__Bucket=barberbooking-media`
-  * `Storage__AccessKey=...`
-  * `Storage__SecretKey=...`
-  * `Storage__PublicBaseUrl=https://cdn.barberbooking.com`
-* **Kodda Değişecek Yerler:**
-  * `AWSSDK.S3` paketi ile `S3FileStorageService : IFileStorageService` yazıp `LocalFileStorageService` yerine register et.
+* **Hazır Kod Noktaları (Dokunmana gerek yok):**
+  * Backend: `IFileStorageService`, `LocalFileStorageService`, **`S3FileStorageService`** (`AWSSDK.S3`, Cloudflare R2 `DisablePayloadSigning` + `Cache-Control: immutable` uyumlu), `MediaManager` (ImageSharp WebP dönüşümü + EXIF temizleme + magic-bytes doğrulama) ve `DependencyInjection.cs` içinde `Storage:Provider=S3` otomatik geçişi hazır.
+  * Frontend: `HomePage.tsx` (16:10 kapak fotoğrafı), `ExplorePage.tsx`, `BranchHeroSection.tsx` (galeri + lightbox), `AdminBranchesPage.tsx` (fotoğraf yükleme/kapak seçme/silme) ve `resolveMediaUrl()` (hem `/uploads/...` hem `https://cdn...` tam URL destekli) hazır.
+  * Docker: `docker-compose.prod.yml` ve `.env.example` içinde `STORAGE_*` değişkenleri tanımlı.
+* **Senin Dolduracağın Adımlar (`.env`):**
+  ```env
+  STORAGE_PROVIDER=S3
+  STORAGE_ENDPOINT=https://<account_id>.r2.cloudflarestorage.com
+  STORAGE_REGION=auto
+  STORAGE_BUCKET=makasstudio-media
+  STORAGE_ACCESS_KEY=...
+  STORAGE_SECRET_KEY=...
+  STORAGE_PUBLIC_BASE_URL=https://cdn.makasstudio.com
+  ```
+  *(Bu değerler boş bırakıldığında sistem yerel disk `/uploads` ile kesintisiz çalışmaya devam eder.)*
 
 ---
 
 ## 5. Google OAuth & Production Domain / TLS
-* **Google Cloud Console:** OAuth 2.0 Web Client ID oluşturup `.env` içine `GOOGLE_CLIENT_ID` olarak gir (Authorized JavaScript Origins'e canlı domainini ekle).
-* **SSL / HTTPS Sertifikası:** Cloudflare Proxy veya Nginx + Certbot (Let's Encrypt) ile 443 portunda TLS termination aç.
-* **Production Secret'ları:** `.env.example` dosyasını `.env` olarak kopyala, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET_KEY` (32+ karakter rastgele) ve `INITIAL_ADMIN_PASSWORD` değerlerini güçlü şifrelerle doldur; `appsettings.json` içindeki lokal geliştirme şifrelerini canlı ortamda env değişkenleriyle override et.
+
+### A. Google ile Giriş (Sistem %100 Hazır — Sadece Client ID Girilecek)
+> **Neden Docker'da şu an görünmüyor?** `GoogleSignInButton.tsx` production build'de (`npm run build`) `VITE_GOOGLE_CLIENT_ID` boşsa son kullanıcıya bozuk buton göstermemek için kendini gizler (`return null`). Aşağıdaki tek değeri girdiğinde hem **Giriş Yap** (`/login`) hem **Kayıt Ol** (`/register`) ekranında otomatik aktif olur.
+
+* **Hazır Kod Noktaları (Dokunmana gerek yok):**
+  * Backend: `POST /api/auth/google` (`src/BarberBooking.API/Controllers/AuthController.cs`), `AuthManager.LoginWithGoogleAsync` (`GoogleJsonWebSignature.ValidateAsync`, `EmailVerified`, `GoogleSubjectId` koruması, `SystemAdmin` engeli) ve `GoogleAuthSettings.cs`.
+  * Frontend: `frontend/src/main.tsx` (`GoogleOAuthProvider`), `frontend/src/components/auth/GoogleSignInButton.tsx`, `LoginPage.tsx` ve `RegisterPage.tsx`.
+  * Docker: `docker-compose.yml` ve `docker-compose.prod.yml` (`GoogleAuth__ClientId=${GOOGLE_CLIENT_ID:-}` ve `VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}`).
+* **Senin Dolduracağın Adımlar:**
+  1. **Google Cloud Console** → *APIs & Services* → *Credentials* → *Create Credentials* → *OAuth client ID* → *Web application*.
+  2. **Authorized JavaScript origins** listesine şunları ekle:
+     * Lokal test için: `http://localhost:3000` ve `http://localhost:5173`
+     * Canlı ortam için: `https://makasstudio.com` (kendi canlı domainin)
+  3. Oluşan Client ID'yi (`xxxx.apps.googleusercontent.com`) root dizindeki **`.env`** dosyasına yaz:
+     ```env
+     GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
+     ```
+     *(Eğer `cd frontend && npm run dev` ile lokal çalışıyorsan `frontend/.env` içine de `VITE_GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com` ekle.)*
+  4. Docker imajını yeniden derle (Vite `VITE_*` değişkenini build anında gömer):
+     ```powershell
+     docker compose build barberbooking-web
+     docker compose up -d
+     ```
+
+### B. SSL / HTTPS, Production Secret'ları & İzleme
+* **SSL / HTTPS Sertifikası:** Cloudflare Proxy (Full Strict) veya sunucuda Nginx + Certbot (Let's Encrypt) ile `443` portunda TLS termination aç.
+* **Production Secret'ları (`.env`):** `.env.example` dosyasını `.env` olarak kopyalayıp şu alanları doldur:
+  * `POSTGRES_PASSWORD` (güçlü DB şifresi)
+  * `REDIS_PASSWORD` (güçlü Redis şifresi)
+  * `JWT_SECRET_KEY` (en az 32 karakter kriptografik rastgele — `openssl rand -base64 48`)
+  * `CORS_ORIGIN_0` (`https://makasstudio.com`)
+  * `INITIAL_ADMIN_EMAIL` & `INITIAL_ADMIN_PASSWORD` (canlıdaki ilk `SystemAdmin` hesabı)
+  * `appsettings.json` içindeki `AllowedHosts` değerini canlı domaininle sınırla.
 * **Merkezi Loglama & Hata İzleme (Opsiyonel Öneri):** Backend için Seq / Grafana Loki + Frontend için Sentry (`VITE_SENTRY_DSN`).

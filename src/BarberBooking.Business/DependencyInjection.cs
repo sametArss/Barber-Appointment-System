@@ -43,7 +43,23 @@ namespace BarberBooking.Business
             services.AddScoped<IFavoriteService, FavoriteManager>();
             services.AddScoped<IAppointmentReminderProcessor, AppointmentReminderProcessor>();
             services.AddScoped<ISuperAdminService, SuperAdminManager>();
-            services.AddSingleton<IFileStorageService, LocalFileStorageService>();
+
+            var storageProvider = configuration["Storage:Provider"];
+            var hasS3Config =
+                string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(configuration["Storage:Bucket"]) &&
+                !string.IsNullOrWhiteSpace(configuration["Storage:AccessKey"]) &&
+                !string.IsNullOrWhiteSpace(configuration["Storage:SecretKey"]);
+
+            if (hasS3Config)
+            {
+                services.AddSingleton<IFileStorageService, S3FileStorageService>();
+            }
+            else
+            {
+                services.AddSingleton<IFileStorageService, LocalFileStorageService>();
+            }
+
             services.AddScoped<IMediaService, MediaManager>();
 
             return services;
