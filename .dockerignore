@@ -6,3 +6,11 @@
 **/*.user
 **/*.suo
 **/node_modules
+frontend/
+logs/
+uploads/
+tests/
+*.md
+.env
+.env.*
+docker-compose*.yml
