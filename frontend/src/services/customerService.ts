@@ -11,4 +11,8 @@ export const customerService = {
     const { data } = await apiClient.put<Result>('/api/customers/me', payload);
     return data;
   },
+  async changePassword(payload: { currentPassword: string; newPassword: string }): Promise<Result> {
+    const { data } = await apiClient.post<Result>('/api/customers/change-password', payload);
+    return data;
+  },
 };

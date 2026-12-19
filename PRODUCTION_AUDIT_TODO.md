@@ -49,7 +49,7 @@
 ### Auth & Hesap Yönetimi
 - [x] **Şifremi Unuttum / Şifre Sıfırlama:** Backend (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`) + Frontend (`/forgot-password`, `LoginPage` bağlantısı) tamamlandı.
 - [ ] **E-posta / Telefon (OTP) Doğrulama** *(Gerçek E-posta/SMS API key sonrası — Bkz. `API_KEY_INTEGRATIONS_TODO.md`)*.
-- [~] **Şifre Değiştirme & Hesap Silme:** Backend 8+ karakter güçlü şifre politikası tamamlandı; profilde şifre değiştirme/hesap silme arayüzü büyük UI güncellemesinde cilalanacak.
+- [x] **Şifre Değiştirme:** Backend 8+ karakter güçlü şifre politikası ve Frontend `CustomerProfilePage` içi `ChangePasswordCard` tamamlandı *(hesap silme ileride)*.
 
 ### İş Mantığı & Zamanlama
 - [x] **İptal son süresi (Cancellation Cutoff):** `AppointmentManager.CancelAppointmentAsync` içinde müşterinin `StartAt` geçtikten sonra veya randevuya 2 saatten az kala iptal etmesi engellendi; null `Reason` koruması eklendi.
@@ -60,7 +60,7 @@
 - [x] **Müşteri spam randevu koruması:** Aynı müşterinin çakışan randevu alması (`409`) ve 5'ten fazla aktif `Pending` randevu oluşturması engellendi.
 
 ### Yasal / KVKK Uyumu
-- [x] `/kvkk`, `/gizlilik-politikasi`, `/kullanim-kosullari` sayfaları (`LegalPage.tsx`) eklendi *(kayıt onay kutusu ve footer linkleri büyük UI güncellemesinde tasarımla birlikte yerleştirilecek)*.
+- [x] `/kvkk`, `/gizlilik-politikasi`, `/kullanim-kosullari` sayfaları (`LegalPage.tsx`), `CustomerLayout` footer linkleri ve `RegisterPage` KVKK/Kullanım Koşulları onay kutusu tamamlandı.
 
 ### Depolama & Veritabanı
 - [ ] **Object Storage geçişi:** `LocalFileStorageService` yerine S3 / Cloudflare R2 / MinIO → Bkz. `API_KEY_INTEGRATIONS_TODO.md`.

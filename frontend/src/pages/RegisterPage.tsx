@@ -77,13 +77,14 @@ export const RegisterPage: React.FC = () => {
   const [locating, setLocating] = useState(false);
 
   const [errors, setErrors] = useState<RegisterErrors>({});
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const setAuth = useAuthStore((s) => s.setAuth);
   const navigate = useNavigate();
 
-  // Canlı şifre kuralları kontrolü
-  const hasMinLength = password.length >= 6;
+  // Canlı şifre kuralları kontrolü (Backend 8+ karakter politikasıyla uyumlu)
+  const hasMinLength = password.length >= 8;
   const hasUpperCase = /[A-ZÇĞİÖŞÜ]/.test(password);
   const hasLowerCase = /[a-zçğıöşü]/.test(password);
 
@@ -182,6 +183,10 @@ export const RegisterPage: React.FC = () => {
   };
 
   const executeRegistration = async () => {
+    if (!acceptedLegal) {
+      toast.error('Devam etmek için KVKK Aydınlatma Metni ve Kullanım Koşullarını onaylamanız gerekmektedir.');
+      return;
+    }
     setIsLoading(true);
     try {
       const currentAuth = useAuthStore.getState();
@@ -987,12 +992,39 @@ export const RegisterPage: React.FC = () => {
               </AnimatePresence>
             )}
 
+            {/* KVKK & Kullanım Koşulları Onayı */}
+            {(mode === 'customer' || ownerStep === 3) && (
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] p-3 text-xs leading-relaxed text-[#71717A] dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+                <input
+                  type="checkbox"
+                  checked={acceptedLegal}
+                  onChange={(e) => setAcceptedLegal(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-[#E4E4E7] accent-[#18181B]"
+                />
+                <span>
+                  <Link to="/kvkk" target="_blank" className="font-semibold text-[#18181B] underline dark:text-[#FAF9F6]">
+                    KVKK Aydınlatma Metni
+                  </Link>
+                  ,{' '}
+                  <Link to="/gizlilik-politikasi" target="_blank" className="font-semibold text-[#18181B] underline dark:text-[#FAF9F6]">
+                    Gizlilik Politikası
+                  </Link>{' '}
+                  ve{' '}
+                  <Link to="/kullanim-kosullari" target="_blank" className="font-semibold text-[#18181B] underline dark:text-[#FAF9F6]">
+                    Kullanım Koşulları
+                  </Link>
+                  &apos;nı okudum ve onaylıyorum.
+                </span>
+              </label>
+            )}
+
             {/* Action Buttons */}
             {mode === 'customer' ? (
               <Button
                 type="submit"
+                variant="primary"
                 isLoading={isLoading}
-                className="h-12 w-full gap-2 rounded-[16px] bg-[#D97706] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_24px_rgba(245,158,11,0.4)] dark:hover:bg-amber-400"
+                className="h-11 w-full gap-2 rounded-[8px] text-sm font-semibold"
               >
                 Hesabımı Oluştur
                 <ArrowRight className="h-4 w-4" />

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { ChangePasswordCard } from '@/components/common/ChangePasswordCard';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { adminService } from '@/services/adminService';
@@ -447,8 +448,8 @@ export const CustomerProfilePage: React.FC = () => {
             {/* Bottom Muted Info Row */}
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
-                Ceza puanları 30 gün sonra otomatik olarak sıfırlanır.
+                <Calendar className="h-3.5 w-3.5 text-[#C87D55]" />
+                Ceza puanları 90 gün sonra otomatik olarak sıfırlanır.
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
@@ -500,6 +501,9 @@ export const CustomerProfilePage: React.FC = () => {
           </>
         )}
       </motion.section>
+
+      {/* Şifre Değiştirme Kartı */}
+      <ChangePasswordCard />
 
       {/* Bottom Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

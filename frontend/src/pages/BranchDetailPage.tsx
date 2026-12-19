@@ -129,7 +129,7 @@ export const BranchDetailPage: React.FC = () => {
   const handleShare = () => {
     if (navigator.share) {
       void navigator.share({
-        title: branch?.branchName || 'BarberBooking Salonu',
+        title: branch?.branchName || 'MakasStudio Salonu',
         url: window.location.href,
       });
     } else {

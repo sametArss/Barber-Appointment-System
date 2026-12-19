@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Eye, EyeOff, Lock, Mail, Scissors } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { MakasLogo } from '@/components/common/MakasLogo';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { Button } from '@/components/ui';
@@ -108,39 +109,34 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAFAFA] px-4 py-12 text-slate-900 transition-colors duration-300 dark:bg-[#0B1120] dark:text-slate-100">
-      {/* Ambient Background Glow */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(217,119,6,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(245,158,11,0.16),transparent_65%)]" />
-
+    <div className="relative flex min-h-screen items-center justify-center bg-[#FAF9F6] px-4 py-12 text-[#18181B] transition-colors duration-150 dark:bg-[#0C0C0E] dark:text-[#FAF9F6]">
       {/* Top-Right Theme Switcher */}
       <div className="fixed right-5 top-5 z-20">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-[450px] space-y-6">
-        {/* Top Brand & Playfair Heading */}
+      <div className="w-full max-w-[440px] space-y-6">
+        {/* Top Brand & Heading */}
         <div className="flex flex-col items-center text-center">
-          <Link to="/" className="group mb-4 inline-flex items-center justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-white/60 text-amber-600 shadow-[0_14px_34px_-12px_rgba(217,119,6,0.4)] backdrop-blur-xl transition-transform duration-200 group-hover:scale-105 dark:border-amber-400/40 dark:from-amber-500/25 dark:to-slate-900/70 dark:text-amber-400 dark:shadow-[0_0_28px_rgba(245,158,11,0.3)]">
-              <Scissors className="h-6 w-6" strokeWidth={1.75} />
-            </div>
+          <Link to="/" className="mb-5 inline-flex items-center justify-center">
+            <MakasLogo size="lg" />
           </Link>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-[2.1rem]">
-            Hesabınıza Giriş Yapın
+          <h1 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#18181B] dark:text-[#FAF9F6] sm:text-3xl">
+            Hesabınıza giriş yapın
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Randevularınızı yönetin veya salonunuzu kontrol edin
+          <p className="mt-1.5 text-sm text-[#71717A] dark:text-zinc-400">
+            Randevularınızı yönetin veya stüdyonuzu kontrol edin
           </p>
         </div>
 
-        {/* Main Glassmorphic Card with SlideDown Animation */}
+        {/* Main Editorial Card */}
         <motion.div
-          initial={{ opacity: 0, y: -18 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="rounded-[24px] border border-slate-200/80 bg-white/80 p-6 shadow-[0_24px_65px_-25px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-12px_rgba(245,158,11,0.18)] sm:p-8"
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8"
         >
-          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-semibold text-[#18181B] dark:text-white">
             Oturum Aç
           </h2>
 
@@ -227,8 +223,9 @@ export const LoginPage: React.FC = () => {
 
             <Button
               type="submit"
+              variant="primary"
               isLoading={isLoading}
-              className="mt-2 h-12 w-full gap-2 rounded-[16px] bg-[#D97706] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_24px_rgba(245,158,11,0.4)] dark:hover:bg-amber-400"
+              className="mt-2 h-11 w-full gap-2 rounded-[8px] text-sm font-semibold"
             >
               Giriş Yap
               <ArrowRight className="h-4 w-4" />
