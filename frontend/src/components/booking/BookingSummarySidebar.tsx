@@ -1,4 +1,4 @@
-import { Scissors } from 'lucide-react';
+import { MakasLogo } from '@/components/common/MakasLogo';
 import { formatCurrency } from '@/lib/utils';
 import type { AvailableSlot, BranchServiceResponse, StaffResponse } from '@/types/booking';
 import { formatReadableDate } from './bookingUtils';
@@ -20,25 +20,23 @@ export const BookingSummarySidebar: React.FC<BookingSummarySidebarProps> = ({
   selectedSlot,
   step,
 }) => (
-  <aside className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8)] lg:sticky lg:top-24">
-    <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-white/10">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/12 text-[#D97706] dark:bg-amber-500/15 dark:text-amber-400">
-        <Scissors className="h-4 w-4" />
-      </div>
+  <aside className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] lg:sticky lg:top-24">
+    <div className="flex items-center gap-3 border-b border-[#E4E4E7] pb-4 dark:border-zinc-800">
+      <MakasLogo size="sm" showWordmark={false} />
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D97706] dark:text-amber-400">
-          Canlı Özet
+        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#C87D55]">
+          Randevu Özeti
         </p>
-        <h3 className="truncate font-serif text-lg font-bold text-slate-900 dark:text-white">
+        <h3 className="truncate font-display text-base font-semibold text-[#18181B] dark:text-[#FAF9F6]">
           {branchName ?? 'Seçiminiz'}
         </h3>
       </div>
     </div>
 
-    <div className="mt-4 space-y-3.5 text-xs">
+    <div className="mt-4 space-y-3 text-xs">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-slate-500 dark:text-slate-400">Hizmet</span>
-        <span className="text-right font-semibold text-slate-900 dark:text-white">
+        <span className="text-[#71717A] dark:text-zinc-400">Hizmet</span>
+        <span className="text-right font-medium text-[#18181B] tabular-nums dark:text-[#FAF9F6]">
           {selectedService
             ? `${selectedService.serviceName} (${selectedService.finalDurationMinutes} dk)`
             : 'Seçilmedi'}
@@ -46,36 +44,40 @@ export const BookingSummarySidebar: React.FC<BookingSummarySidebarProps> = ({
       </div>
 
       <div className="flex items-start justify-between gap-2">
-        <span className="text-slate-500 dark:text-slate-400">Berber</span>
-        <span className="text-right font-semibold text-slate-900 dark:text-white">
+        <span className="text-[#71717A] dark:text-zinc-400">Uzman</span>
+        <span className="text-right font-medium text-[#18181B] dark:text-[#FAF9F6]">
           {selectedStaff ? selectedStaff.fullName : 'Seçilmedi'}
         </span>
       </div>
 
       <div className="flex items-start justify-between gap-2">
-        <span className="text-slate-500 dark:text-slate-400">Tarih</span>
-        <span className="text-right font-semibold text-slate-900 dark:text-white">
+        <span className="text-[#71717A] dark:text-zinc-400">Tarih</span>
+        <span className="text-right font-medium text-[#18181B] tabular-nums dark:text-[#FAF9F6]">
           {step >= 3 || selectedSlot ? formatReadableDate(selectedDate) : 'Seçilmedi'}
         </span>
       </div>
 
       <div className="flex items-start justify-between gap-2">
-        <span className="text-slate-500 dark:text-slate-400">Saat</span>
-        <span className="text-right font-semibold text-[#D97706] dark:text-amber-400">
+        <span className="text-[#71717A] dark:text-zinc-400">Saat</span>
+        <span className="text-right font-semibold text-[#C87D55] tabular-nums">
           {selectedSlot
-            ? `${selectedSlot.startTime.slice(0, 5)} - ${selectedSlot.endTime.slice(0, 5)}`
+            ? `${selectedSlot.startTime.slice(0, 5)} – ${selectedSlot.endTime.slice(0, 5)}`
             : 'Seçilmedi'}
         </span>
       </div>
     </div>
 
-    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-white/10">
-      <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        Toplam
+    <div className="mt-5 flex items-center justify-between border-t border-[#E4E4E7] pt-4 dark:border-zinc-800">
+      <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
+        Toplam Tutar
       </span>
-      <span className="font-serif text-2xl font-bold text-[#D97706] dark:text-amber-400">
-        {selectedService ? formatCurrency(selectedService.finalPrice) : '₺0,00'}
+      <span className="font-display text-xl font-bold text-[#18181B] tabular-nums dark:text-[#FAF9F6]">
+        {selectedService ? formatCurrency(selectedService.finalPrice) : '0 ₺'}
       </span>
     </div>
+
+    <p className="mt-3 text-[11px] leading-relaxed text-[#71717A] dark:text-zinc-500">
+      Randevu başlangıcından 2 saat öncesine kadar ücretsiz iptal edebilirsiniz.
+    </p>
   </aside>
 );

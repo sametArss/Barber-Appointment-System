@@ -107,57 +107,50 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
       </div>
 
       {/* Editorial Hero Card */}
-      <section className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/90 shadow-[0_24px_70px_-30px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/70 dark:shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85),0_0_40px_-18px_rgba(245,158,11,0.18)]">
+      <section className="overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
         {coverUrl && (
-          <div className="relative h-52 w-full overflow-hidden sm:h-64">
+          <div className="relative h-56 w-full overflow-hidden sm:h-72">
             <img
               src={coverUrl}
-              alt={`${branch?.branchName ?? 'Salon'} kapak fotoğrafı`}
+              alt={`${branch?.branchName ?? 'Stüdyo'} kapak fotoğrafı`}
               className="h-full w-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent" />
           </div>
         )}
 
-        <div className="relative p-6 sm:p-9">
-        {/* Subtle Warm Editorial Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-500/12 blur-3xl dark:bg-amber-500/15"
-        />
-
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="p-6 sm:p-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl space-y-3.5">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/12 px-3 py-1 text-xs font-semibold text-[#B45309] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
-                <Scissors className="h-3.5 w-3.5" />
-                {branch?.businessName ?? 'BarberBooking Salonu'}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FAF9F6] px-3 py-1 text-xs font-medium text-[#18181B] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                <Scissors className="h-3.5 w-3.5 text-[#C87D55]" />
+                {branch?.businessName ?? 'MakasStudio'}
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-50/90 px-3 py-1 text-xs font-bold text-[#B45309] dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-300">
-                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#C87D55] tabular-nums dark:border-zinc-800 dark:bg-zinc-900">
+                <Star className="h-3.5 w-3.5 fill-[#C87D55] text-[#C87D55]" />
                 {averageRating !== null && reviewCount > 0
-                  ? `${averageRating.toFixed(1)} · ${reviewCount} değerlendirme`
-                  : 'Yeni Salon'}
+                  ? `${averageRating.toFixed(1)} (${reviewCount})`
+                  : 'Yeni Stüdyo'}
               </span>
 
               {branch && branch.distanceMeters > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-300">
-                  <MapPin className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#FAF9F6] px-3 py-1 text-xs font-medium text-[#71717A] tabular-nums dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                  <MapPin className="h-3 w-3 text-[#C87D55]" />
                   {formatDistance(branch.distanceMeters)}
                 </span>
               )}
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1 text-xs font-medium text-[#15803D] dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Randevuya Açık
+                Onaylı İşletme
               </span>
             </div>
 
             {/* Title & Description */}
             <div>
-              <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
+              <h1 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#18181B] dark:text-[#FAF9F6] sm:text-3xl">
                 {branch?.branchName ?? (loading ? 'Salon yükleniyor…' : 'Salon bilgisi alınamadı')}
               </h1>
               {branch?.businessDescription && (
