@@ -13,7 +13,9 @@ export interface BusinessMediaItem {
   createdAt: string;
 }
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:5000')
+).replace(/\/$/, '');
 
 export function resolveMediaUrl(url?: string | null): string | null {
   if (!url) return null;

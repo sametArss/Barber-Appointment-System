@@ -12,8 +12,10 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({ allowedRoles, children, re
   const { hasRole } = useAuthStore();
 
   if (!hasRole(allowedRoles)) {
+    const isSuperAdmin = hasRole('SystemAdmin');
     const isBusiness = hasRole(['BusinessOwner', 'BusinessManager', 'Employee']);
-    const fallback = redirectTo || (isBusiness ? '/admin/dashboard' : '/explore');
+    const fallback =
+      redirectTo || (isSuperAdmin ? '/superadmin/dashboard' : isBusiness ? '/admin/dashboard' : '/explore');
     return <Navigate to={fallback} replace />;
   }
 

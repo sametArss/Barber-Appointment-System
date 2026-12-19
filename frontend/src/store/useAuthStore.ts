@@ -59,7 +59,25 @@ export const useAuthStore = create<AuthState>()(
       updateFullName: (fullName) => set((state) => ({ user: state.user ? { ...state.user, fullName } : null })),
       updatePhoneNumber: (phoneNumber) => set((state) => ({ user: state.user ? { ...state.user, phoneNumber } : null })),
 
-      logout: () =>
+      logout: () => {
+        const { accessToken, refreshToken } = get();
+        if (accessToken && typeof fetch !== 'undefined') {
+          const base = (
+            import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:5000')
+          ).replace(/\/$/, '');
+          void fetch(`${base}/api/auth/logout`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ refreshToken: refreshToken ?? undefined }),
+            keepalive: true,
+          }).catch(() => {
+            // Çıkış isteği başarısız olsa bile yerel oturum temizlenir
+          });
+        }
+
         set({
           user: null,
           accessToken: null,
@@ -67,7 +85,8 @@ export const useAuthStore = create<AuthState>()(
           accessTokenExpiresAt: null,
           refreshTokenExpiresAt: null,
           isAuthenticated: false,
-        }),
+        });
+      },
 
       hasRole: (role) => {
         const userRoles = get().user?.roles ?? [];

@@ -18,6 +18,10 @@ interface FailedQueueItem {
 const AUTH_ENDPOINTS_WITHOUT_REFRESH = [
   '/api/auth/login',
   '/api/auth/register',
+  '/api/auth/google',
+  '/api/auth/logout',
+  '/api/auth/forgot-password',
+  '/api/auth/reset-password',
   '/api/auth/refresh-token',
 ];
 
@@ -103,28 +107,43 @@ apiClient.interceptors.response.use(
     isRefreshing = true;
 
     try {
-      const payload: RefreshTokenRequest = { refreshToken };
-      const response = await axios.post<DataResult<LoginResponse>>(
-        `${API_BASE_URL}/api/auth/refresh-token`,
-        payload,
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Correlation-ID': generateCorrelationId(),
+      const executeRefresh = async (): Promise<string> => {
+        // Başka bir sekme biz beklerken token'ı zaten yenilediyse yeni token'ı kullan
+        const latestState = useAuthStore.getState();
+        if (latestState.accessToken && latestState.refreshToken && latestState.refreshToken !== refreshToken) {
+          return latestState.accessToken;
+        }
+
+        const payload: RefreshTokenRequest = { refreshToken: latestState.refreshToken ?? refreshToken };
+        const response = await axios.post<DataResult<LoginResponse>>(
+          `${API_BASE_URL}/api/auth/refresh-token`,
+          payload,
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Correlation-ID': generateCorrelationId(),
+            },
+            timeout: 15000,
           },
-          timeout: 15000,
-        },
-      );
+        );
 
-      const authData = response.data?.data;
-      if (!response.data?.success || !authData?.accessToken) {
-        throw new Error(response.data?.message || 'Token yenileme başarısız.');
-      }
+        const authData = response.data?.data;
+        if (!response.data?.success || !authData?.accessToken) {
+          throw new Error(response.data?.message || 'Token yenileme başarısız.');
+        }
 
-      updateTokens(authData);
-      processQueue(null, authData.accessToken);
+        updateTokens(authData);
+        return authData.accessToken;
+      };
 
-      originalRequest.headers.set('Authorization', `Bearer ${authData.accessToken}`);
+      const newAccessToken =
+        typeof navigator !== 'undefined' && navigator.locks
+          ? await navigator.locks.request('barberbooking-token-refresh', executeRefresh)
+          : await executeRefresh();
+
+      processQueue(null, newAccessToken);
+
+      originalRequest.headers.set('Authorization', `Bearer ${newAccessToken}`);
       return apiClient(originalRequest);
     } catch (refreshError) {
       processQueue(refreshError, null);

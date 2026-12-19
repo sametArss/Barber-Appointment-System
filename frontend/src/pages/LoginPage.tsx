@@ -178,12 +178,20 @@ export const LoginPage: React.FC = () => {
 
             {/* Password with Eye Toggle */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="login-password"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
-              >
-                Şifre
-              </label>
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="login-password"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  Şifre
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-medium text-amber-600 transition-colors hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
+                >
+                  Şifremi Unuttum?
+                </Link>
+              </div>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                 <input

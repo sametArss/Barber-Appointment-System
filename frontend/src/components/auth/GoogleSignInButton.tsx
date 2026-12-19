@@ -21,6 +21,9 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
   const [submitting, setSubmitting] = useState(false);
 
   if (!clientId) {
+    if (!import.meta.env.DEV) {
+      return null;
+    }
     return (
       <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5 text-center text-[11px] text-slate-500 dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-400">
         Google ile {mode === 'signup' ? 'kayıt' : 'giriş'} hazır — etkinleştirmek için{' '}

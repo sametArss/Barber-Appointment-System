@@ -32,6 +32,15 @@ const RegisterPage = lazy(() =>
 const ForbiddenPage = lazy(() =>
   import('@/pages/ForbiddenPage').then((m) => ({ default: m.ForbiddenPage })),
 );
+const ForgotPasswordPage = lazy(() =>
+  import('@/pages/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
+const LegalPage = lazy(() =>
+  import('@/pages/LegalPage').then((m) => ({ default: m.LegalPage })),
+);
 
 // Admin pages
 const AdminDashboardPage = lazy(() =>
@@ -142,6 +151,7 @@ export function App() {
           {/* Auth & Error Routes */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/403" element={<ForbiddenPage />} />
 
           {/* Customer Portal Routes */}
@@ -149,6 +159,9 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/explore" element={<ExplorePage />} />
             <Route path="/branch/:id" element={<BranchDetailPage />} />
+            <Route path="/kvkk" element={<LegalPage type="kvkk" />} />
+            <Route path="/gizlilik-politikasi" element={<LegalPage type="privacy" />} />
+            <Route path="/kullanim-kosullari" element={<LegalPage type="terms" />} />
 
             <Route element={<ProtectedRoute />}>
               <Route
@@ -210,8 +223,8 @@ export function App() {
               </Route>
             </Route>
 
-            {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+            {/* Fallback — 404 */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </Suspense>
       </BrowserRouter>

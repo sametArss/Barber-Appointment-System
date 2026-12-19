@@ -50,7 +50,7 @@ export class ErrorBoundary extends React.Component<
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
               Sayfa yüklenirken beklenmeyen bir hata oluştu. Sayfayı yenileyerek devam edebilirsiniz.
             </p>
-            {this.state.errorMessage && (
+            {import.meta.env.DEV && this.state.errorMessage && (
               <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-400">
                 {this.state.errorMessage}
               </p>
