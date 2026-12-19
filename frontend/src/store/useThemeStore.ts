@@ -21,7 +21,7 @@ const applyThemeToDOM = (theme: Theme) => {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      theme: 'dark',
+      theme: 'light',
       setTheme: (theme) => {
         applyThemeToDOM(theme);
         set({ theme });
@@ -33,7 +33,7 @@ export const useThemeStore = create<ThemeState>()(
       },
     }),
     {
-      name: 'barberbooking-theme',
+      name: 'makasstudio-theme',
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyThemeToDOM(state.theme);
@@ -43,18 +43,17 @@ export const useThemeStore = create<ThemeState>()(
   ),
 );
 
-// Initialize on page load
+// Initialize on page load (Light Mode default per MakasStudio Design System)
 if (typeof window !== 'undefined') {
-  const saved = localStorage.getItem('barberbooking-theme');
-  let current: Theme = 'dark';
+  const saved = localStorage.getItem('makasstudio-theme');
+  let current: Theme = 'light';
   try {
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed?.state?.theme === 'light') current = 'light';
+      if (parsed?.state?.theme === 'dark') current = 'dark';
     }
   } catch {
-    // fallback
+    // fallback to light
   }
   applyThemeToDOM(current);
 }
-

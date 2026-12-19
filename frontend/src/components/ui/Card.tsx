@@ -10,10 +10,10 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        'rounded-2xl border transition-all duration-200',
-        'border-slate-200/90 bg-white text-slate-900 shadow-sm shadow-slate-200/50',
-        'dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:text-zinc-100 dark:shadow-xl dark:shadow-black/30 dark:backdrop-blur-sm',
-        accent && 'border-amber-500/40 ring-1 ring-amber-500/15 dark:border-amber-500/30 dark:ring-amber-500/10',
+        'rounded-[12px] border transition-all duration-150 ease-out',
+        'border-[#E4E4E7] bg-[#FFFFFF] text-[#18181B]',
+        'dark:border-zinc-800 dark:bg-[#141417] dark:text-zinc-100',
+        accent && 'border-[#C87D55]/50 ring-1 ring-[#C87D55]/15 dark:border-[#C87D55]/40',
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttribut
     <h3
       ref={ref}
       className={cn(
-        'text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-50',
+        'font-display text-lg font-semibold tracking-[-0.02em] text-[#18181B] dark:text-zinc-50',
         className,
       )}
       {...props}
@@ -49,7 +49,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-slate-500 dark:text-zinc-400 leading-relaxed', className)}
+    className={cn('text-sm text-[#71717A] dark:text-zinc-400 leading-relaxed', className)}
     {...props}
   />
 ));
@@ -66,7 +66,7 @@ export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex items-center p-6 pt-0 border-slate-100 dark:border-zinc-800/80', className)}
+      className={cn('flex items-center p-6 pt-0 border-[#E4E4E7] dark:border-zinc-800', className)}
       {...props}
     />
   ),

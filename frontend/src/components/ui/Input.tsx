@@ -19,14 +19,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300"
+            className="block text-xs font-medium text-[#18181B] dark:text-zinc-300"
           >
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="pointer-events-none absolute left-3.5 text-slate-400 dark:text-zinc-500">
+            <span className="pointer-events-none absolute left-3 text-[#71717A] dark:text-zinc-500">
               {leftIcon}
             </span>
           )}
@@ -35,26 +35,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             aria-invalid={Boolean(error)}
             className={cn(
-              'h-11 w-full rounded-xl border px-3.5 text-sm transition-colors',
-              'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400',
+              'h-10 w-full rounded-[8px] border px-3 text-sm transition-colors duration-150',
+              'border-[#E4E4E7] bg-[#FFFFFF] text-[#18181B] placeholder:text-[#71717A]/80',
               'dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100 dark:placeholder:text-zinc-500',
-              'focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20',
+              'focus:border-[#C87D55] focus:outline-none focus:ring-2 focus:ring-[#C87D55]/15',
               'disabled:cursor-not-allowed disabled:opacity-50',
-              leftIcon && 'pl-10',
-              rightIcon && 'pr-10',
-              error && 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/20 dark:border-rose-500/80',
+              leftIcon && 'pl-9',
+              rightIcon && 'pr-9',
+              error && 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/15',
               className,
             )}
             {...props}
           />
           {rightIcon && (
-            <span className="absolute right-3.5 text-slate-400 dark:text-zinc-500">{rightIcon}</span>
+            <span className="absolute right-3 text-[#71717A] dark:text-zinc-500">{rightIcon}</span>
           )}
         </div>
         {error ? (
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{error}</p>
+          <p className="text-xs text-[#B91C1C] dark:text-red-400 font-medium">{error}</p>
         ) : helperText ? (
-          <p className="text-xs text-slate-500 dark:text-zinc-500">{helperText}</p>
+          <p className="text-xs text-[#71717A] dark:text-zinc-500">{helperText}</p>
         ) : null}
       </div>
     );

@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { RoleGuard } from '@/components/auth/RoleGuard';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
+import { MakasLoader } from '@/components/common/MakasLogo';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { CustomerLayout } from '@/layouts/CustomerLayout';
 import { SuperAdminLayout } from '@/layouts/SuperAdminLayout';
@@ -127,14 +128,7 @@ const EmployeeSchedulePage = lazy(() =>
   })),
 );
 
-const PageLoader: React.FC = () => (
-  <div className="flex min-h-[50vh] items-center justify-center">
-    <div className="flex flex-col items-center gap-3">
-      <div className="h-9 w-9 animate-spin rounded-full border-2 border-amber-500/25 border-t-[#D97706] dark:border-amber-400/25 dark:border-t-amber-400" />
-      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Yükleniyor...</span>
-    </div>
-  </div>
-);
+const PageLoader: React.FC = () => <MakasLoader label="Sayfa yükleniyor..." />;
 
 const AdminHomePage: React.FC = () => {
   const { hasRole } = useAuthStore();

@@ -4,42 +4,59 @@
 
 @layer base {
   :root {
-    --bg-page: #FAFAFA;
-    --card-surface: #FFFFFF;
-    --card-border: #E5E7EB;
-    --text-primary: #18181B;
-    --text-muted: #64748B;
-    --accent-gold: #D97706;
-    --accent-hover: #B45309;
+    --ms-bg-canvas: #FAF9F6;
+    --ms-bg-surface: #FFFFFF;
+    --ms-bg-muted: #F4F4F5;
+    --ms-brand-primary: #18181B;
+    --ms-brand-accent: #C87D55;
+    --ms-brand-accent-hover: #B36A43;
+    --ms-text-primary: #18181B;
+    --ms-text-secondary: #71717A;
+    --ms-border: #E4E4E7;
+    --ms-success: #15803D;
+    --ms-success-bg: #F0FDF4;
+    --ms-danger: #B91C1C;
+    --ms-danger-bg: #FEF2F2;
     color-scheme: light;
   }
 
   .dark {
-    --bg-page: #0B1120;
-    --card-surface: #111827;
-    --card-border: rgba(245, 158, 11, 0.16);
-    --text-primary: #F8FAFC;
-    --text-muted: #94A3B8;
-    --accent-gold: #F59E0B;
-    --accent-hover: #D97706;
+    --ms-bg-canvas: #0C0C0E;
+    --ms-bg-surface: #141417;
+    --ms-bg-muted: #1E1E22;
+    --ms-brand-primary: #FAF9F6;
+    --ms-brand-accent: #D68E66;
+    --ms-brand-accent-hover: #C87D55;
+    --ms-text-primary: #FAF9F6;
+    --ms-text-secondary: #A1A1AA;
+    --ms-border: #27272A;
+    --ms-success: #4ADE80;
+    --ms-success-bg: rgba(21, 128, 61, 0.14);
+    --ms-danger: #F87171;
+    --ms-danger-bg: rgba(185, 28, 28, 0.14);
     color-scheme: dark;
   }
 
   body {
-    background-color: var(--bg-page);
-    color: var(--text-primary);
+    background-color: var(--ms-bg-canvas);
+    color: var(--ms-text-primary);
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-feature-settings: "ss01" on;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
   }
 
-  .font-serif {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  h1, h2, h3, .font-display, .font-serif {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: rgb(245 158 11 / 22%);
+    background: rgba(200, 125, 85, 0.22);
   }
 
   button, a, input, select {
@@ -47,11 +64,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #C87D55;
     outline-offset: 2px;
   }
 
-  /* Custom Smooth Scrollbar */
+  /* Minimal Editorial Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -62,24 +79,37 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
+    background: #D4D4D8;
     border-radius: 9999px;
   }
 
   .dark ::-webkit-scrollbar-thumb {
-    background: #1E293B;
+    background: #27272A;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #94A3B8;
+    background: #A1A1AA;
   }
 
   .dark ::-webkit-scrollbar-thumb:hover {
-    background: rgba(245, 158, 11, 0.45);
+    background: #C87D55;
   }
 
-  /* OpenStreetMap Leaflet Dark Mode filter - 100% Free & Zero API Key */
+  /* OpenStreetMap Leaflet Dark Mode filter */
   .dark .leaflet-tile-pane {
     filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(94%) saturate(85%);
   }
+}
+
+@keyframes makas-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-makas-orbit {
+  animation: makas-orbit 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
