@@ -35,8 +35,36 @@ namespace BarberBooking.Business
             services.AddScoped<IPenaltyService, PenaltyManager>();
             services.AddScoped<ISubscriptionService, SubscriptionManager>();
             services.AddScoped<IReviewService, ReviewManager>();
-            services.AddSingleton<IEmailSender, NullEmailSender>();
-            services.AddSingleton<ISmsSender, NullSmsSender>();
+
+            var emailProvider = configuration["Email:Provider"];
+            if (string.Equals(emailProvider, "Resend", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(configuration["Email:ApiKey"]))
+            {
+                services.AddSingleton<IEmailSender, ResendEmailSender>();
+            }
+            else if (string.Equals(emailProvider, "Smtp", StringComparison.OrdinalIgnoreCase) &&
+                     !string.IsNullOrWhiteSpace(configuration["Email:Host"]))
+            {
+                services.AddSingleton<IEmailSender, SmtpEmailSender>();
+            }
+            else
+            {
+                services.AddSingleton<IEmailSender, NullEmailSender>();
+            }
+
+            var smsProvider = configuration["Sms:Provider"];
+            if (string.Equals(smsProvider, "Netgsm", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(configuration["Sms:UserCode"]) &&
+                !string.IsNullOrWhiteSpace(configuration["Sms:Password"]) &&
+                !string.IsNullOrWhiteSpace(configuration["Sms:MsgHeader"]))
+            {
+                services.AddSingleton<ISmsSender, NetgsmSmsSender>();
+            }
+            else
+            {
+                services.AddSingleton<ISmsSender, NullSmsSender>();
+            }
+
             services.AddScoped<INotificationService, NotificationManager>();
             services.AddScoped<IReportingService, ReportingManager>();
             services.AddScoped<ICustomerService, CustomerManager>();

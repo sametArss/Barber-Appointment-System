@@ -20,33 +20,52 @@
 
 ---
 
-## 2. Gerçek E-posta Sağlayıcısı (Şifre Sıfırlama, Hatırlatma & Doğrulama)
-**Önerilen Sağlayıcılar:** Resend (kolay API + yüksek teslimat), Postmark, Amazon SES veya SMTP.
+## 2. Gerçek E-posta Sağlayıcısı (Şifre Sıfırlama, Hatırlatma & Bildirimler — Sistem %100 Hazır, Sadece Anahtar Girilecek)
+**Önerilen Sağlayıcılar:** Resend (en kolay API + aylık 3.000 ücretsiz mail) veya herhangi bir SMTP sunucusu (Gmail App Password, Brevo, Amazon SES, Yandex, kurumsal mail).
 
-* **Hazır Altyapı:** `IEmailSender` (`src/BarberBooking.Business/Notifications/IEmailSender.cs`) arayüzü ve `AuthManager.ForgotPasswordAsync` + `NotificationManager` + `AppointmentReminderProcessor` bağlantıları hazır.
-* **Gerekli Ortam Değişkenleri:**
-  * `Email__Provider=Resend` (veya `Smtp`)
-  * `Email__ApiKey=...` (veya `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`)
-  * `Email__FromAddress=bildirim@barberbooking.com`
-  * `Email__FromName=BarberBooking`
-* **Kodda Değişecek Yerler:**
-  * `NullEmailSender` yerine `ResendEmailSender` / `SmtpEmailSender` yaz ve `src/BarberBooking.Business/DependencyInjection.cs` içinde register et.
-  * E-posta doğrulama (`User.IsEmailVerified`) akışı için kayıt sonrası Redis TTL'li doğrulama linki gönder.
+* **Hazır Kod Noktaları (Dokunmana gerek yok):**
+  * `ResendEmailSender` (`src/BarberBooking.Business/Notifications/ResendEmailSender.cs`), `SmtpEmailSender` (`SmtpEmailSender.cs`), MakasStudio HTML şablonu (`EmailTemplateHelper.cs`), `AuthManager.ForgotPasswordAsync`, `NotificationManager` ve `AppointmentReminderProcessor` bağlantıları hazır.
+  * `DependencyInjection.cs` içinde `Email:Provider` değerine göre (`Resend` → `ResendEmailSender`, `Smtp` → `SmtpEmailSender`, boş/`None` → `NullEmailSender`) otomatik geçiş yapılır.
+* **Senin Dolduracağın Adımlar (`.env`):**
+  * **Seçenek A — Resend (Önerilen):**
+    1. [resend.com](https://resend.com) üzerinden ücretsiz hesap aç → *Domains* kısmında domainini (`makasstudio.com`) DNS kayıtlarıyla doğrula → *API Keys* kısmından bir API Key (`re_...`) oluştur.
+    2. `.env` dosyasına yapıştır:
+       ```env
+       EMAIL_PROVIDER=Resend
+       EMAIL_API_KEY=re_xxxxxxxxxxxx
+       EMAIL_FROM_ADDRESS=bildirim@makasstudio.com
+       EMAIL_FROM_NAME=MakasStudio
+       ```
+  * **Seçenek B — SMTP (Gmail / Brevo / Kurumsal Mail):**
+    ```env
+    EMAIL_PROVIDER=Smtp
+    EMAIL_SMTP_HOST=smtp.gmail.com
+    EMAIL_SMTP_PORT=587
+    EMAIL_SMTP_USERNAME=seninmailin@gmail.com
+    EMAIL_SMTP_PASSWORD=uygulama_sifresi
+    EMAIL_SMTP_ENABLE_SSL=true
+    EMAIL_FROM_ADDRESS=seninmailin@gmail.com
+    EMAIL_FROM_NAME=MakasStudio
+    ```
 
 ---
 
-## 3. Gerçek SMS Sağlayıcısı (Randevu Hatırlatma & OTP)
-**Önerilen Sağlayıcılar (TR):** Netgsm, İleti Merkezi veya Mutlucell.
+## 3. Gerçek SMS Sağlayıcısı (Randevu Hatırlatma & Bildirimler — Sistem %100 Hazır, Sadece Anahtar Girilecek)
+**Önerilen Sağlayıcı (TR):** Netgsm (Türkiye'de en yaygın, kurumsal başlık onaylı, REST v2 JSON API).
 
-* **Hazır Altyapı:** `ISmsSender` (`src/BarberBooking.Business/Notifications/ISmsSender.cs`) arayüzü ve `AppointmentReminderProcessor` → `INotificationService` yönlendirmesi hazır.
-* **Gerekli Ortam Değişkenleri:**
-  * `Sms__Provider=Netgsm`
-  * `Sms__UserCode=...`
-  * `Sms__Password=...`
-  * `Sms__MsgHeader=BARBERBOOK`
-* **Kodda Değişecek Yerler:**
-  * `NullSmsSender` yerine `NetgsmSmsSender` yaz ve `DependencyInjection.cs` içinde register et.
-  * `NotificationManager` içinde SMS gönderimi öncesi işletmenin aktif planında `HasSmsNotification == true` kontrolü ekle.
+* **Hazır Kod Noktaları (Dokunmana gerek yok):**
+  * `NetgsmSmsSender` (`src/BarberBooking.Business/Notifications/NetgsmSmsSender.cs`): Netgsm REST v2 API (`https://api.netgsm.com.tr/sms/rest/v2/send`), otomatik TR telefon numarası normalizasyonu (`+90 / 05xx / 5xx` → `905xxxxxxxxx`) ve Türkçe karakter (`encoding: "TR"`) desteği hazır.
+  * `NotificationManager`: SMS göndermeden önce işletmenin aktif abonelik planında `HasSmsNotification == true` yetkisini otomatik kontrol eder (SMS paketi olmayan işletmelere ekstra maliyet çıkarmaz).
+  * `DependencyInjection.cs`: `Sms:Provider=Netgsm` ve bilgiler doluysa `NetgsmSmsSender`, boşsa `NullSmsSender` devreye girer.
+* **Senin Dolduracağın Adımlar (`.env`):**
+  1. [netgsm.com.tr](https://www.netgsm.com.tr) üzerinden kurumsal hesap aç → SMS Başlığı (Originator / `MsgHeader`, örn: `MAKASSTUDIO`) onayı al → Panelden *Alt Kullanıcı / API Şifresi* aktif et.
+  2. `.env` dosyasına yapıştır:
+     ```env
+     SMS_PROVIDER=Netgsm
+     SMS_NETGSM_USERCODE=850xxxxxxx
+     SMS_NETGSM_PASSWORD=netgsm_api_sifren
+     SMS_NETGSM_MSGHEADER=MAKASSTUDIO
+     ```
 
 ---
 

@@ -57,6 +57,28 @@ services:
       - JwtSettings__AccessTokenExpirationMinutes=60
       - JwtSettings__RefreshTokenExpirationDays=7
       - GoogleAuth__ClientId=${GOOGLE_CLIENT_ID:-}
+      - Storage__Provider=${STORAGE_PROVIDER:-Local}
+      - Storage__Endpoint=${STORAGE_ENDPOINT:-}
+      - Storage__Region=${STORAGE_REGION:-auto}
+      - Storage__Bucket=${STORAGE_BUCKET:-}
+      - Storage__AccessKey=${STORAGE_ACCESS_KEY:-}
+      - Storage__SecretKey=${STORAGE_SECRET_KEY:-}
+      - Storage__PublicBaseUrl=${STORAGE_PUBLIC_BASE_URL:-}
+      - Storage__ForcePathStyle=${STORAGE_FORCE_PATH_STYLE:-true}
+      - Email__Provider=${EMAIL_PROVIDER:-None}
+      - Email__ApiKey=${EMAIL_API_KEY:-}
+      - Email__Host=${EMAIL_SMTP_HOST:-}
+      - Email__Port=${EMAIL_SMTP_PORT:-587}
+      - Email__Username=${EMAIL_SMTP_USERNAME:-}
+      - Email__Password=${EMAIL_SMTP_PASSWORD:-}
+      - Email__EnableSsl=${EMAIL_SMTP_ENABLE_SSL:-true}
+      - Email__FromAddress=${EMAIL_FROM_ADDRESS:-bildirim@makasstudio.com}
+      - Email__FromName=${EMAIL_FROM_NAME:-MakasStudio}
+      - Sms__Provider=${SMS_PROVIDER:-None}
+      - Sms__UserCode=${SMS_NETGSM_USERCODE:-}
+      - Sms__Password=${SMS_NETGSM_PASSWORD:-}
+      - Sms__MsgHeader=${SMS_NETGSM_MSGHEADER:-}
+      - Sms__ApiUrl=${SMS_NETGSM_API_URL:-}
     ports:
       - "5000:8080"
     volumes:

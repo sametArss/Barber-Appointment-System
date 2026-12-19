@@ -1,8 +1,10 @@
 using BarberBooking.Business.Notifications;
 using BarberBooking.DataAccess.Repositories;
+using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Common;
 using BarberBooking.Entities.Identity;
 using BarberBooking.Entities.Notifications;
+using BarberBooking.Entities.Subscriptions;
 using BarberBooking.Shared.DTOs.Notifications;
 using BarberBooking.Shared.Results;
 using Microsoft.EntityFrameworkCore;
@@ -66,15 +68,56 @@ namespace BarberBooking.Business.Services
 
                 if (!string.IsNullOrWhiteSpace(user.PhoneNumber))
                 {
-                    _ = Task.Run(async () =>
+                    var canSendSms = await CanSendSmsForContextAsync(relatedEntityId, cancellationToken);
+                    if (canSendSms)
                     {
-                        try { await _smsSender.SendSmsAsync(user.PhoneNumber, $"{title}: {message}", CancellationToken.None); }
-                        catch { /* Arka plan bildirim gönderimi ana akışı kesmemeli */ }
-                    });
+                        var phone = user.PhoneNumber;
+                        var smsBody = $"{title}: {message}";
+                        _ = Task.Run(async () =>
+                        {
+                            try { await _smsSender.SendSmsAsync(phone, smsBody, CancellationToken.None); }
+                            catch { /* Arka plan bildirim gönderimi ana akışı kesmemeli */ }
+                        });
+                    }
                 }
             }
 
             return Result.Ok();
+        }
+
+        /// <summary>
+        /// İşletme bağlamı (aktif tenant veya ilgili randevu) varsa işletmenin aktif abonelik planında
+        /// HasSmsNotification yetkisinin açık olup olmadığını doğrular.
+        /// </summary>
+        private async Task<bool> CanSendSmsForContextAsync(Guid? relatedEntityId, CancellationToken cancellationToken)
+        {
+            var businessId = _tenantService.BusinessId;
+
+            if (!businessId.HasValue && relatedEntityId.HasValue)
+            {
+                businessId = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                    .IgnoreQueryFilters()
+                    .Where(a => a.Id == relatedEntityId.Value)
+                    .Select(a => (Guid?)a.BusinessId)
+                    .FirstOrDefaultAsync(cancellationToken);
+            }
+
+            // İşletme bağlamı olmayan genel sistem bildirimlerinde SMS engellenmez
+            if (!businessId.HasValue) return true;
+
+            var now = DateTimeOffset.UtcNow;
+            var hasSmsEntitlement = await _unitOfWork.Repository<BusinessSubscription>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Include(s => s.Plan)
+                .Where(s =>
+                    s.BusinessId == businessId.Value &&
+                    (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) &&
+                    s.EndDate > now)
+                .OrderByDescending(s => s.EndDate)
+                .Select(s => (bool?)s.Plan.HasSmsNotification)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            return hasSmsEntitlement == true;
         }
 
         public async Task<IDataResult<IReadOnlyList<NotificationResponseDto>>> GetMyNotificationsAsync(bool unreadOnly = false, int skip = 0, int take = 50, CancellationToken cancellationToken = default)
