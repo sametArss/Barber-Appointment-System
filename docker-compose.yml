@@ -79,6 +79,12 @@ services:
       - Sms__Password=${SMS_NETGSM_PASSWORD:-}
       - Sms__MsgHeader=${SMS_NETGSM_MSGHEADER:-}
       - Sms__ApiUrl=${SMS_NETGSM_API_URL:-}
+      - Payment__Provider=${PAYMENT_PROVIDER:-None}
+      - Payment__ApiKey=${PAYMENT_IYZICO_API_KEY:-}
+      - Payment__SecretKey=${PAYMENT_IYZICO_SECRET_KEY:-}
+      - Payment__BaseUrl=${PAYMENT_IYZICO_BASE_URL:-https://sandbox-api.iyzipay.com}
+      - Payment__CallbackBaseUrl=${PAYMENT_CALLBACK_BASE_URL:-http://localhost:5000}
+      - Payment__FrontendBaseUrl=${PAYMENT_FRONTEND_BASE_URL:-http://localhost:3000}
     ports:
       - "5000:8080"
     volumes:

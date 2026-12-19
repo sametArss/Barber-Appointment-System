@@ -1,13 +1,14 @@
 using System.Reflection;
 using FluentValidation;
 using BarberBooking.Business.Caching;
+using BarberBooking.Business.Notifications;
+using BarberBooking.Business.Payments;
 using BarberBooking.Business.Security;
 using BarberBooking.Business.Services;
 using BarberBooking.Entities.Common;
 using BarberBooking.Shared.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using BarberBooking.Business.Notifications;
 
 namespace BarberBooking.Business
 {
@@ -33,6 +34,19 @@ namespace BarberBooking.Business
             services.AddScoped<IAppointmentService, AppointmentManager>();
             services.AddScoped<ISearchService, SearchManager>();
             services.AddScoped<IPenaltyService, PenaltyManager>();
+
+            var paymentProvider = configuration["Payment:Provider"];
+            if (string.Equals(paymentProvider, "Iyzico", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(configuration["Payment:ApiKey"]) &&
+                !string.IsNullOrWhiteSpace(configuration["Payment:SecretKey"]))
+            {
+                services.AddSingleton<IPaymentGateway, IyzicoPaymentGateway>();
+            }
+            else
+            {
+                services.AddSingleton<IPaymentGateway, NullPaymentGateway>();
+            }
+
             services.AddScoped<ISubscriptionService, SubscriptionManager>();
             services.AddScoped<IReviewService, ReviewManager>();
 

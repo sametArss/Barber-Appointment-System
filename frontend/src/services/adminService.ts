@@ -28,6 +28,7 @@ import type {
   BusinessProfileResponse,
   BusinessSubscriptionDetails,
   CreatePenaltyRequest,
+  SubscribeResponse,
   SubscriptionPlan,
 } from '@/types/subscription';
 
@@ -209,8 +210,11 @@ export const adminService = {
     return data;
   },
 
-  async subscribe(payload: SubscribeRequest): Promise<Result> {
-    const { data } = await apiClient.post<Result>('/api/subscriptions/subscribe', payload);
+  async subscribe(payload: SubscribeRequest): Promise<DataResult<SubscribeResponse>> {
+    const { data } = await apiClient.post<DataResult<SubscribeResponse>>(
+      '/api/subscriptions/subscribe',
+      payload,
+    );
     return data;
   },
 };

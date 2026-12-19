@@ -56,6 +56,15 @@ export interface BusinessSubscriptionDetails {
   currentStaffCount: number;
 }
 
+export interface SubscribeResponse {
+  requiresPayment: boolean;
+  activatedImmediately: boolean;
+  paymentPageUrl?: string | null;
+  checkoutToken?: string | null;
+  amount: number;
+  currency: string;
+}
+
 export interface BusinessProfileResponse {
   id: string;
   name: string;

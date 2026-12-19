@@ -2,6 +2,7 @@ using BarberBooking.Business.Services;
 using BarberBooking.Shared.DTOs.Subscriptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 
 namespace BarberBooking.API.Controllers
 {
@@ -10,10 +11,12 @@ namespace BarberBooking.API.Controllers
     public class SubscriptionsController : ControllerBase
     {
         private readonly ISubscriptionService _subscriptionService;
+        private readonly IConfiguration _configuration;
 
-        public SubscriptionsController(ISubscriptionService subscriptionService)
+        public SubscriptionsController(ISubscriptionService subscriptionService, IConfiguration configuration)
         {
             _subscriptionService = subscriptionService;
+            _configuration = configuration;
         }
 
         [HttpGet("plans")]
@@ -48,6 +51,28 @@ namespace BarberBooking.API.Controllers
             }
 
             return Ok(result);
+        }
+
+        /// <summary>
+        /// iyzico 3D Secure / Checkout Form tamamlandığında iyzico tarafından çağrılan geri dönüş (callback) ucu.
+        /// Ödemeyi sunucu tarafından iyzico API'sine doğrulatarak aboneliği aktifleştirir ve işletme paneline yönlendirir.
+        /// </summary>
+        [HttpPost("iyzico-callback")]
+        [AllowAnonymous]
+        public async Task<IActionResult> IyzicoCallback([FromForm] string? token, CancellationToken cancellationToken)
+        {
+            var frontendBase = (_configuration["Payment:FrontendBaseUrl"]
+                ?? _configuration["Cors:AllowedOrigins:0"]
+                ?? "http://localhost:3000").Trim().TrimEnd('/');
+
+            var result = await _subscriptionService.CompleteIyzicoCallbackAsync(token ?? string.Empty, cancellationToken);
+            if (result.Success)
+            {
+                return Redirect($"{frontendBase}/admin/subscription?payment=success");
+            }
+
+            var encodedReason = Uri.EscapeDataString(result.Message ?? "Ödeme tamamlanamadı.");
+            return Redirect($"{frontendBase}/admin/subscription?payment=failed&reason={encodedReason}");
         }
 
         [HttpPost("cancel")]

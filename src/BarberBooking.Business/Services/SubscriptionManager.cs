@@ -1,12 +1,17 @@
 using BarberBooking.Business.Caching;
+using BarberBooking.Business.Payments;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Common;
+using BarberBooking.Entities.Identity;
 using BarberBooking.Entities.Subscriptions;
 using BarberBooking.Shared.DTOs.Subscriptions;
 using BarberBooking.Shared.Results;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace BarberBooking.Business.Services
 {
@@ -15,12 +20,27 @@ namespace BarberBooking.Business.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
         private readonly ICacheService _cacheService;
+        private readonly IPaymentGateway _paymentGateway;
+        private readonly IConfiguration _configuration;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger<SubscriptionManager> _logger;
 
-        public SubscriptionManager(IUnitOfWork unitOfWork, ICurrentTenantService tenantService, ICacheService cacheService)
+        public SubscriptionManager(
+            IUnitOfWork unitOfWork,
+            ICurrentTenantService tenantService,
+            ICacheService cacheService,
+            IPaymentGateway paymentGateway,
+            IConfiguration configuration,
+            IHttpContextAccessor httpContextAccessor,
+            ILogger<SubscriptionManager> logger)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
             _cacheService = cacheService;
+            _paymentGateway = paymentGateway;
+            _configuration = configuration;
+            _httpContextAccessor = httpContextAccessor;
+            _logger = logger;
         }
 
         public async Task<IDataResult<IReadOnlyList<SubscriptionPlanDto>>> GetActivePlansAsync(CancellationToken cancellationToken = default)
@@ -100,33 +120,197 @@ namespace BarberBooking.Business.Services
             return DataResult<BusinessSubscriptionDetailsDto>.Ok(details);
         }
 
-        public async Task<IResult> SubscribeAsync(SubscribeRequestDto request, CancellationToken cancellationToken = default)
+        public async Task<IDataResult<SubscribeResponseDto>> SubscribeAsync(SubscribeRequestDto request, CancellationToken cancellationToken = default)
         {
             var businessId = _tenantService.BusinessId;
             if (!businessId.HasValue)
             {
-                return Result.Fail("İşletme yetkiniz bulunamadı.", 403);
+                return DataResult<SubscribeResponseDto>.Fail("İşletme yetkiniz bulunamadı.", 403);
             }
 
             if (!Enum.IsDefined(typeof(SubscriptionBillingCycle), request.BillingCycle))
             {
-                return Result.Fail("Geçersiz faturalandırma dönemi.", 400);
+                return DataResult<SubscribeResponseDto>.Fail("Geçersiz faturalandırma dönemi.", 400);
             }
 
             var plan = await _unitOfWork.Repository<SubscriptionPlan>().GetByIdAsync(request.PlanId, cancellationToken);
             if (plan == null || !plan.IsActive)
             {
-                return Result.Fail("Abonelik planı bulunamadı veya aktif değil.", 404);
+                return DataResult<SubscribeResponseDto>.Fail("Abonelik planı bulunamadı veya aktif değil.", 404);
             }
 
-            var now = DateTimeOffset.UtcNow;
             var cycle = (SubscriptionBillingCycle)request.BillingCycle;
+            var amount = cycle == SubscriptionBillingCycle.Annual ? plan.AnnualPrice : plan.MonthlyPrice;
+
+            // Lokal/dev ortamında ödeme sağlayıcısı kapalıysa veya plan ücretsizse doğrudan aktifleştir
+            if (!_paymentGateway.IsLivePaymentEnabled || amount <= 0)
+            {
+                await ActivateSubscriptionInternalAsync(businessId.Value, plan.Id, cycle, cancellationToken);
+
+                return DataResult<SubscribeResponseDto>.Ok(
+                    new SubscribeResponseDto
+                    {
+                        RequiresPayment = false,
+                        ActivatedImmediately = true,
+                        Amount = amount,
+                        Currency = "TRY"
+                    },
+                    "Abonelik başarıyla başlatıldı.");
+            }
+
+            // Canlı ödeme (iyzico Checkout Form): ödeme oturumu başlat ve bekleyen işlemi Redis'e kaydet
+            var userId = _tenantService.UserId;
+            var user = userId.HasValue
+                ? await _unitOfWork.Repository<User>().QueryAsNoTracking().FirstOrDefaultAsync(u => u.Id == userId.Value, cancellationToken)
+                : null;
+            var business = await _unitOfWork.Repository<Entities.Businesses.Business>().QueryAsNoTracking()
+                .FirstOrDefaultAsync(b => b.Id == businessId.Value, cancellationToken);
+            var firstBranch = await _unitOfWork.Repository<Branch>().QueryAsNoTracking()
+                .FirstOrDefaultAsync(b => b.BusinessId == businessId.Value, cancellationToken);
+
+            var httpContext = _httpContextAccessor.HttpContext;
+            var callbackBaseUrl = _configuration["Payment:CallbackBaseUrl"]?.Trim().TrimEnd('/');
+            if (string.IsNullOrWhiteSpace(callbackBaseUrl) && httpContext != null)
+            {
+                callbackBaseUrl = $"{httpContext.Request.Scheme}://{httpContext.Request.Host}";
+            }
+
+            if (string.IsNullOrWhiteSpace(callbackBaseUrl))
+            {
+                return DataResult<SubscribeResponseDto>.Fail("Ödeme geri dönüş adresi (Payment:CallbackBaseUrl) yapılandırılmamış.", 500);
+            }
+
+            var conversationId = $"sub-{businessId.Value:N}-{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
+            var cycleLabel = cycle == SubscriptionBillingCycle.Annual ? "Yıllık" : "Aylık";
+            var clientIp = httpContext?.Connection.RemoteIpAddress?.ToString() ?? "127.0.0.1";
+
+            var initResult = await _paymentGateway.InitializeCheckoutAsync(
+                new PaymentCheckoutRequest
+                {
+                    ConversationId = conversationId,
+                    BasketId = $"B-{Guid.NewGuid():N}"[..16],
+                    Price = amount,
+                    Currency = "TRY",
+                    CallbackUrl = $"{callbackBaseUrl}/api/subscriptions/iyzico-callback",
+                    ItemId = plan.Id.ToString("N"),
+                    ItemName = $"MakasStudio {plan.Name} Planı ({cycleLabel})",
+                    BuyerId = (userId ?? businessId.Value).ToString("N"),
+                    BuyerFirstName = user?.FirstName ?? business?.Name ?? "İşletme",
+                    BuyerLastName = user?.LastName ?? "Yöneticisi",
+                    BuyerEmail = user?.Email ?? "bildirim@makasstudio.com",
+                    BuyerPhone = user?.PhoneNumber ?? business?.PhoneNumber ?? "+905000000000",
+                    BuyerCity = firstBranch?.City ?? "Istanbul",
+                    BuyerAddress = firstBranch?.Address ?? "Turkiye",
+                    BuyerIp = clientIp
+                },
+                cancellationToken);
+
+            if (!initResult.Success || string.IsNullOrWhiteSpace(initResult.Token) || string.IsNullOrWhiteSpace(initResult.PaymentPageUrl))
+            {
+                return DataResult<SubscribeResponseDto>.Fail(
+                    initResult.ErrorMessage ?? "Ödeme sayfası oluşturulamadı.",
+                    502);
+            }
+
+            var pending = new PendingSubscriptionCheckout
+            {
+                BusinessId = businessId.Value,
+                PlanId = plan.Id,
+                BillingCycle = (int)cycle,
+                ExpectedAmount = amount,
+                ConversationId = conversationId
+            };
+
+            await _cacheService.SetAsync(
+                BuildCheckoutCacheKey(initResult.Token),
+                pending,
+                TimeSpan.FromMinutes(30),
+                cancellationToken);
+
+            return DataResult<SubscribeResponseDto>.Ok(
+                new SubscribeResponseDto
+                {
+                    RequiresPayment = true,
+                    ActivatedImmediately = false,
+                    PaymentPageUrl = initResult.PaymentPageUrl,
+                    CheckoutToken = initResult.Token,
+                    Amount = amount,
+                    Currency = "TRY"
+                },
+                "Ödeme sayfasına yönlendiriliyorsunuz.");
+        }
+
+        public async Task<IResult> CompleteIyzicoCallbackAsync(string token, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                return Result.Fail("Geçersiz ödeme anahtarı.", 400);
+            }
+
+            var cacheKey = BuildCheckoutCacheKey(token.Trim());
+            var pending = await _cacheService.GetAsync<PendingSubscriptionCheckout>(cacheKey, cancellationToken);
+            if (pending == null)
+            {
+                return Result.Fail("Ödeme oturumu bulunamadı veya süresi doldu.", 400);
+            }
+
+            var verification = await _paymentGateway.RetrieveCheckoutResultAsync(
+                token.Trim(),
+                pending.ConversationId,
+                cancellationToken);
+
+            if (!verification.IsPaid)
+            {
+                _logger.LogWarning(
+                    "iyzico abonelik ödemesi onaylanmadı. BusinessId={BusinessId}, Reason={Reason}",
+                    pending.BusinessId,
+                    verification.ErrorMessage);
+                return Result.Fail(verification.ErrorMessage ?? "Ödeme tamamlanamadı.", 400);
+            }
+
+            if (verification.PaidPrice < pending.ExpectedAmount)
+            {
+                _logger.LogWarning(
+                    "iyzico ödenen tutar beklenen tutardan düşük! BusinessId={BusinessId}, Paid={Paid}, Expected={Expected}",
+                    pending.BusinessId,
+                    verification.PaidPrice,
+                    pending.ExpectedAmount);
+                return Result.Fail("Ödenen tutar abonelik tutarıyla uyuşmuyor.", 400);
+            }
+
+            // Replay koruması: token'ı tek kullanımlık olarak temizle
+            await _cacheService.RemoveAsync(cacheKey, cancellationToken);
+
+            await ActivateSubscriptionInternalAsync(
+                pending.BusinessId,
+                pending.PlanId,
+                (SubscriptionBillingCycle)pending.BillingCycle,
+                cancellationToken);
+
+            _logger.LogInformation(
+                "iyzico abonelik ödemesi doğrulandı ve plan aktifleştirildi. BusinessId={BusinessId}, PlanId={PlanId}, PaymentId={PaymentId}",
+                pending.BusinessId,
+                pending.PlanId,
+                verification.PaymentId);
+
+            return Result.Ok("Ödeme onaylandı, aboneliğiniz aktifleştirildi.");
+        }
+
+        private async Task ActivateSubscriptionInternalAsync(
+            Guid businessId,
+            Guid planId,
+            SubscriptionBillingCycle cycle,
+            CancellationToken cancellationToken)
+        {
+            var now = DateTimeOffset.UtcNow;
             var endDate = cycle == SubscriptionBillingCycle.Annual ? now.AddYears(1) : now.AddMonths(1);
 
-            // Önceki aktif abonelikleri sonlandır
-            var existingSubs = await _unitOfWork.Repository<BusinessSubscription>().GetAsync(
-                s => s.BusinessId == businessId.Value && (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial),
-                cancellationToken);
+            // Önceki aktif abonelikleri sonlandır (IgnoreQueryFilters: callback'te tenant context yoktur)
+            var existingSubs = await _unitOfWork.Repository<BusinessSubscription>().Query()
+                .IgnoreQueryFilters()
+                .Where(s => s.BusinessId == businessId &&
+                            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial))
+                .ToListAsync(cancellationToken);
 
             foreach (var sub in existingSubs)
             {
@@ -138,8 +322,8 @@ namespace BarberBooking.Business.Services
             var newSub = new BusinessSubscription
             {
                 Id = Guid.NewGuid(),
-                BusinessId = businessId.Value,
-                PlanId = plan.Id,
+                BusinessId = businessId,
+                PlanId = planId,
                 Status = SubscriptionStatus.Active,
                 BillingCycle = cycle,
                 StartDate = now,
@@ -149,8 +333,17 @@ namespace BarberBooking.Business.Services
 
             await _unitOfWork.Repository<BusinessSubscription>().AddAsync(newSub, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+        }
 
-            return Result.Ok("Abonelik başarıyla başlatıldı.");
+        private static string BuildCheckoutCacheKey(string token) => $"payment:checkout:{token}";
+
+        private sealed class PendingSubscriptionCheckout
+        {
+            public Guid BusinessId { get; set; }
+            public Guid PlanId { get; set; }
+            public int BillingCycle { get; set; }
+            public decimal ExpectedAmount { get; set; }
+            public string ConversationId { get; set; } = string.Empty;
         }
 
         public async Task<IResult> CancelSubscriptionAsync(string reason, CancellationToken cancellationToken = default)

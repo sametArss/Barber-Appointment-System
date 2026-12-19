@@ -4,19 +4,26 @@
 
 ---
 
-## 1. Ödeme Altyapısı (Abonelik Satışı — P0 Ticari Canlı)
-**Önerilen Sağlayıcılar (TR):** iyzico (Checkout Form / Subscription API) veya PayTR; uluslararası için Stripe.
+## 1. Ödeme Altyapısı (İşletme SaaS Abonelikleri — Sistem %100 Hazır, Sadece iyzico Anahtarı Girilecek)
+**İş Modeli:** Müşteriler randevu ücretini doğrudan salonda öder; online tahsilat **yalnızca işletmelerin aylık/yıllık MakasStudio abonelik paketleri** için yapılır.
+**Sağlayıcı:** **iyzico** (Checkout Form / 3D Secure — `IYZWSv2` HMAC-SHA256).
 
-* **Gerekli Ortam Değişkenleri (`.env`):**
-  * `Payment__Provider=iyzico` (veya `paytr` / `stripe`)
-  * `Payment__ApiKey=...`
-  * `Payment__SecretKey=...`
-  * `Payment__WebhookSecret=...`
-  * `Payment__BaseUrl=https://api.iyzipay.com`
-* **Kodda Değişecek Yerler:**
-  * `BarberBooking.Business/Payments/IPaymentGateway.cs` oluştur.
-  * `SubscriptionManager.SubscribeAsync` (`src/BarberBooking.Business/Services/SubscriptionManager.cs`) — doğrudan `Status = Active` yapmak yerine ödeme checkout oturumu başlat; webhook doğrulaması (`POST /api/payments/webhook`) geldiğinde `BusinessSubscription.Status = Active` yap ve fatura kaydı oluştur.
-  * `frontend/src/pages/admin/AdminSubscriptionPage.tsx` — aylık/yıllık dönem seçimi, ödeme checkout yönlendirmesi ve fatura geçmişi ekle.
+* **Hazır Kod Noktaları (Dokunmana gerek yok):**
+  * Backend: `IPaymentGateway`, `NullPaymentGateway`, `IyzicoPaymentGateway` (`src/BarberBooking.Business/Payments/`), `SubscriptionManager.SubscribeAsync` (Redis 30 dk TTL'li pending checkout oturumu) ve `POST /api/subscriptions/iyzico-callback` (`SubscriptionsController.cs` — iyzico'ya sunucudan ödeme tutarı + `SUCCESS` doğrulaması, replay koruması ve otomatik plan aktivasyonu).
+  * Frontend: `AdminSubscriptionPage.tsx` (Aylık/Yıllık dönem seçici, SMS özelliği gösterimi, iyzico ödeme sayfasına otomatik yönlendirme ve dönüşte `?payment=success|failed` bildirimleri).
+  * `DependencyInjection.cs`: `Payment:Provider=Iyzico` ve `ApiKey`+`SecretKey` doluysa `IyzicoPaymentGateway`, boşsa `NullPaymentGateway` (lokal/demo direkt geçiş) otomatik devreye girer.
+* **Senin Dolduracağın Adımlar (`.env`):**
+  1. Önce test için [sandbox-merchant.iyzipay.com](https://sandbox-merchant.iyzipay.com) (canlıda [merchant.iyzipay.com](https://merchant.iyzipay.com)) üzerinden üye işyeri hesabı aç → **Ayarlar → Üye İşyeri Ayarları** bölümünden **API Anahtarı** ve **Güvenlik Anahtarı** (Secret Key) değerlerini kopyala.
+  2. `.env` dosyasına yapıştır:
+     ```env
+     PAYMENT_PROVIDER=Iyzico
+     PAYMENT_IYZICO_API_KEY=sandbox-xxxxxxxx
+     PAYMENT_IYZICO_SECRET_KEY=sandbox-yyyyyyyy
+     PAYMENT_IYZICO_BASE_URL=https://sandbox-api.iyzipay.com
+     PAYMENT_CALLBACK_BASE_URL=https://makasstudio.com
+     PAYMENT_FRONTEND_BASE_URL=https://makasstudio.com
+     ```
+     *(Canlıya geçerken `PAYMENT_IYZICO_BASE_URL` değerini `https://api.iyzipay.com` yapıp canlı API/Secret Key'lerini girmen yeterli.)*
 
 ---
 

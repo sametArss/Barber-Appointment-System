@@ -21,6 +21,16 @@ namespace BarberBooking.Shared.DTOs.Subscriptions
         public int BillingCycle { get; set; } // 1: Monthly, 2: Annual
     }
 
+    public class SubscribeResponseDto
+    {
+        public bool RequiresPayment { get; set; }
+        public bool ActivatedImmediately { get; set; }
+        public string? PaymentPageUrl { get; set; }
+        public string? CheckoutToken { get; set; }
+        public decimal Amount { get; set; }
+        public string Currency { get; set; } = "TRY";
+    }
+
     public class BusinessSubscriptionDetailsDto
     {
         public Guid SubscriptionId { get; set; }
