@@ -47,29 +47,29 @@ const QuotaBar: React.FC<{
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-semibold text-slate-700 dark:text-zinc-300">{label}</span>
+        <span className="font-semibold text-zinc-700 dark:text-zinc-300">{label}</span>
         <span
           className={cn(
             'font-bold',
             isFull
               ? 'text-rose-600 dark:text-rose-400'
               : isNearLimit
-                ? 'text-amber-600 dark:text-amber-400'
-                : 'text-slate-800 dark:text-zinc-100',
+                ? 'text-[#C87D55] dark:text-[#C87D55]'
+                : 'text-[#18181B] dark:text-zinc-100',
           )}
         >
           {current}/{max} {unit} Kullanımda
         </span>
       </div>
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800">
+      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-zinc-800">
         <div
           className={cn(
             'h-full rounded-full transition-all duration-500',
             isFull
               ? 'bg-rose-500'
               : isNearLimit
-                ? 'bg-amber-500'
-                : 'bg-amber-500',
+                ? 'bg-[#C87D55]'
+                : 'bg-[#C87D55]',
           )}
           style={{ width: `${ratio}%` }}
         />
@@ -81,7 +81,7 @@ const QuotaBar: React.FC<{
         </p>
       )}
       {isNearLimit && (
-        <p className="flex items-center gap-1 text-[11px] font-medium text-amber-500">
+        <p className="flex items-center gap-1 text-[11px] font-medium text-[#C87D55]">
           <AlertTriangle className="h-3.5 w-3.5" />
           Kota dolmak üzere (%{ratio}).
         </p>
@@ -173,10 +173,10 @@ export const AdminDashboardPage: React.FC = () => {
       {/* Header & Filters */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-zinc-50 sm:text-3xl">
             Genel Bakış
           </h1>
-          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
+          <p className="text-sm text-[#71717A] dark:text-zinc-400 mt-1">
             Randevularını, salon performansını ve işletme ayarlarını tek yerden takip et.
           </p>
         </div>
@@ -186,7 +186,7 @@ export const AdminDashboardPage: React.FC = () => {
             <select
               value={selectedBranchId}
               onChange={(e) => setSelectedBranchId(e.target.value)}
-              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 focus:border-amber-500 focus:outline-none shadow-sm"
+              className="h-10 rounded-xl border border-[#E4E4E7] bg-white px-3 text-xs font-semibold text-[#18181B] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 focus:border-[#C87D55] focus:outline-none shadow-sm"
             >
               <option value="">Tüm Şubeler</option>
               {branches.map((b) => (
@@ -197,7 +197,7 @@ export const AdminDashboardPage: React.FC = () => {
             </select>
           )}
 
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-1 shadow-sm">
+          <div className="inline-flex rounded-xl border border-[#E4E4E7] bg-white dark:border-zinc-800 dark:bg-zinc-900 p-1 shadow-sm">
             {(
               [
                 { id: 'all', label: 'Tüm Zamanlar' },
@@ -212,8 +212,8 @@ export const AdminDashboardPage: React.FC = () => {
                 className={cn(
                   'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
                   datePreset === preset.id
-                    ? 'bg-amber-500 text-slate-950 font-bold'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100',
+                    ? 'bg-[#C87D55] text-[#18181B] font-bold'
+                    : 'text-[#71717A] dark:text-zinc-400 hover:text-[#18181B] dark:hover:text-zinc-100',
                 )}
               >
                 {preset.label}
@@ -233,10 +233,10 @@ export const AdminDashboardPage: React.FC = () => {
           <CardContent className="flex flex-col gap-6 p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <Badge variant="amber" className="mb-3">Kuruluma başlayalım</Badge>
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-zinc-50">Salonun için ilk adımlar</h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-zinc-300">Önce şube adresini ekle. Ardından hizmetlerini ve ekibini tanımlayarak randevu almaya hazır hale gel.</p>
+              <h2 className="text-2xl font-semibold tracking-tight text-[#18181B] dark:text-zinc-50">Salonun için ilk adımlar</h2>
+              <p className="mt-2 text-sm text-[#71717A] dark:text-zinc-300">Önce şube adresini ekle. Ardından hizmetlerini ve ekibini tanımlayarak randevu almaya hazır hale gel.</p>
               <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                {['Şube bilgilerini ekle', 'Hizmet ve fiyatlarını tanımla', 'Ekibini ve çalışma saatlerini ayarla'].map((step, index) => <div key={step} className="rounded-xl border border-white/70 bg-white/65 p-3 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-black/15 dark:text-zinc-200"><span className="mr-2 font-bold text-amber-700 dark:text-amber-400">0{index + 1}</span>{step}</div>)}
+                {['Şube bilgilerini ekle', 'Hizmet ve fiyatlarını tanımla', 'Ekibini ve çalışma saatlerini ayarla'].map((step, index) => <div key={step} className="rounded-xl border border-white/70 bg-white/65 p-3 text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-black/15 dark:text-zinc-200"><span className="mr-2 font-bold text-[#B36A43] dark:text-[#C87D55]">0{index + 1}</span>{step}</div>)}
               </div>
             </div>
             <Button size="lg" className="gap-2" onClick={() => navigate('/admin/branches')}><Scissors className="h-4 w-4"/> İlk şubeyi ekle</Button>
@@ -246,8 +246,8 @@ export const AdminDashboardPage: React.FC = () => {
         <Card className="border-rose-200 bg-rose-50 dark:border-rose-900/50 dark:bg-rose-950/20">
           <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-semibold text-slate-900 dark:text-zinc-100">Salon bilgileri yüklenemedi</h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">Bağlantını kontrol edip tekrar deneyebilirsin.</p>
+              <h2 className="font-semibold text-[#18181B] dark:text-zinc-100">Salon bilgileri yüklenemedi</h2>
+              <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">Bağlantını kontrol edip tekrar deneyebilirsin.</p>
             </div>
             <Button variant="outline" onClick={fetchDashboardData} className="gap-2"><RefreshCw className="h-4 w-4" /> Tekrar dene</Button>
           </CardContent>
@@ -263,14 +263,14 @@ export const AdminDashboardPage: React.FC = () => {
           <Card accent>
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
                   Toplam Ciro
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C87D55]/15 text-[#C87D55]">
                   <TrendingUp className="h-4.5 w-4.5" />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-amber-700 dark:text-amber-400">
+              <p className="mt-3 text-2xl font-bold text-[#B36A43] dark:text-[#C87D55]">
                 {formatCurrency(dashboard?.totalRevenue ?? 0)}
               </p>
               <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
@@ -282,17 +282,17 @@ export const AdminDashboardPage: React.FC = () => {
           <Card>
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
                   Tamamlanan Randevu
                 </span>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
                   <CalendarCheck2 className="h-4.5 w-4.5" />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-zinc-100">
+              <p className="mt-3 text-2xl font-bold text-[#18181B] dark:text-zinc-100">
                 {dashboard?.completedAppointments ?? 0}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                 Toplam {dashboard?.totalAppointments ?? 0} randevu içerisinden
               </p>
             </CardContent>
@@ -301,17 +301,17 @@ export const AdminDashboardPage: React.FC = () => {
           <Card>
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
                   İptal / No-Show Oranı
                 </span>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
                   <Percent className="h-4.5 w-4.5" />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-zinc-100">
+              <p className="mt-3 text-2xl font-bold text-[#18181B] dark:text-zinc-100">
                 %{dashboard?.cancellationRate ?? 0}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                 {dashboard?.cancelledAppointments ?? 0} iptal •{' '}
                 {dashboard?.noShowAppointments ?? 0} no-show
               </p>
@@ -321,18 +321,18 @@ export const AdminDashboardPage: React.FC = () => {
           <Card>
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
                   Ortalama Puan
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
-                  <Star className="h-4.5 w-4.5 fill-amber-400" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C87D55]/15 text-[#C87D55]">
+                  <Star className="h-4.5 w-4.5 fill-[#C87D55]" />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-zinc-100">
+              <p className="mt-3 text-2xl font-bold text-[#18181B] dark:text-zinc-100">
                 {(dashboard?.averageRating ?? 0) > 0 ? dashboard!.averageRating.toFixed(1) : '—'}{' '}
-                {(dashboard?.averageRating ?? 0) > 0 && <span className="text-sm font-normal text-slate-500 dark:text-zinc-400">/ 5.0</span>}
+                {(dashboard?.averageRating ?? 0) > 0 && <span className="text-sm font-normal text-[#71717A] dark:text-zinc-400">/ 5.0</span>}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Müşteri değerlendirmeleri</p>
+              <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">Müşteri değerlendirmeleri</p>
             </CardContent>
           </Card>
         </div>
@@ -358,14 +358,14 @@ export const AdminDashboardPage: React.FC = () => {
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4.5 w-4.5 text-amber-400" />
+              <Sparkles className="h-4.5 w-4.5 text-[#C87D55]" />
               En Popüler Hizmetler
             </CardTitle>
             <CardDescription>Randevu adedi ve ciro sıralaması.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {!dashboard || dashboard.topServices.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-[#71717A]">
                 Henüz tamamlanmış hizmet verisi yok.
               </p>
             ) : (
@@ -377,23 +377,23 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <div key={srv.serviceId} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="flex items-center gap-2 font-semibold text-slate-900 dark:text-zinc-100">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-amber-500/15 text-[10px] text-amber-600 dark:bg-slate-800 dark:text-amber-400">
+                      <span className="flex items-center gap-2 font-semibold text-[#18181B] dark:text-zinc-100">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#C87D55]/15 text-[10px] text-[#C87D55] dark:bg-zinc-800 dark:text-[#C87D55]">
                           #{idx + 1}
                         </span>
                         {srv.serviceName}
                       </span>
-                      <span className="font-bold text-amber-600 dark:text-amber-400">
+                      <span className="font-bold text-[#C87D55] dark:text-[#C87D55]">
                         {formatCurrency(srv.totalRevenue)}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-zinc-800">
                       <div
-                        className="h-full rounded-full bg-amber-500"
+                        className="h-full rounded-full bg-[#C87D55]"
                         style={{ width: `${widthPct}%` }}
                       />
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                       {srv.appointmentCount} tamamlanan randevu
                     </p>
                   </div>
@@ -407,14 +407,14 @@ export const AdminDashboardPage: React.FC = () => {
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Users className="h-4.5 w-4.5 text-amber-400" />
+              <Users className="h-4.5 w-4.5 text-[#C87D55]" />
               Personel Ciro Dağılımı
             </CardTitle>
             <CardDescription>Berber bazlı gelir ve memnuniyet puanı.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {!dashboard || dashboard.staffPerformances.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-[#71717A]">
                 Henüz personel performans verisi yok.
               </p>
             ) : (
@@ -423,33 +423,33 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={staff.staffProfileId}
-                    className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/60"
+                    className="space-y-2 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3.5 dark:border-zinc-800 dark:bg-zinc-950/60"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 text-xs font-bold text-amber-500 dark:text-amber-400">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C87D55]/15 text-xs font-bold text-[#C87D55] dark:text-[#C87D55]">
                           {staff.staffFullName.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                          <p className="text-sm font-semibold text-[#18181B] dark:text-zinc-100">
                             {staff.staffFullName}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                          <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                             {staff.completedAppointments} randevu • %{sharePct} pay
                           </p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold text-amber-600 dark:text-amber-400">
+                        <p className="text-sm font-bold text-[#C87D55] dark:text-[#C87D55]">
                           {formatCurrency(staff.totalRevenue)}
                         </p>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-zinc-300">
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#71717A] dark:text-zinc-300">
+                          <Star className="h-3 w-3 fill-[#C87D55] text-[#C87D55]" />
                           {staff.averageRating > 0 ? staff.averageRating.toFixed(1) : '—'}
                         </span>
                       </div>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-zinc-800">
                       <div
                         className="h-full rounded-full bg-emerald-500"
                         style={{ width: `${Math.max(5, sharePct)}%` }}
@@ -467,7 +467,7 @@ export const AdminDashboardPage: React.FC = () => {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base">
-                <CreditCard className="h-4.5 w-4.5 text-amber-400" />
+                <CreditCard className="h-4.5 w-4.5 text-[#C87D55]" />
                 SaaS Paket &amp; Kota
               </CardTitle>
               {subscription && (
@@ -506,23 +506,23 @@ export const AdminDashboardPage: React.FC = () => {
                   unit="Personel"
                 />
 
-                <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-950/60">
+                <div className="space-y-2 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-950/60">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-zinc-400">Durum</span>
+                    <span className="text-[#71717A] dark:text-zinc-400">Durum</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {subscription.statusName}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-zinc-400">Aylık Randevu Limiti</span>
-                    <span className="font-semibold text-slate-800 dark:text-zinc-200">
+                    <span className="text-[#71717A] dark:text-zinc-400">Aylık Randevu Limiti</span>
+                    <span className="font-semibold text-[#18181B] dark:text-zinc-200">
                       {subscription.maxMonthlyAppointments.toLocaleString('tr-TR')} randevu
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-zinc-400">Dönem Bitişi</span>
-                    <span className="font-semibold text-slate-800 dark:text-zinc-200">
+                    <span className="text-[#71717A] dark:text-zinc-400">Dönem Bitişi</span>
+                    <span className="font-semibold text-[#18181B] dark:text-zinc-200">
                       {new Date(subscription.endDate).toLocaleDateString('tr-TR')}
                     </span>
                   </div>
@@ -534,8 +534,8 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* Quick summary footer */}
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Scissors className="h-3.5 w-3.5 text-amber-500/70" />
+      <div className="flex items-center gap-2 text-xs text-[#71717A]">
+        <Scissors className="h-3.5 w-3.5 text-[#C87D55]/70" />
         <span>
           Dashboard verileri canlı veritabanı randevuları ve doğrulanmış yorumlardan
           hesaplanır.

@@ -85,12 +85,12 @@ export const ForgotPasswordPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="fp-email"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 E-posta Adresi
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
                   id="fp-email"
                   type="email"
@@ -98,7 +98,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ornek@mail.com"
-                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] pl-11 pr-4 text-sm text-[#18181B] focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -106,7 +106,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Button
               type="submit"
               isLoading={loading}
-              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
             >
               <KeyRound className="h-4 w-4" />
               Sıfırlama Kodu Gönder
@@ -117,12 +117,12 @@ export const ForgotPasswordPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="fp-code"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 6 Haneli Doğrulama Kodu
               </label>
               <div className="relative">
-                <ShieldCheck className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <ShieldCheck className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
                   id="fp-code"
                   type="text"
@@ -132,7 +132,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="123456"
-                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 font-mono text-sm tracking-widest text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] pl-11 pr-4 font-mono text-sm tracking-widest text-[#18181B] focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -140,12 +140,12 @@ export const ForgotPasswordPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="fp-new-password"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Yeni Şifre (en az 8 karakter, büyük/küçük harf ve rakam)
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
                   id="fp-new-password"
                   type="password"
@@ -153,7 +153,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] pl-11 pr-4 text-sm text-[#18181B] focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Button
               type="submit"
               isLoading={loading}
-              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
             >
               Şifremi Güncelle
             </Button>
@@ -169,7 +169,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setStep('request')}
-              className="w-full text-center text-xs font-medium text-slate-500 hover:text-amber-600 dark:text-slate-400"
+              className="w-full text-center text-xs font-medium text-[#71717A] hover:text-[#C87D55] dark:text-zinc-400"
             >
               Farklı e-posta ile tekrar dene
             </button>
@@ -179,7 +179,7 @@ export const ForgotPasswordPage: React.FC = () => {
         <div className="mt-6 border-t border-[#E4E4E7] pt-4 text-center dark:border-white/10">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 hover:text-amber-700 dark:text-amber-400"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C87D55] hover:text-[#B36A43] dark:text-[#C87D55]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Giriş sayfasına dön

@@ -15,7 +15,7 @@ const badgeVariants: Record<BadgeVariant, string> = {
   success:
     'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0] dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
   warning:
-    'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+    'bg-[#C87D55]/10 text-[#B36A43] border-[#C87D55]/30 dark:bg-[#C87D55]/15 dark:text-[#D9956F] dark:border-[#C87D55]/30',
   danger:
     'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA] dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30',
   outline:

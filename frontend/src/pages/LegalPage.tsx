@@ -65,7 +65,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
     <div className="mx-auto max-w-3xl px-4 py-12">
       <Link
         to="/"
-        className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 hover:text-amber-700 dark:text-amber-400"
+        className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C87D55] hover:text-[#B36A43] dark:text-[#C87D55]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Ana Sayfaya Dön
@@ -87,10 +87,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
         <div className="mt-8 space-y-6">
           {doc.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-sm font-semibold text-[#18181B] dark:text-slate-100">
                 {section.heading}
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-zinc-400">
                 {section.body}
               </p>
             </section>

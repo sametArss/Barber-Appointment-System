@@ -54,10 +54,10 @@ export const AdminReportsPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+          <h1 className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-zinc-50">
             Gelir &amp; Finansal Analitik
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
             Salon cironuz, 12 aylık yıl bazlı gelir dağılımınız, randevu tamamlama oranlarınız ve en çok tercih edilen hizmetleriniz.
           </p>
         </div>
@@ -67,7 +67,7 @@ export const AdminReportsPage: React.FC = () => {
             value={selectedBranchId}
             onChange={(e) => setSelectedBranchId(e.target.value)}
             aria-label="Şube Filtresi"
-            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="h-9 rounded-xl border border-[#E4E4E7] bg-white px-3 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
           >
             <option value="">Tüm Şubeler</option>
             {branches.map((b) => (
@@ -90,10 +90,10 @@ export const AdminReportsPage: React.FC = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card accent>
               <CardContent className="p-5 space-y-1">
-                <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
                   Toplam Ciro
                 </span>
-                <p className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                <p className="text-2xl font-black text-[#C87D55] dark:text-[#C87D55]">
                   {formatCurrency(data.totalRevenue)}
                 </p>
                 <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
@@ -104,13 +104,13 @@ export const AdminReportsPage: React.FC = () => {
 
             <Card>
               <CardContent className="p-5 space-y-1">
-                <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
                   Tamamlanan Randevular
                 </span>
-                <p className="text-2xl font-black text-slate-900 dark:text-zinc-50">
+                <p className="text-2xl font-black text-[#18181B] dark:text-zinc-50">
                   {data.completedAppointments}
                 </p>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-[#71717A]">
                   Toplam {data.totalAppointments} rezervasyon arasından
                 </span>
               </CardContent>
@@ -118,7 +118,7 @@ export const AdminReportsPage: React.FC = () => {
 
             <Card>
               <CardContent className="p-5 space-y-1">
-                <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
                   İptal &amp; Gelmeme Oranı
                 </span>
                 <p className="text-2xl font-black text-rose-600 dark:text-rose-400">
@@ -132,13 +132,13 @@ export const AdminReportsPage: React.FC = () => {
 
             <Card>
               <CardContent className="p-5 space-y-1">
-                <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
                   Müşteri Memnuniyeti
                 </span>
                 <p className="text-2xl font-black text-emerald-700 dark:text-emerald-400">
                   {data.averageRating > 0 ? `${data.averageRating.toFixed(1)} / 5.0` : '—'}
                 </p>
-                <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                <span className="text-[10px] text-[#71717A] dark:text-zinc-400">
                   Müşteri değerlendirmeleri
                 </span>
               </CardContent>
@@ -165,19 +165,19 @@ export const AdminReportsPage: React.FC = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 {data.topServices.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-4 text-center">Veri bulunamadı.</p>
+                  <p className="text-xs text-zinc-400 py-4 text-center">Veri bulunamadı.</p>
                 ) : (
                   data.topServices.map((srv) => (
                     <div
                       key={srv.serviceId}
-                      className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 text-xs"
+                      className="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7] dark:border-zinc-800 bg-[#FAF9F6] dark:bg-zinc-950/60 text-xs"
                     >
-                      <span className="font-bold text-slate-800 dark:text-zinc-200">
+                      <span className="font-bold text-[#18181B] dark:text-zinc-200">
                         {srv.serviceName}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="text-slate-500">{srv.appointmentCount} Adet</span>
-                        <span className="font-extrabold text-amber-600 dark:text-amber-400">
+                        <span className="text-[#71717A]">{srv.appointmentCount} Adet</span>
+                        <span className="font-extrabold text-[#C87D55] dark:text-[#C87D55]">
                           {formatCurrency(srv.totalRevenue)}
                         </span>
                       </div>
@@ -194,19 +194,19 @@ export const AdminReportsPage: React.FC = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 {data.staffPerformances.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-4 text-center">Veri bulunamadı.</p>
+                  <p className="text-xs text-zinc-400 py-4 text-center">Veri bulunamadı.</p>
                 ) : (
                   data.staffPerformances.map((st) => (
                     <div
                       key={st.staffProfileId}
-                      className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 text-xs"
+                      className="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7] dark:border-zinc-800 bg-[#FAF9F6] dark:bg-zinc-950/60 text-xs"
                     >
-                      <span className="font-bold text-slate-800 dark:text-zinc-200">
+                      <span className="font-bold text-[#18181B] dark:text-zinc-200">
                         {st.staffFullName}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="text-slate-500">{st.completedAppointments} Randevu</span>
-                        <span className="font-extrabold text-amber-600 dark:text-amber-400">
+                        <span className="text-[#71717A]">{st.completedAppointments} Randevu</span>
+                        <span className="font-extrabold text-[#C87D55] dark:text-[#C87D55]">
                           {formatCurrency(st.totalRevenue)}
                         </span>
                       </div>

@@ -62,7 +62,7 @@ export const SuperAdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:text-slate-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 lg:flex"
+            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-[#E4E4E7] text-[#71717A] hover:text-[#18181B] dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 lg:flex"
             aria-label="Menüyü Daralt"
           >
             {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -71,7 +71,7 @@ export const SuperAdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="rounded-lg p-1.5 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 lg:hidden"
+            className="rounded-lg p-1.5 text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-zinc-100 lg:hidden"
             aria-label="Menüyü Kapat"
           >
             <X className="h-5 w-5" />
@@ -105,11 +105,11 @@ export const SuperAdminLayout: React.FC = () => {
 
         <div className="border-t border-[#E4E4E7] p-3 dark:border-white/10">
           {!collapsed && user && (
-            <div className="mb-2.5 rounded-xl border border-[#E4E4E7] bg-slate-50/80 p-2.5 dark:border-white/10 dark:bg-slate-950/60">
-              <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
+            <div className="mb-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/80 p-2.5 dark:border-white/10 dark:bg-[#0C0C0E]/60">
+              <p className="truncate text-xs font-semibold text-[#18181B] dark:text-white">
                 {user.fullName}
               </p>
-              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[11px] text-[#71717A] dark:text-zinc-400">
                 {user.email}
               </p>
             </div>
@@ -135,7 +135,7 @@ export const SuperAdminLayout: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 dark:border-white/10 dark:text-slate-300 lg:hidden"
+              className="rounded-xl border border-[#E4E4E7] p-2 text-[#71717A] dark:border-white/10 dark:text-zinc-300 lg:hidden"
               aria-label="Menüyü Aç"
             >
               <Menu className="h-5 w-5" />
@@ -149,7 +149,7 @@ export const SuperAdminLayout: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <Link
               to="/explore"
-              className="rounded-xl border border-[#E4E4E7] px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-500/40 hover:text-amber-700 dark:border-white/10 dark:text-slate-300 dark:hover:text-amber-300"
+              className="rounded-xl border border-[#E4E4E7] px-3 py-1.5 text-xs font-semibold text-[#71717A] transition hover:border-[#C87D55]/40 hover:text-[#B36A43] dark:border-white/10 dark:text-zinc-300 dark:hover:text-[#D9956F]"
             >
               Müşteri Vitrini
             </Link>

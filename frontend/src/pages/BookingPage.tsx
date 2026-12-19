@@ -279,7 +279,7 @@ export const BookingPage: React.FC = () => {
   if (!branchId) {
     return (
       <div className="mx-auto max-w-lg rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+        <p className="text-sm font-medium text-[#71717A] dark:text-zinc-400">
           Geçersiz şube seçimi.
         </p>
       </div>
@@ -294,19 +294,19 @@ export const BookingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-slate-600 transition-colors hover:border-amber-500/40 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-amber-400"
+            className="mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#71717A] transition-colors hover:border-[#C87D55]/40 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-300 dark:hover:border-[#C87D55]/40 dark:hover:text-[#C87D55]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Geri Dön
           </button>
 
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5] sm:text-4xl">
             {branchInfo?.branchName ?? 'Randevu Oluştur'}
           </h1>
-          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#71717A] dark:text-zinc-400">
             {branchInfo ? (
               <>
-                <MapPin className="h-4 w-4 text-[#C87D55] dark:text-amber-400" />
+                <MapPin className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
                 <span>
                   {branchInfo.businessName} • {branchInfo.district}/{branchInfo.city}
                 </span>
@@ -317,7 +317,7 @@ export const BookingPage: React.FC = () => {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center rounded-full border border-amber-500/30 bg-amber-500/12 px-4 py-1.5 text-xs font-semibold text-[#B36A43] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
+        <span className="inline-flex w-fit items-center rounded-full border border-[#C87D55]/30 bg-[#C87D55]/12 px-4 py-1.5 text-xs font-semibold text-[#B36A43] dark:border-[#C87D55]/35 dark:bg-[#C87D55]/15 dark:text-[#D9956F]">
           Adım {step} / 4
         </span>
       </div>
@@ -355,22 +355,22 @@ export const BookingPage: React.FC = () => {
               className={cn(
                 'flex items-center gap-2.5 rounded-[8px] border px-3.5 py-3 text-left transition-all duration-200',
                 isCurrent &&
-                  'border-[#C87D55] bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950',
+                  'border-[#C87D55] bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]',
                 isCompleted &&
                   'cursor-pointer border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-300',
                 !isCurrent &&
                   !isCompleted &&
-                  'cursor-not-allowed border-[#E4E4E7] bg-white/60 text-slate-400 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-500',
+                  'cursor-not-allowed border-[#E4E4E7] bg-white/60 text-zinc-400 dark:border-white/10 dark:bg-[#18181B]/40 dark:text-[#71717A]',
               )}
             >
               <span
                 className={cn(
                   'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
-                  isCurrent && 'bg-white/25 text-white dark:bg-slate-950/20 dark:text-slate-950',
+                  isCurrent && 'bg-white/25 text-white dark:bg-[#0C0C0E]/20 dark:text-[#18181B]',
                   isCompleted && 'bg-emerald-500 text-white',
                   !isCurrent &&
                     !isCompleted &&
-                    'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500',
+                    'bg-[#F4F4F5] text-zinc-400 dark:bg-zinc-800 dark:text-[#71717A]',
                 )}
               >
                 {isCompleted ? <Check className="h-3.5 w-3.5" /> : item.id}
@@ -422,11 +422,11 @@ export const BookingPage: React.FC = () => {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-                    <Sparkles className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
+                  <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#18181B] dark:text-white">
+                    <Sparkles className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
                     Hizmet Seçimi
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                     Almak istediğiniz bakım veya tıraş hizmetini seçin.
                   </p>
                 </div>
@@ -437,7 +437,7 @@ export const BookingPage: React.FC = () => {
                     <Skeleton className="h-32 w-full rounded-[12px]" />
                   </div>
                 ) : services.length === 0 ? (
-                  <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                  <p className="py-10 text-center text-sm text-[#71717A] dark:text-zinc-400">
                     Bu şubede aktif hizmet bulunamadı.
                   </p>
                 ) : (
@@ -461,33 +461,33 @@ export const BookingPage: React.FC = () => {
                           className={cn(
                             'group flex cursor-pointer flex-col justify-between rounded-[12px] border p-5 text-left transition-all duration-200',
                             isSelected
-                              ? 'border-[#C87D55] bg-amber-50/80 ring-2 ring-amber-500/25 dark:border-amber-400 dark:bg-amber-500/12'
-                              : 'border-[#E4E4E7] bg-slate-50/60 hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-white dark:border-white/10 dark:bg-slate-950/50 dark:hover:border-amber-400/45 dark:hover:bg-slate-950/80',
+                              ? 'border-[#C87D55] bg-[#C87D55]/10/80 ring-2 ring-[#C87D55]/25 dark:border-[#C87D55] dark:bg-[#C87D55]/12'
+                              : 'border-[#E4E4E7] bg-[#FAF9F6]/60 hover:-translate-y-0.5 hover:border-[#C87D55]/60 hover:bg-white dark:border-white/10 dark:bg-[#0C0C0E]/50 dark:hover:border-[#C87D55]/45 dark:hover:bg-[#0C0C0E]/80',
                           )}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-3">
-                              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                              <h3 className="text-sm font-bold text-[#18181B] dark:text-white">
                                 {srv.serviceName}
                               </h3>
-                              <span className="shrink-0 font-serif text-lg font-bold text-[#C87D55] dark:text-amber-400">
+                              <span className="shrink-0 font-serif text-lg font-bold text-[#C87D55] dark:text-[#C87D55]">
                                 {formatCurrency(srv.finalPrice)}
                               </span>
                             </div>
                             {srv.description && (
-                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#71717A] dark:text-zinc-400">
                                 {srv.description}
                               </p>
                             )}
                           </div>
 
-                          <div className="mt-4 flex items-center justify-between border-t border-slate-200/60 pt-3 text-xs dark:border-white/10">
-                            <span className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400">
-                              <Clock className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                          <div className="mt-4 flex items-center justify-between border-t border-[#E4E4E7]/60 pt-3 text-xs dark:border-white/10">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-[#71717A] dark:text-zinc-400">
+                              <Clock className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                               {srv.finalDurationMinutes} dk
                             </span>
                             {isSelected && (
-                              <span className="inline-flex items-center gap-1 font-semibold text-[#B36A43] dark:text-amber-300">
+                              <span className="inline-flex items-center gap-1 font-semibold text-[#B36A43] dark:text-[#D9956F]">
                                 <Check className="h-3.5 w-3.5" />
                                 Seçildi
                               </span>
@@ -499,11 +499,11 @@ export const BookingPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex justify-end border-t border-slate-100 pt-5 dark:border-white/10">
+                <div className="flex justify-end border-t border-[#E4E4E7] pt-5 dark:border-white/10">
                   <Button
                     disabled={!selectedService}
                     onClick={() => setStep(2)}
-                    className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                    className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                   >
                     Berber Seçimine Geç
                     <ArrowRight className="h-4 w-4" />
@@ -523,21 +523,21 @@ export const BookingPage: React.FC = () => {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-                    <UserCheck className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
+                  <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#18181B] dark:text-white">
+                    <UserCheck className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
                     Berber / Usta Seçimi
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                     Hizmeti almak istediğiniz uzmanı belirleyin.
                   </p>
                 </div>
 
                 {eligibleStaffList.length === 0 ? (
-                  <div className="rounded-[12px] border border-amber-500/25 bg-amber-50/70 p-8 text-center dark:border-amber-400/20 dark:bg-amber-500/5">
-                    <p className="font-serif text-base font-semibold text-slate-900 dark:text-white">
+                  <div className="rounded-[12px] border border-[#C87D55]/25 bg-[#C87D55]/10 p-8 text-center dark:border-[#C87D55]/20 dark:bg-[#C87D55]/5">
+                    <p className="font-serif text-base font-semibold text-[#18181B] dark:text-white">
                       Bu hizmet için henüz atanmış bir uzman bulunmuyor
                     </p>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                       Seçtiğiniz hizmeti verebilen bir berber atanmadığı için farklı bir hizmet
                       seçebilirsiniz.
                     </p>
@@ -567,34 +567,34 @@ export const BookingPage: React.FC = () => {
                           className={cn(
                             'flex items-center gap-4 rounded-[12px] border p-4.5 text-left transition-all duration-200',
                             isSelf
-                              ? 'cursor-not-allowed border-[#E4E4E7] bg-slate-100/70 opacity-65 dark:border-white/10 dark:bg-slate-950/40'
+                              ? 'cursor-not-allowed border-[#E4E4E7] bg-[#F4F4F5]/70 opacity-65 dark:border-white/10 dark:bg-[#0C0C0E]/40'
                               : isSelected
-                                ? 'cursor-pointer border-[#C87D55] bg-amber-50/80 ring-2 ring-amber-500/25 dark:border-amber-400 dark:bg-amber-500/12'
-                                : 'cursor-pointer border-[#E4E4E7] bg-slate-50/60 hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-white dark:border-white/10 dark:bg-slate-950/50 dark:hover:border-amber-400/45 dark:hover:bg-slate-950/80',
+                                ? 'cursor-pointer border-[#C87D55] bg-[#C87D55]/10/80 ring-2 ring-[#C87D55]/25 dark:border-[#C87D55] dark:bg-[#C87D55]/12'
+                                : 'cursor-pointer border-[#E4E4E7] bg-[#FAF9F6]/60 hover:-translate-y-0.5 hover:border-[#C87D55]/60 hover:bg-white dark:border-white/10 dark:bg-[#0C0C0E]/50 dark:hover:border-[#C87D55]/45 dark:hover:bg-[#0C0C0E]/80',
                           )}
                         >
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-base font-bold text-[#C87D55] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#C87D55]/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-base font-bold text-[#C87D55] dark:border-[#C87D55]/35 dark:from-[#C87D55]/25 dark:to-slate-900 dark:text-[#D9956F]">
                             {initials}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <h3 className="truncate font-serif text-base font-bold text-slate-900 dark:text-white">
+                              <h3 className="truncate font-serif text-base font-bold text-[#18181B] dark:text-white">
                                 {member.fullName}
                               </h3>
                               {isSelf && (
-                                <span className="shrink-0 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300">
+                                <span className="shrink-0 rounded-full border border-zinc-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#71717A] dark:border-white/15 dark:bg-[#18181B] dark:text-zinc-300">
                                   Bu sensin
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                            <p className="mt-0.5 line-clamp-2 text-xs text-[#71717A] dark:text-zinc-400">
                               {isSelf
                                 ? 'Kendi profilinizden randevu oluşturamazsınız.'
                                 : member.biography || 'Profesyonel Saç & Sakal Tasarım Uzmanı'}
                             </p>
                           </div>
                           {isSelected && (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C87D55] text-white dark:bg-amber-500 dark:text-slate-950">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C87D55] text-white dark:bg-[#C87D55] dark:text-[#18181B]">
                               <Check className="h-3.5 w-3.5" />
                             </span>
                           )}
@@ -604,7 +604,7 @@ export const BookingPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between border-t border-slate-100 pt-5 dark:border-white/10">
+                <div className="flex items-center justify-between border-t border-[#E4E4E7] pt-5 dark:border-white/10">
                   <Button
                     variant="outline"
                     onClick={() => setStep(1)}
@@ -616,7 +616,7 @@ export const BookingPage: React.FC = () => {
                   <Button
                     disabled={!selectedStaff}
                     onClick={() => setStep(3)}
-                    className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                    className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                   >
                     Tarih &amp; Saat Seç
                     <ArrowRight className="h-4 w-4" />

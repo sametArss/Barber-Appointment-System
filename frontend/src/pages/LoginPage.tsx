@@ -145,12 +145,12 @@ export const LoginPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="login-email"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 E-posta Adresi
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
                 <input
                   id="login-email"
                   type="email"
@@ -162,10 +162,10 @@ export const LoginPage: React.FC = () => {
                   }}
                   autoComplete="email"
                   className={cn(
-                    'h-12 w-full rounded-[8px] border bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+                    'h-12 w-full rounded-[8px] border bg-[#FAF9F6]/75 pl-11 pr-4 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:bg-[#0C0C0E]',
                     errors.email
                       ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-[#C87D55]/20 dark:border-white/10 dark:focus:border-[#C87D55]',
                   )}
                 />
               </div>
@@ -177,19 +177,19 @@ export const LoginPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="login-password"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                 >
                   Şifre
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-medium text-amber-600 transition-colors hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
+                  className="text-xs font-medium text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-[#C87D55] dark:hover:text-[#D9956F]"
                 >
                   Şifremi Unuttum?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
@@ -201,17 +201,17 @@ export const LoginPage: React.FC = () => {
                   }}
                   autoComplete="current-password"
                   className={cn(
-                    'h-12 w-full rounded-[8px] border bg-slate-50/75 pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+                    'h-12 w-full rounded-[8px] border bg-[#FAF9F6]/75 pl-11 pr-11 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:bg-[#0C0C0E]',
                     errors.password
                       ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-[#C87D55]/20 dark:border-white/10 dark:focus:border-[#C87D55]',
                   )}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition-colors hover:text-amber-600 dark:text-slate-500 dark:hover:text-amber-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 transition-colors hover:text-[#C87D55] dark:text-[#71717A] dark:hover:text-[#C87D55]"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -240,11 +240,11 @@ export const LoginPage: React.FC = () => {
             <>
               {/* Divider: Hızlı Deneme Girişleri (Yalnızca DEV ortamı) */}
               <div className="relative my-6 flex items-center justify-center">
-                <div className="h-px flex-1 bg-slate-200/90 dark:bg-white/10" />
-                <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <div className="h-px flex-1 bg-[#E4E4E7]/90 dark:bg-white/10" />
+                <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-[#71717A]">
                   Hızlı Deneme Girişleri
                 </span>
-                <div className="h-px flex-1 bg-slate-200/90 dark:bg-white/10" />
+                <div className="h-px flex-1 bg-[#E4E4E7]/90 dark:bg-white/10" />
               </div>
 
               {/* Pill-Shaped Outlined Demo Buttons */}
@@ -256,7 +256,7 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-zinc-700 transition-all hover:border-[#C87D55]/60 hover:bg-[#C87D55]/10 hover:text-[#B36A43] dark:border-white/15 dark:bg-[#0C0C0E]/50 dark:text-zinc-300 dark:hover:border-[#C87D55]/60 dark:hover:bg-[#C87D55]/10 dark:hover:text-[#D9956F]"
                 >
                   Müşteri
                 </button>
@@ -267,7 +267,7 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-zinc-700 transition-all hover:border-[#C87D55]/60 hover:bg-[#C87D55]/10 hover:text-[#B36A43] dark:border-white/15 dark:bg-[#0C0C0E]/50 dark:text-zinc-300 dark:hover:border-[#C87D55]/60 dark:hover:bg-[#C87D55]/10 dark:hover:text-[#D9956F]"
                 >
                   Salon Sahibi
                 </button>
@@ -278,7 +278,7 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-amber-500/40 bg-amber-50/70 px-3 text-xs font-semibold text-amber-800 transition-all hover:border-amber-500 hover:bg-amber-100/70 dark:border-amber-400/40 dark:bg-amber-500/10 dark:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-[#C87D55]/40 bg-[#C87D55]/10 px-3 text-xs font-semibold text-[#B36A43] transition-all hover:border-[#C87D55] hover:bg-[#C87D55]/15 dark:border-[#C87D55]/40 dark:bg-[#C87D55]/10 dark:text-[#D9956F]"
                 >
                   SuperAdmin
                 </button>
@@ -287,11 +287,11 @@ export const LoginPage: React.FC = () => {
           )}
 
           {/* Bottom Card Footer Link */}
-          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="mt-6 flex items-center justify-between border-t border-[#E4E4E7] pt-5 text-xs text-[#71717A] dark:border-white/10 dark:text-zinc-400">
             <span>Henüz hesabınız yok mu?</span>
             <Link
               to="/register"
-              className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-amber-400 dark:hover:text-amber-300"
+              className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-[#C87D55] dark:hover:text-[#D9956F]"
             >
               Hemen Kayıt Olun →
             </Link>
@@ -302,7 +302,7 @@ export const LoginPage: React.FC = () => {
         <div className="text-center">
           <Link
             to="/explore"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-[#C87D55] dark:text-slate-400 dark:hover:text-amber-400"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#71717A] transition-colors hover:text-[#C87D55] dark:text-zinc-400 dark:hover:text-[#C87D55]"
           >
             Üye olmadan salonları inceleyin →
           </Link>

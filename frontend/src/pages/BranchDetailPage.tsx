@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CalendarPlus } from 'lucide-react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
@@ -8,7 +9,8 @@ import {
   BranchServicesSection,
   BranchStaffSection,
 } from '@/components/branch';
-import { getApiErrorMessage } from '@/lib/utils';
+import { Button } from '@/components/ui';
+import { formatCurrency, getApiErrorMessage } from '@/lib/utils';
 import { bookingService } from '@/services/bookingService';
 import { favoriteService } from '@/services/favoriteService';
 import { mediaService, type BusinessMediaItem } from '@/services/mediaService';
@@ -170,7 +172,7 @@ export const BranchDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 pb-16">
+    <div className="mx-auto max-w-6xl space-y-8 pb-24 lg:pb-16">
       <BranchHeroSection
         branch={branch}
         loading={loading}
@@ -217,6 +219,29 @@ export const BranchDetailPage: React.FC = () => {
         eligibleAppointments={eligibleAppointments}
         onReviewCreated={loadBranchDetails}
       />
+
+      {/* Mobil Sticky Randevu Çubuğu */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E4E4E7] bg-[#FFFFFF]/95 px-4 py-3 backdrop-blur-md dark:border-zinc-800 dark:bg-[#141417]/95 lg:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate font-display text-sm font-semibold text-[#18181B] dark:text-[#FAF9F6]">
+              {branch?.branchName || 'Stüdyo'}
+            </p>
+            <p className="text-xs text-[#71717A] tabular-nums dark:text-zinc-400">
+              {minPrice !== null ? `${formatCurrency(minPrice)}'den başlayan fiyatlar` : `${services.length} hizmet`}
+            </p>
+          </div>
+          <Button
+            variant="accent"
+            size="md"
+            className="shrink-0 gap-1.5"
+            onClick={() => navigate(`/book/${id}`, { state: { branch } })}
+          >
+            <CalendarPlus className="h-4 w-4" />
+            Randevu Al
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

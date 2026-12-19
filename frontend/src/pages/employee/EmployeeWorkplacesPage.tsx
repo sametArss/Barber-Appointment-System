@@ -100,10 +100,10 @@ export const EmployeeWorkplacesPage: React.FC = () => {
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5]">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5]">
             Çalıştığım Yerler &amp; Hizmetlerim
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
             Önce bir salon seç; ardından o salonda verdiğin işlemleri çoklu olarak işaretle.
           </p>
         </div>
@@ -124,12 +124,12 @@ export const EmployeeWorkplacesPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Store className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
-            <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
+            <Store className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
+            <h2 className="font-serif text-xl font-semibold text-[#18181B] dark:text-white">
               1. Çalıştığın Salonu Seç
             </h2>
           </div>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#71717A] dark:text-zinc-400">
             {workplaces.length} şube ataması
           </span>
         </div>
@@ -154,24 +154,24 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                   className={cn(
                     'group cursor-pointer rounded-[12px] border p-5 text-left transition-all duration-200',
                     isSelected
-                      ? 'border-[#C87D55] bg-amber-50/75 ring-2 ring-amber-500/25 dark:border-amber-400 dark:bg-amber-500/12'
-                      : 'border-[#E4E4E7] bg-[#FFFFFF] hover:-translate-y-0.5 hover:border-amber-400/60 dark:border-white/10 dark:bg-[#141417] dark:hover:border-amber-400/45',
+                      ? 'border-[#C87D55] bg-[#C87D55]/10/75 ring-2 ring-[#C87D55]/25 dark:border-[#C87D55] dark:bg-[#C87D55]/12'
+                      : 'border-[#E4E4E7] bg-[#FFFFFF] hover:-translate-y-0.5 hover:border-[#C87D55]/60 dark:border-white/10 dark:bg-[#141417] dark:hover:border-[#C87D55]/45',
                   )}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/12 text-[#C87D55] dark:bg-amber-500/15 dark:text-amber-400">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#C87D55]/12 text-[#C87D55] dark:bg-[#C87D55]/15 dark:text-[#C87D55]">
                       <Store className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate font-serif text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="truncate font-serif text-lg font-bold text-[#18181B] dark:text-white">
                         {workplace.businessName}
                       </h3>
-                      <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <p className="truncate text-xs font-medium text-[#71717A] dark:text-zinc-400">
                         {workplace.branchName}
                       </p>
                     </div>
                     {isSelected ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C87D55] px-2.5 py-0.5 text-[10px] font-bold text-white dark:bg-amber-500 dark:text-slate-950">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C87D55] px-2.5 py-0.5 text-[10px] font-bold text-white dark:bg-[#C87D55] dark:text-[#18181B]">
                         <Check className="h-3 w-3" />
                         Seçili
                       </span>
@@ -182,16 +182,16 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="mt-3.5 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+                  <div className="mt-3.5 space-y-1.5 border-t border-[#E4E4E7] pt-3 text-xs text-[#71717A] dark:border-white/10 dark:text-zinc-400">
                     <p className="flex items-start gap-1.5">
-                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                       <span className="line-clamp-1">
                         {workplace.address}, {workplace.district}/{workplace.city}
                       </span>
                     </p>
                     {workplace.businessPhoneNumber && (
                       <p className="flex items-center gap-1.5">
-                        <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                         <span>{workplace.businessPhoneNumber}</span>
                       </p>
                     )}
@@ -202,11 +202,11 @@ export const EmployeeWorkplacesPage: React.FC = () => {
           </div>
         ) : (
           <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center dark:border-white/10 dark:bg-[#141417]">
-            <Store className="mx-auto h-9 w-9 text-[#C87D55] dark:text-amber-400" />
-            <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900 dark:text-white">
+            <Store className="mx-auto h-9 w-9 text-[#C87D55] dark:text-[#C87D55]" />
+            <h2 className="mt-3 font-serif text-xl font-semibold text-[#18181B] dark:text-white">
               Henüz şube ataması yok
             </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
               Salon yöneticinden şube ataması yapmasını isteyebilirsin.
             </p>
           </div>
@@ -215,20 +215,20 @@ export const EmployeeWorkplacesPage: React.FC = () => {
 
       {selectedWorkplace && (
         <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417]">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-white/10">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E4E4E7] pb-4 dark:border-white/10">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/12 text-[#C87D55] dark:bg-amber-500/15 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#C87D55]/12 text-[#C87D55] dark:bg-[#C87D55]/15 dark:text-[#C87D55]">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-[#C87D55]">
                   {selectedWorkplace.businessName} · {selectedWorkplace.branchName}
                 </p>
-                <h2 className="mt-0.5 font-serif text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="mt-0.5 font-serif text-xl font-bold text-[#18181B] dark:text-white">
                   2. Bu Salonda Verdiğin Hizmetler ({selectedServiceIds.length}/
                   {branchServices.length})
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
                   Yalnızca burada işaretlediğin işlemlerde müşteriler seni seçip randevu alabilir.
                 </p>
               </div>
@@ -244,7 +244,7 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                       : branchServices.map((s) => s.serviceId),
                   )
                 }
-                className="cursor-pointer rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-[#B36A43] transition-colors hover:bg-amber-500/20 dark:text-amber-300"
+                className="cursor-pointer rounded-full border border-[#C87D55]/30 bg-[#C87D55]/10 px-3 py-1 text-xs font-semibold text-[#B36A43] transition-colors hover:bg-[#C87D55]/20 dark:text-[#D9956F]"
               >
                 {selectedServiceIds.length === branchServices.length
                   ? 'Tümünü Temizle'
@@ -261,7 +261,7 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                 <Skeleton className="h-20 rounded-[8px]" />
               </div>
             ) : branchServices.length === 0 ? (
-              <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+              <p className="py-6 text-center text-sm text-[#71717A] dark:text-zinc-400">
                 <strong>{selectedWorkplace.businessName}</strong> ({selectedWorkplace.branchName})
                 şubesinde henüz tanımlanmış aktif bir hizmet bulunmuyor.
               </p>
@@ -277,17 +277,17 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                       className={cn(
                         'flex cursor-pointer items-start justify-between gap-3 rounded-[8px] border p-4 text-left transition-all duration-200',
                         isSelected
-                          ? 'border-[#C87D55] bg-amber-50/80 ring-1 ring-amber-500/30 dark:border-amber-400 dark:bg-amber-500/12'
-                          : 'border-[#E4E4E7] bg-slate-50/60 hover:border-amber-400/50 dark:border-white/10 dark:bg-slate-950/50',
+                          ? 'border-[#C87D55] bg-[#C87D55]/10/80 ring-1 ring-[#C87D55]/30 dark:border-[#C87D55] dark:bg-[#C87D55]/12'
+                          : 'border-[#E4E4E7] bg-[#FAF9F6]/60 hover:border-[#C87D55]/50 dark:border-white/10 dark:bg-[#0C0C0E]/50',
                       )}
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                        <p className="truncate text-sm font-bold text-[#18181B] dark:text-white">
                           {srv.serviceName}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                           {srv.finalDurationMinutes} dk •{' '}
-                          <span className="font-semibold text-[#C87D55] dark:text-amber-400">
+                          <span className="font-semibold text-[#C87D55] dark:text-[#C87D55]">
                             {formatCurrency(srv.finalPrice)}
                           </span>
                         </p>
@@ -296,8 +296,8 @@ export const EmployeeWorkplacesPage: React.FC = () => {
                         className={cn(
                           'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
                           isSelected
-                            ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                            : 'border-slate-300 bg-white dark:border-white/20 dark:bg-slate-900',
+                            ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                            : 'border-zinc-300 bg-white dark:border-white/20 dark:bg-[#18181B]',
                         )}
                       >
                         {isSelected && <Check className="h-3.5 w-3.5" />}
@@ -310,11 +310,11 @@ export const EmployeeWorkplacesPage: React.FC = () => {
           </div>
 
           {branchServices.length > 0 && (
-            <div className="mt-5 flex justify-end border-t border-slate-100 pt-4 dark:border-white/10">
+            <div className="mt-5 flex justify-end border-t border-[#E4E4E7] pt-4 dark:border-white/10">
               <Button
                 onClick={() => void handleSaveMyServices()}
                 isLoading={savingServices}
-                className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
               >
                 Bu Salon İçin Kaydet
               </Button>

@@ -93,23 +93,23 @@ export const SuperAdminUsersPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-slate-900 dark:text-[#FAF8F5]">
+        <h1 className="font-serif text-3xl font-semibold text-[#18181B] dark:text-[#FAF8F5]">
           Kullanıcı Yönetimi
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
           Platformdaki tüm kullanıcıları rol bazlı filtreleyin, pasife alın veya kilitli hesapları açın.
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-[240px] flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Ad, soyad, e-posta veya telefon ara..."
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
+            className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
           />
         </div>
 
@@ -121,8 +121,8 @@ export const SuperAdminUsersPage: React.FC = () => {
               onClick={() => setRoleFilter(opt.value)}
               className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                 roleFilter === opt.value
-                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-[#141417] dark:text-slate-300'
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                  : 'border-[#E4E4E7] bg-white text-[#71717A] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-300'
               }`}
             >
               {opt.label}
@@ -139,7 +139,7 @@ export const SuperAdminUsersPage: React.FC = () => {
         </div>
       ) : items.length === 0 ? (
         <Card className="rounded-2xl">
-          <CardContent className="py-12 text-center text-sm text-slate-500">
+          <CardContent className="py-12 text-center text-sm text-[#71717A]">
             Arama kriterlerine uygun kullanıcı bulunamadı.
           </CardContent>
         </Card>
@@ -154,12 +154,12 @@ export const SuperAdminUsersPage: React.FC = () => {
               >
                 <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#71717A] dark:bg-white/10 dark:text-zinc-300">
                       <User className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="font-semibold text-slate-900 dark:text-white">
+                        <p className="font-semibold text-[#18181B] dark:text-white">
                           {u.fullName || 'İsimsiz Kullanıcı'}
                         </p>
                         <Badge variant={u.isActive ? 'success' : 'danger'}>
@@ -172,7 +172,7 @@ export const SuperAdminUsersPage: React.FC = () => {
                           </Badge>
                         ))}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
                         {u.email} {u.phoneNumber ? `• ${u.phoneNumber}` : ''}
                         {u.businessName ? ` • ${u.businessName}` : ''}
                       </p>
@@ -186,7 +186,7 @@ export const SuperAdminUsersPage: React.FC = () => {
                         size="sm"
                         isLoading={busyId === u.id}
                         onClick={() => void handleUnlock(u)}
-                        className="gap-1.5 rounded-xl border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-400/40 dark:text-amber-300"
+                        className="gap-1.5 rounded-xl border-[#C87D55]/50 text-[#B36A43] hover:bg-[#C87D55]/10 dark:border-[#C87D55]/40 dark:text-[#D9956F]"
                       >
                         <LockOpen className="h-3.5 w-3.5" />
                         Kilidi Aç

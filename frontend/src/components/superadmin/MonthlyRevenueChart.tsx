@@ -40,13 +40,13 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
       <CardHeader className="flex flex-wrap items-center justify-between gap-3 pb-3">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 font-serif text-lg">
-            <BarChart3 className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+            <BarChart3 className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
             {title} ({selectedYear})
           </CardTitle>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#71717A] dark:text-zinc-400">
             <span>
               {selectedYear} Toplamı:{' '}
-              <strong className="text-slate-900 dark:text-white">
+              <strong className="text-[#18181B] dark:text-white">
                 {formatCurrency(selectedYearRevenue)}
               </strong>{' '}
               ({totalYearAppointments} tamamlanan)
@@ -79,24 +79,24 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
         </div>
 
         {/* Yıl Seçici */}
-        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-white/10 dark:bg-slate-950/60">
+        <div className="flex items-center gap-1 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-1 dark:border-white/10 dark:bg-[#0C0C0E]/60">
           <button
             type="button"
             disabled={loading || selectedYear <= 2022}
             onClick={() => onYearChange(selectedYear - 1)}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#71717A] transition hover:bg-white hover:text-[#18181B] disabled:cursor-not-allowed disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-zinc-800"
             aria-label="Önceki Yıl"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="min-w-[52px] text-center font-mono text-xs font-bold text-slate-900 dark:text-white">
+          <span className="min-w-[52px] text-center font-mono text-xs font-bold text-[#18181B] dark:text-white">
             {selectedYear}
           </span>
           <button
             type="button"
             disabled={loading || selectedYear >= currentYear + 1}
             onClick={() => onYearChange(selectedYear + 1)}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#71717A] transition hover:bg-white hover:text-[#18181B] disabled:cursor-not-allowed disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-zinc-800"
             aria-label="Sonraki Yıl"
           >
             <ChevronRight className="h-4 w-4" />
@@ -117,11 +117,11 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
                   key={`${pt.year}-${pt.month}`}
                   className="group flex flex-col items-center gap-1.5"
                 >
-                  <div className="text-center text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                  <div className="text-center text-[10px] font-semibold text-[#71717A] dark:text-zinc-300">
                     {pt.revenue > 0 ? formatCurrency(pt.revenue) : '₺0'}
                   </div>
 
-                  <div className="relative flex h-40 w-full items-end justify-center rounded-xl bg-slate-100/80 p-1 dark:bg-slate-950/60">
+                  <div className="relative flex h-40 w-full items-end justify-center rounded-xl bg-[#F4F4F5]/80 p-1 dark:bg-[#0C0C0E]/60">
                     <div
                       style={{ height: `${heightPercent}%` }}
                       title={`${pt.label} ${pt.year}: ${formatCurrency(pt.revenue)} (${pt.completedAppointments} tamamlanan randevu)`}
@@ -139,13 +139,13 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
                     <span
                       className={`block text-[11px] font-semibold ${
                         isCurrent
-                          ? 'text-[#C87D55] dark:text-amber-400'
-                          : 'text-slate-600 dark:text-slate-400'
+                          ? 'text-[#C87D55] dark:text-[#C87D55]'
+                          : 'text-[#71717A] dark:text-zinc-400'
                       }`}
                     >
                       {pt.label}
                     </span>
-                    <span className="block text-[10px] text-slate-400">
+                    <span className="block text-[10px] text-zinc-400">
                       {pt.completedAppointments} rnd
                     </span>
                   </div>

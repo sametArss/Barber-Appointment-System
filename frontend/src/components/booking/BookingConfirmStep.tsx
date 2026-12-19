@@ -49,11 +49,11 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
     className="space-y-6"
   >
     <div>
-      <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-        <CheckCircle2 className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
+      <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#18181B] dark:text-white">
+        <CheckCircle2 className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
         Randevu Özeti ve Onay
       </h2>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+      <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
         Bilgilerinizi kontrol edip randevunuzu onaylayın.
       </p>
     </div>
@@ -74,8 +74,8 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
           </div>
         </div>
       ) : penaltyStatus.activePenaltyCount > 0 ? (
-        <div className="flex items-start gap-3 rounded-[8px] border border-amber-500/35 bg-amber-50/90 p-4 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="flex items-start gap-3 rounded-[8px] border border-[#C87D55]/35 bg-[#C87D55]/10/90 p-4 text-amber-900 dark:bg-[#C87D55]/10 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
           <div className="space-y-1 text-xs">
             <p className="text-sm font-semibold">
               Ceza Uyarısı ({penaltyStatus.activePenaltyCount} / 3 Aktif İhlal)
@@ -100,37 +100,37 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
     ) : null}
 
     {/* Detailed Confirmation Table */}
-    <div className="divide-y divide-slate-100 rounded-[12px] border border-[#E4E4E7] bg-slate-50/75 dark:divide-white/10 dark:border-white/10 dark:bg-slate-950/60">
+    <div className="divide-y divide-slate-100 rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/75 dark:divide-white/10 dark:border-white/10 dark:bg-[#0C0C0E]/60">
       <div className="flex items-center justify-between px-4 py-3.5 text-sm">
-        <span className="text-slate-500 dark:text-slate-400">Hizmet</span>
-        <span className="font-semibold text-slate-900 dark:text-white">
+        <span className="text-[#71717A] dark:text-zinc-400">Hizmet</span>
+        <span className="font-semibold text-[#18181B] dark:text-white">
           {selectedService.serviceName} ({selectedService.finalDurationMinutes} dk)
         </span>
       </div>
       <div className="flex items-center justify-between px-4 py-3.5 text-sm">
-        <span className="text-slate-500 dark:text-slate-400">Berber / Usta</span>
-        <span className="font-semibold text-slate-900 dark:text-white">
+        <span className="text-[#71717A] dark:text-zinc-400">Berber / Usta</span>
+        <span className="font-semibold text-[#18181B] dark:text-white">
           {selectedStaff.fullName}
         </span>
       </div>
       <div className="flex items-center justify-between px-4 py-3.5 text-sm">
-        <span className="text-slate-500 dark:text-slate-400">Tarih &amp; Saat</span>
-        <span className="font-semibold text-[#C87D55] dark:text-amber-400">
+        <span className="text-[#71717A] dark:text-zinc-400">Tarih &amp; Saat</span>
+        <span className="font-semibold text-[#C87D55] dark:text-[#C87D55]">
           {formatReadableDate(selectedDate)} • {selectedSlot.startTime.slice(0, 5)} -{' '}
           {selectedSlot.endTime.slice(0, 5)}
         </span>
       </div>
       <div className="flex items-center justify-between px-4 py-4">
-        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
           Toplam Tutar
         </span>
-        <span className="font-serif text-2xl font-bold text-[#C87D55] dark:text-amber-400">
+        <span className="font-serif text-2xl font-bold text-[#C87D55] dark:text-[#C87D55]">
           {formatCurrency(selectedService.finalPrice)}
         </span>
       </div>
     </div>
 
-    <div className="flex items-center justify-between border-t border-slate-100 pt-5 dark:border-white/10">
+    <div className="flex items-center justify-between border-t border-[#E4E4E7] pt-5 dark:border-white/10">
       <Button variant="outline" onClick={onBack} className="h-11 gap-2 rounded-[8px]">
         <ArrowLeft className="h-4 w-4" />
         Saate Dön
@@ -140,7 +140,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
         isLoading={submitting}
         disabled={penaltyStatus?.isRestricted === true}
         onClick={onConfirm}
-        className="h-12 gap-2 rounded-[8px] bg-[#C87D55] px-7 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+        className="h-12 gap-2 rounded-[8px] bg-[#C87D55] px-7 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
       >
         <Scissors className="h-4 w-4" />
         Randevuyu Onayla

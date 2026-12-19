@@ -92,13 +92,13 @@ export const AdminBusinessProfilePage: React.FC = () => {
     <div className="mx-auto max-w-5xl space-y-7 py-2">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-[#C87D55]">
             İşletme Ayarları
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
+          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5] sm:text-4xl">
             İşletme Profili
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-[#71717A] dark:text-zinc-400">
             Müşterilerin keşfet ekranında göreceği marka adını, tanıtımını ve ortak iletişim
             numarasını düzenle.
           </p>
@@ -121,7 +121,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
         </div>
       ) : !profile ? (
         <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-[#71717A] dark:text-zinc-400">
             İşletme profili yüklenemedi. Sayfayı yenileyip tekrar deneyin.
           </p>
         </div>
@@ -130,31 +130,31 @@ export const AdminBusinessProfilePage: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
           <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C87D55]/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-[#C87D55]/35 dark:from-[#C87D55]/25 dark:to-slate-900 dark:text-[#D9956F]">
                 {brandInitial}
               </div>
               <div className="min-w-0">
-                <h2 className="truncate font-serif text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="truncate font-serif text-xl font-bold text-[#18181B] dark:text-white">
                   Genel Marka Bilgileri
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
                   İletişim telefonu tüm şubelerde ortak numara olarak gösterilir.
                 </p>
               </div>
             </div>
 
-            <div className="my-6 h-px bg-slate-100 dark:bg-white/10" />
+            <div className="my-6 h-px bg-[#F4F4F5] dark:bg-white/10" />
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
                 <label
                   htmlFor="biz-name"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                 >
                   İşletme Adı
                 </label>
                 <div className="relative">
-                  <Building2 className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                  <Building2 className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
                   <input
                     id="biz-name"
                     type="text"
@@ -163,7 +163,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     required
                     maxLength={120}
                     placeholder="Örn: Makas Sanat Berber & Salon"
-                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 pl-11 pr-4 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
                   />
                 </div>
               </div>
@@ -171,12 +171,12 @@ export const AdminBusinessProfilePage: React.FC = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor="biz-phone"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                 >
                   İletişim Telefonu
                 </label>
                 <div className="relative">
-                  <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                  <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
                   <input
                     id="biz-phone"
                     type="tel"
@@ -185,7 +185,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     required
                     autoComplete="tel"
                     placeholder="0212 333 44 55"
-                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 pl-11 pr-4 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
                   />
                 </div>
               </div>
@@ -194,11 +194,11 @@ export const AdminBusinessProfilePage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="biz-description"
-                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                   >
                     Kısa Tanıtım &amp; Marka Hikayesi
                   </label>
-                  <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                  <span className="text-[11px] font-medium text-zinc-400 dark:text-[#71717A]">
                     {description.length}/600
                   </span>
                 </div>
@@ -209,17 +209,17 @@ export const AdminBusinessProfilePage: React.FC = () => {
                   rows={4}
                   maxLength={600}
                   placeholder="Salonunuzun atmosferini, uzmanlıklarınızı ve müşterilere sunduğunuz deneyimi kısaca anlatın."
-                  className="w-full resize-y rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 p-4 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                  className="w-full resize-y rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 p-4 text-sm leading-relaxed text-[#18181B] placeholder:text-zinc-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
                 />
               </div>
 
               {/* Ortak Sosyal Medya & WhatsApp (Opsiyonel) */}
-              <div className="space-y-3 rounded-[12px] border border-[#E4E4E7] bg-slate-50/50 p-4 dark:border-white/10 dark:bg-slate-950/40">
+              <div className="space-y-3 rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/50 p-4 dark:border-white/10 dark:bg-[#0C0C0E]/40">
                 <div>
-                  <p className="text-xs font-bold text-slate-800 dark:text-white">
+                  <p className="text-xs font-bold text-[#18181B] dark:text-white">
                     Ortak Sosyal Medya &amp; WhatsApp (Opsiyonel)
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-[#71717A] dark:text-zinc-400">
                     Boş bırakabilirsiniz. Şubeye özel link girilmezse buradaki bağlantılar otomatik gösterilir.
                   </p>
                 </div>
@@ -232,7 +232,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                       value={instagramUrl}
                       onChange={(e) => setInstagramUrl(e.target.value)}
                       placeholder="@salonadi veya https://instagram.com/..."
-                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-[#18181B] placeholder:text-zinc-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-[#18181B] dark:text-slate-100"
                     />
                   </div>
                   <div className="relative">
@@ -242,7 +242,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                       value={facebookUrl}
                       onChange={(e) => setFacebookUrl(e.target.value)}
                       placeholder="https://facebook.com/salonadi"
-                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-[#18181B] placeholder:text-zinc-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-[#18181B] dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -254,19 +254,19 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     value={whatsAppPhone}
                     onChange={(e) => setWhatsAppPhone(e.target.value)}
                     placeholder="WhatsApp Hattı (Örn: 0532 123 45 67)"
-                    className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                    className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-[#18181B] placeholder:text-zinc-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-[#18181B] dark:text-slate-100"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-white/10">
-                <span className="text-xs text-slate-400 dark:text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E7] pt-5 dark:border-white/10">
+                <span className="text-xs text-zinc-400 dark:text-[#71717A]">
                   {hasChanges ? 'Kaydedilmemiş değişiklikleriniz var.' : 'Tüm bilgiler güncel.'}
                 </span>
                 <Button
                   type="submit"
                   isLoading={saving}
-                  className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                  className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                 >
                   Değişiklikleri Kaydet
                 </Button>
@@ -276,8 +276,8 @@ export const AdminBusinessProfilePage: React.FC = () => {
 
           <aside className="space-y-5 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
-              <div className="relative h-24 bg-gradient-to-br from-amber-500/25 via-orange-400/15 to-transparent p-5 dark:from-amber-500/25 dark:via-amber-600/10 dark:to-slate-900">
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B36A43] backdrop-blur-md dark:border-amber-400/30 dark:bg-slate-950/70 dark:text-amber-300">
+              <div className="relative h-24 bg-gradient-to-br from-[#C87D55]/25 via-orange-400/15 to-transparent p-5 dark:from-[#C87D55]/25 dark:via-amber-600/10 dark:to-slate-900">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#C87D55]/30 bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B36A43] backdrop-blur-md dark:border-[#C87D55]/30 dark:bg-[#0C0C0E]/70 dark:text-[#D9956F]">
                   <Sparkles className="h-3 w-3" />
                   Müşteri Önizlemesi
                 </span>
@@ -288,36 +288,36 @@ export const AdminBusinessProfilePage: React.FC = () => {
                   {brandInitial}
                 </div>
 
-                <h3 className="mt-3 font-serif text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-3 font-serif text-xl font-bold text-[#18181B] dark:text-white">
                   {name.trim() || 'İşletme Adı'}
                 </h3>
 
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-[#71717A] dark:text-zinc-400">
                   {description.trim() ||
                     'Kısa tanıtım metniniz burada müşterilere zarif bir şekilde gösterilir.'}
                 </p>
 
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">
-                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/80 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-zinc-200">
+                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                   <span>{phoneNumber.trim() || 'Telefon belirtilmedi'}</span>
                 </div>
 
-                <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/10">
+                <div className="mt-5 border-t border-[#E4E4E7] pt-4 dark:border-white/10">
                   <div className="mb-2.5 flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
                       Bağlı Şubeler ({branches.length})
                     </span>
                     <button
                       type="button"
                       onClick={() => navigate('/admin/branches')}
-                      className="cursor-pointer text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
+                      className="cursor-pointer text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-[#C87D55]"
                     >
                       Şubeleri Yönet →
                     </button>
                   </div>
 
                   {branches.length === 0 ? (
-                    <p className="text-xs text-slate-400 dark:text-slate-500">
+                    <p className="text-xs text-zinc-400 dark:text-[#71717A]">
                       Henüz tanımlı şube yok.
                     </p>
                   ) : (
@@ -325,13 +325,13 @@ export const AdminBusinessProfilePage: React.FC = () => {
                       {branches.slice(0, 4).map((b) => (
                         <li
                           key={b.id}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2 text-xs dark:border-white/5 dark:bg-slate-950/50"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/60 px-3 py-2 text-xs dark:border-white/5 dark:bg-[#0C0C0E]/50"
                         >
-                          <span className="flex min-w-0 items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                          <span className="flex min-w-0 items-center gap-2 font-medium text-[#18181B] dark:text-zinc-200">
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                             <span className="truncate">{b.name}</span>
                           </span>
-                          <span className="shrink-0 text-[10px] text-slate-400">
+                          <span className="shrink-0 text-[10px] text-zinc-400">
                             {b.district}/{b.city}
                           </span>
                         </li>

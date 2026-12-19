@@ -266,7 +266,7 @@ export const ExplorePage: React.FC = () => {
   return (
     <div className="space-y-8 pb-10 sm:space-y-10">
       {/* Editorial Asymmetric Hero + Floating Filter Bar */}
-      <section className="relative isolate overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-white/70 px-6 py-8 backdrop-blur-xl dark:border-zinc-800 dark:bg-slate-900/50 sm:px-10 sm:py-10 lg:px-12">
+      <section className="relative isolate overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-white/70 px-6 py-8 backdrop-blur-xl dark:border-zinc-800 dark:bg-[#18181B]/50 sm:px-10 sm:py-10 lg:px-12">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_60%_at_82%_35%,rgba(245,158,11,0.14),transparent_65%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_82%_35%,rgba(245,158,11,0.18),transparent_65%)]" />
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
@@ -276,27 +276,27 @@ export const ExplorePage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="mb-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#B36A43] dark:text-[#C87D55]">
               <span className="inline-flex items-center gap-1.5">
                 <Compass className="h-3.5 w-3.5" />
                 Salonları Keşfet
               </span>
-              <span className="h-1 w-1 rounded-full bg-amber-500" />
-              <span className="normal-case tracking-normal font-medium text-slate-500 dark:text-slate-400">
+              <span className="h-1 w-1 rounded-full bg-[#C87D55]" />
+              <span className="normal-case tracking-normal font-medium text-[#71717A] dark:text-zinc-400">
                 {locationSource === 'gps' ? 'Canlı konum aktif' : 'Şehir veya mesafeye göre ara'}
               </span>
             </div>
 
-            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-slate-900 dark:text-[#FAF8F5] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#18181B] dark:text-[#FAF8F5] sm:text-5xl lg:text-[3.5rem]">
               İyi bir tıraş,
               <br />
-              <span className="italic text-amber-700 dark:text-amber-400">doğru yerde başlar.</span>
+              <span className="italic text-[#B36A43] dark:text-[#C87D55]">doğru yerde başlar.</span>
             </h1>
 
-            <div className="mt-4 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-transparent" />
+            <div className="mt-4 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-[#C87D55] via-amber-400 to-transparent" />
 
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <p className="max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="max-w-lg text-sm leading-relaxed text-[#71717A] dark:text-zinc-300">
                 Yakınındaki berber ve kuaförleri harita üzerinde incele, hizmetlerini karşılaştır ve
                 anında randevunu al.
               </p>
@@ -305,9 +305,9 @@ export const ExplorePage: React.FC = () => {
                 size="sm"
                 onClick={() => requestUserLocation(true)}
                 isLoading={locating}
-                className="gap-2 rounded-full border-slate-200 bg-[#FFFFFF] dark:border-amber-500/30 dark:bg-[#141417] dark:text-amber-200"
+                className="gap-2 rounded-full border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#C87D55]/30 dark:bg-[#141417] dark:text-amber-200"
               >
-                <LocateFixed className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <LocateFixed className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
                 Konumumu Güncelle
               </Button>
               {isAuthenticated && (
@@ -319,7 +319,7 @@ export const ExplorePage: React.FC = () => {
                     'gap-2 rounded-full transition-all',
                     onlyFavorites
                       ? 'border-rose-500/50 bg-rose-50 text-rose-700 shadow-sm dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-200'
-                      : 'border-slate-200 bg-[#FFFFFF] text-slate-700 hover:border-rose-400/50 dark:border-white/15 dark:bg-[#141417] dark:text-slate-200',
+                      : 'border-[#E4E4E7] bg-[#FFFFFF] text-zinc-700 hover:border-rose-400/50 dark:border-white/15 dark:bg-[#141417] dark:text-zinc-200',
                   )}
                 >
                   <Heart
@@ -336,46 +336,46 @@ export const ExplorePage: React.FC = () => {
 
           {/* Right Side: Abstract Glassmorphism Visual + Floating Scissor */}
           <div className="pointer-events-none relative hidden h-48 items-center justify-center lg:flex">
-            <div className="absolute h-48 w-48 rounded-full bg-amber-400/20 blur-3xl dark:bg-amber-500/20" />
-            <div className="absolute h-44 w-44 rounded-full border border-amber-500/15 dark:border-amber-400/20" />
-            <div className="absolute h-36 w-36 rounded-full border border-amber-500/20 dark:border-amber-400/25" />
+            <div className="absolute h-48 w-48 rounded-full bg-[#C87D55]/20 blur-3xl dark:bg-[#C87D55]/20" />
+            <div className="absolute h-44 w-44 rounded-full border border-[#C87D55]/15 dark:border-[#C87D55]/20" />
+            <div className="absolute h-36 w-36 rounded-full border border-[#C87D55]/20 dark:border-[#C87D55]/25" />
 
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative flex h-28 w-28 rotate-[-10deg] items-center justify-center rounded-[38%_62%_63%_37%/42%_42%_58%_58%] border border-white/80 bg-gradient-to-br from-amber-200/85 via-amber-400/65 to-orange-500/75 shadow-[inset_10px_10px_24px_rgba(255,255,255,0.55),0_22px_50px_-14px_rgba(217,119,6,0.3)] dark:border-amber-400/35 dark:from-amber-400/25 dark:via-amber-600/20 dark:to-slate-900/80"
+              className="relative flex h-28 w-28 rotate-[-10deg] items-center justify-center rounded-[38%_62%_63%_37%/42%_42%_58%_58%] border border-white/80 bg-gradient-to-br from-amber-200/85 via-amber-400/65 to-orange-500/75 shadow-[inset_10px_10px_24px_rgba(255,255,255,0.55),0_22px_50px_-14px_rgba(217,119,6,0.3)] dark:border-[#C87D55]/35 dark:from-amber-400/25 dark:via-amber-600/20 dark:to-slate-900/80"
             >
               <Scissors
-                className="h-11 w-11 rotate-12 text-white drop-shadow dark:text-amber-300 dark:drop-shadow-[0_0_16px_rgba(245,158,11,0.8)]"
+                className="h-11 w-11 rotate-12 text-white drop-shadow dark:text-[#D9956F] dark:drop-shadow-[0_0_16px_rgba(245,158,11,0.8)]"
                 strokeWidth={1.35}
               />
             </motion.div>
-            <Sparkles className="absolute right-10 top-6 h-4 w-4 text-amber-500 dark:text-amber-300" />
+            <Sparkles className="absolute right-10 top-6 h-4 w-4 text-[#C87D55] dark:text-[#D9956F]" />
           </div>
         </div>
 
         {/* Floating Glassmorphic Search Bar (16px radius) */}
         <form
           onSubmit={handleSearchSubmit}
-          className="relative z-10 mt-7 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 backdrop-blur-xl dark:border-amber-500/30 dark:bg-[#0F172A]/85 sm:p-4"
+          className="relative z-10 mt-7 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 backdrop-blur-xl dark:border-[#C87D55]/30 dark:bg-[#0F172A]/85 sm:p-4"
         >
           <div className="grid gap-3 md:grid-cols-12 md:items-end">
             <div className="md:col-span-4">
               <label
                 htmlFor="explore-query"
-                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
               >
                 Salon veya Hizmet Ara
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-amber-400/70" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#C87D55]/70" />
                 <input
                   id="explore-query"
                   type="text"
                   placeholder="Örn: Moda Merkez, Saç Kesimi..."
                   value={queryText}
                   onChange={(e) => setQueryText(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400"
+                  className="h-11 w-full rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/70 pl-10 pr-3.5 text-sm text-[#18181B] placeholder:text-zinc-400 transition focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:border-[#C87D55]"
                 />
               </div>
             </div>
@@ -383,7 +383,7 @@ export const ExplorePage: React.FC = () => {
             <div className="md:col-span-2">
               <label
                 htmlFor="explore-city"
-                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
               >
                 Şehir
               </label>
@@ -393,14 +393,14 @@ export const ExplorePage: React.FC = () => {
                 placeholder="Örn: İstanbul"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400"
+                className="h-11 w-full rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/70 px-3.5 text-sm text-[#18181B] placeholder:text-zinc-400 transition focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:border-[#C87D55]"
               />
             </div>
 
             <div className="md:col-span-2">
               <label
                 htmlFor="explore-district"
-                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
               >
                 İlçe
               </label>
@@ -410,14 +410,14 @@ export const ExplorePage: React.FC = () => {
                 placeholder="Örn: Kadıköy"
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400"
+                className="h-11 w-full rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/70 px-3.5 text-sm text-[#18181B] placeholder:text-zinc-400 transition focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:border-[#C87D55]"
               />
             </div>
 
             <div className="md:col-span-2">
               <label
                 htmlFor="radius-select"
-                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
               >
                 {areaSearch ? 'Bölge Araması' : 'Mesafe'}
               </label>
@@ -436,7 +436,7 @@ export const ExplorePage: React.FC = () => {
                     });
                   }}
                   disabled={areaSearch}
-                  className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 pl-3.5 pr-9 text-sm text-slate-900 transition focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:cursor-not-allowed disabled:opacity-55 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400"
+                  className="h-11 w-full appearance-none rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/70 pl-3.5 pr-9 text-sm text-[#18181B] transition focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 disabled:cursor-not-allowed disabled:opacity-55 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55]"
                 >
                   <option value="">Seçilmedi</option>
                   <option value={2}>2 km içinde</option>
@@ -446,7 +446,7 @@ export const ExplorePage: React.FC = () => {
                   <option value={25}>25 km içinde</option>
                   <option value={50}>50 km içinde</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               </div>
             </div>
 
@@ -454,7 +454,7 @@ export const ExplorePage: React.FC = () => {
               <Button
                 type="submit"
                 isLoading={loading}
-                className="h-11 w-full gap-2 rounded-xl bg-amber-500 font-semibold text-white shadow-md shadow-amber-500/25 hover:bg-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                className="h-11 w-full gap-2 rounded-xl bg-[#C87D55] font-semibold text-white shadow-md shadow-amber-500/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
               >
                 <Search className="h-4 w-4" />
                 Salon Ara
@@ -487,15 +487,15 @@ export const ExplorePage: React.FC = () => {
           ) : displayedBranches.length === 0 ? (
             <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="flex flex-col items-center p-10 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C87D55]/15 text-[#C87D55] dark:text-[#C87D55]">
                   {onlyFavorites ? <Heart className="h-6 w-6 text-rose-500" /> : <Scissors className="h-6 w-6" />}
                 </div>
-                <p className="font-serif text-lg font-semibold text-slate-900 dark:text-white">
+                <p className="font-serif text-lg font-semibold text-[#18181B] dark:text-white">
                   {onlyFavorites
                     ? 'Bu filtrede favori salonunuz bulunmuyor'
                     : 'Seçili kriterlere uygun salon bulunamadı'}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                   {onlyFavorites
                     ? 'Salon kartlarındaki kalp ikonuna tıklayarak favori listenizi oluşturabilirsiniz.'
                     : 'Şehir/ilçe filtresini temizleyebilir veya mesafeyi genişletebilirsin.'}
@@ -536,14 +536,14 @@ export const ExplorePage: React.FC = () => {
                   onClick={() => setSelectedBranchId(branch.branchId)}
                   className={cn(
                     'group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#FFFFFF] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5',
-                    'border-[#E4E4E7] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-amber-400/70 hover:',
-                    'dark:border-zinc-800 dark:bg-[#141417] dark:hover:border-amber-400/60 dark:hover:shadow-[0_0_28px_-8px_rgba(245,158,11,0.3)]',
+                    'border-[#E4E4E7] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-[#C87D55]/70 hover:',
+                    'dark:border-zinc-800 dark:bg-[#141417] dark:hover:border-[#C87D55]/60 dark:hover:shadow-[0_0_28px_-8px_rgba(245,158,11,0.3)]',
                     isSelected &&
-                      'border-amber-500 ring-1 ring-amber-500/30 dark:border-amber-400 dark:ring-amber-400/35',
+                      'border-[#C87D55] ring-1 ring-[#C87D55]/30 dark:border-[#C87D55] dark:ring-amber-400/35',
                   )}
                 >
                   {coverUrl && (
-                    <div className="h-36 w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+                    <div className="h-36 w-full overflow-hidden bg-[#F4F4F5] dark:bg-[#0C0C0E]">
                       <img
                         src={coverUrl}
                         alt={branch.branchName}
@@ -554,8 +554,8 @@ export const ExplorePage: React.FC = () => {
                   )}
                   {/* Floating Rating Badge + Favorite Heart */}
                   <div className="absolute right-3.5 top-3.5 z-10 flex items-center gap-1.5">
-                    <div className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 shadow-sm backdrop-blur-md dark:border-amber-400/35 dark:bg-slate-950/80 dark:text-amber-300">
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
+                    <div className="inline-flex items-center gap-1 rounded-full border border-[#C87D55]/25 bg-[#C87D55]/10/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#B36A43] shadow-sm backdrop-blur-md dark:border-[#C87D55]/35 dark:bg-[#0C0C0E]/80 dark:text-[#D9956F]">
+                      <Star className="h-3 w-3 fill-[#C87D55] text-[#C87D55]" />
                       <span>
                         {branch.totalReviewCount && branch.totalReviewCount > 0 && branch.averageRating
                           ? `${branch.averageRating.toFixed(1)} (${branch.totalReviewCount})`
@@ -572,7 +572,7 @@ export const ExplorePage: React.FC = () => {
                         'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition-all disabled:opacity-50',
                         isFav
                           ? 'border-rose-400/50 bg-rose-50 text-rose-600 dark:border-rose-400/40 dark:bg-rose-500/20 dark:text-rose-300'
-                          : 'border-[#E4E4E7] bg-[#FFFFFF] text-slate-400 hover:border-rose-300 hover:text-rose-500 dark:border-white/15 dark:bg-slate-950/80 dark:text-slate-400 dark:hover:border-rose-400/40 dark:hover:text-rose-300',
+                          : 'border-[#E4E4E7] bg-[#FFFFFF] text-zinc-400 hover:border-rose-300 hover:text-rose-500 dark:border-white/15 dark:bg-[#0C0C0E]/80 dark:text-zinc-400 dark:hover:border-rose-400/40 dark:hover:text-rose-300',
                       )}
                     >
                       <Heart className={cn('h-3.5 w-3.5', isFav && 'fill-rose-500 text-rose-500')} />
@@ -581,26 +581,26 @@ export const ExplorePage: React.FC = () => {
 
                   <CardContent className="space-y-3.5 p-4 sm:p-5">
                     <div className="flex items-start gap-3.5 pr-24">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-gradient-to-br from-amber-50 to-orange-100/70 text-amber-700 dark:border-amber-400/25 dark:from-amber-500/15 dark:to-slate-800 dark:text-amber-300">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#C87D55]/20 bg-gradient-to-br from-amber-50 to-orange-100/70 text-[#B36A43] dark:border-[#C87D55]/25 dark:from-[#C87D55]/15 dark:to-slate-800 dark:text-[#D9956F]">
                         <Scissors className="h-6 w-6" strokeWidth={1.5} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                        <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#B36A43] dark:text-[#C87D55]">
                           {branch.businessName}
                         </p>
-                        <h3 className="mt-0.5 truncate font-serif text-lg font-semibold text-slate-900 dark:text-white">
+                        <h3 className="mt-0.5 truncate font-serif text-lg font-semibold text-[#18181B] dark:text-white">
                           {branch.branchName}
                         </h3>
-                        <p className="mt-1 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                        <p className="mt-1 flex items-center gap-1 text-xs text-[#71717A] dark:text-zinc-400">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C87D55]" />
                           <span className="truncate">
                             {areaSearch
                               ? `${branch.district}, ${branch.city}`
                               : `${formatDistance(branch.distanceMeters)} • ${branch.district}/${branch.city}`}
                           </span>
                         </p>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                          <Phone className="h-3 w-3 shrink-0 text-amber-500/80" />
+                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#71717A] dark:text-zinc-400">
+                          <Phone className="h-3 w-3 shrink-0 text-[#C87D55]/80" />
                           <span>{branch.phoneNumber}</span>
                         </p>
                       </div>
@@ -611,7 +611,7 @@ export const ExplorePage: React.FC = () => {
                         {branch.offeredServices.slice(0, 4).map((serviceName) => (
                           <span
                             key={serviceName}
-                            className="rounded-full border border-[#E4E4E7] bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                            className="rounded-full border border-[#E4E4E7] bg-[#FAF9F6] px-2.5 py-0.5 text-[11px] font-medium text-[#71717A] dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
                           >
                             {serviceName}
                           </span>
@@ -619,10 +619,10 @@ export const ExplorePage: React.FC = () => {
                       </div>
                     )}
 
-                    <div className="flex gap-2 border-t border-slate-100 pt-3 dark:border-white/10">
+                    <div className="flex gap-2 border-t border-[#E4E4E7] pt-3 dark:border-white/10">
                       <Button
                         size="sm"
-                        className="flex-1 gap-1.5 rounded-xl bg-slate-900 font-semibold text-white transition-all group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-md group-hover:shadow-amber-500/25 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                        className="flex-1 gap-1.5 rounded-xl bg-[#18181B] font-semibold text-white transition-all group-hover:bg-[#C87D55] group-hover:text-white group-hover:shadow-md group-hover:shadow-amber-500/25 dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/book/${branch.branchId}`, { state: { branch } });
@@ -634,7 +634,7 @@ export const ExplorePage: React.FC = () => {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="rounded-xl dark:border-white/15 dark:hover:border-amber-400/40"
+                        className="rounded-xl dark:border-white/15 dark:hover:border-[#C87D55]/40"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/branch/${branch.branchId}`, { state: { branch } });
@@ -656,7 +656,7 @@ export const ExplorePage: React.FC = () => {
                 size="sm"
                 isLoading={loadingMore}
                 onClick={() => fetchNearby(coords.lat, coords.lng, undefined, pageNumber + 1)}
-                className="w-full rounded-xl border-slate-200 bg-[#FFFFFF] font-semibold text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-[#141417] dark:text-slate-200"
+                className="w-full rounded-xl border-[#E4E4E7] bg-[#FFFFFF] font-semibold text-zinc-700 hover:border-[#C87D55]/50 hover:text-[#B36A43] dark:border-white/15 dark:bg-[#141417] dark:text-zinc-200"
               >
                 Daha Fazla Salon Yükle
               </Button>

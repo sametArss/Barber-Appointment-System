@@ -87,7 +87,7 @@ export const AdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden lg:flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="hidden lg:flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] dark:border-zinc-800 text-[#71717A] dark:text-zinc-400 hover:text-[#18181B] dark:hover:text-zinc-100 cursor-pointer"
             aria-label="Menüyü Daralt"
           >
             {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -96,7 +96,7 @@ export const AdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden rounded-lg p-1.5 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
+            className="lg:hidden rounded-lg p-1.5 text-[#71717A] dark:text-zinc-400 hover:text-[#18181B] dark:hover:text-zinc-100"
             aria-label="Menüyü Kapat"
           >
             <X className="h-5 w-5" />
@@ -118,8 +118,8 @@ export const AdminLayout: React.FC = () => {
                     'flex items-center gap-3 rounded-[8px] px-3.5 py-2.5 text-sm font-semibold transition-all duration-200',
                     collapsed && 'lg:justify-center lg:px-0',
                     isActive
-                      ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:bg-amber-500 dark:text-slate-950'
-                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100',
+                      ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:bg-[#C87D55] dark:text-[#18181B]'
+                      : 'text-[#71717A] hover:bg-[#F4F4F5]/80 hover:text-[#18181B] dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100',
                   )
                 }
               >
@@ -135,16 +135,16 @@ export const AdminLayout: React.FC = () => {
           {!collapsed && (
             <Link
               to="/admin/profile"
-              className="flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-slate-50/80 p-2.5 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-amber-400/40"
+              className="flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/80 p-2.5 transition-colors hover:border-[#C87D55]/40 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:hover:border-[#C87D55]/40"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-serif text-sm font-bold text-[#C87D55] dark:text-amber-400">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C87D55]/15 font-serif text-sm font-bold text-[#C87D55] dark:text-[#C87D55]">
                 {user?.fullName?.charAt(0)?.toUpperCase() ?? 'S'}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
+                <p className="truncate text-xs font-semibold text-[#18181B] dark:text-white">
                   {user?.fullName ?? 'Kullanıcı'}
                 </p>
-                <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+                <p className="truncate text-[10px] text-[#71717A] dark:text-zinc-400">
                   {employeeOnly ? 'Çalışan' : 'Salon Yöneticisi'}
                 </p>
               </div>
@@ -153,11 +153,11 @@ export const AdminLayout: React.FC = () => {
           <Link
             to="/explore"
             className={cn(
-              'flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-amber-500/40 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-amber-400 transition-colors',
+              'flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-white/70 px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-[#C87D55]/40 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-300 dark:hover:border-[#C87D55]/40 dark:hover:text-[#C87D55] transition-colors',
               collapsed && 'lg:justify-center lg:px-0',
             )}
           >
-            <Scissors className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
+            <Scissors className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
             {!collapsed && <span>Müşteri Vitrinine Dön</span>}
           </Link>
         </div>
@@ -171,16 +171,16 @@ export const AdminLayout: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-xl border border-slate-200 dark:border-zinc-800 p-2 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900 lg:hidden"
+              className="rounded-xl border border-[#E4E4E7] dark:border-zinc-800 p-2 text-[#71717A] dark:text-zinc-300 hover:bg-[#F4F4F5] dark:hover:bg-zinc-900 lg:hidden"
               aria-label="Menüyü Aç"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:block">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-[#C87D55]">
                 {employeeOnly ? 'ÇALIŞAN PORTALI' : 'SALON YÖNETİM SİSTEMİ'}
               </p>
-              <p className="font-serif text-base font-semibold text-slate-900 dark:text-white">
+              <p className="font-serif text-base font-semibold text-[#18181B] dark:text-white">
                 {employeeOnly ? 'Çalışma alanı ve randevular' : 'Kontrol & Takvim Merkezi'}
               </p>
             </div>
@@ -190,15 +190,15 @@ export const AdminLayout: React.FC = () => {
             <ThemeToggle />
             <NotificationBell />
 
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900/80 px-3 py-1.5 shadow-sm">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] dark:border-zinc-800 dark:bg-zinc-900/80 px-3 py-1.5 shadow-sm">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C87D55]/20 text-xs font-bold text-[#C87D55] dark:text-[#C87D55]">
                 {user?.fullName?.charAt(0)?.toUpperCase() ?? 'S'}
               </div>
               <div className="hidden sm:block text-left">
-                <p className="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-tight">
+                <p className="text-xs font-bold text-[#18181B] dark:text-zinc-100 leading-tight">
                   {user?.fullName ?? 'Salon Yöneticisi'}
                 </p>
-                <p className="text-[10px] text-slate-500 dark:text-zinc-400 leading-tight">{user?.email}</p>
+                <p className="text-[10px] text-[#71717A] dark:text-zinc-400 leading-tight">{user?.email}</p>
               </div>
               <Badge variant="amber" className="hidden md:inline-flex text-[10px] py-0">
                 {employeeOnly ? 'Çalışan' : user?.roles?.includes('BusinessOwner') ? 'İşletme Sahibi' : 'Yönetici'}
@@ -209,7 +209,7 @@ export const AdminLayout: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={handleLogout}
-              className="text-slate-500 hover:text-rose-500 dark:text-zinc-400 dark:hover:text-rose-400"
+              className="text-[#71717A] hover:text-rose-500 dark:text-zinc-400 dark:hover:text-rose-400"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Çıkış</span>

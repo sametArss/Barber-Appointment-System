@@ -178,14 +178,14 @@ export const CustomerProfilePage: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
       >
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5] sm:text-4xl">
           {isCustomer
             ? 'Profilim & Güvenlik Durumum'
             : isOwnerOrManager
               ? 'Profilim & İşletme Hesabım'
               : 'Profilim & Çalışan Hesabım'}
         </h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-sm text-[#71717A] dark:text-zinc-400">
           {isCustomer
             ? 'Hesap bilgilerin ve randevu güvenlik durumun.'
             : isOwnerOrManager
@@ -204,46 +204,46 @@ export const CustomerProfilePage: React.FC = () => {
         {/* Top Section: Avatar + Name/Contact + Role Pill Badge */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:via-amber-500/15 dark:to-slate-900 dark:text-amber-300">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C87D55]/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-[#C87D55]/35 dark:from-[#C87D55]/25 dark:via-amber-500/15 dark:to-slate-900 dark:text-[#D9956F]">
               {avatarInitial || <UserCircle2 className="h-8 w-8" />}
             </div>
 
             <div className="min-w-0">
-              <h2 className="truncate font-serif text-2xl font-bold text-slate-900 dark:text-white">
+              <h2 className="truncate font-serif text-2xl font-bold text-[#18181B] dark:text-white">
                 {displayName}
               </h2>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#71717A] dark:text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                  <Mail className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                   {user?.email}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                   {phoneNumber.trim() || user?.phoneNumber?.trim() || 'Telefon bilgisi eklenmemiş'}
                 </span>
               </div>
             </div>
           </div>
 
-          <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-amber-500/30 bg-amber-500/12 px-3.5 py-1 text-xs font-semibold text-[#B36A43] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
+          <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-[#C87D55]/30 bg-[#C87D55]/12 px-3.5 py-1 text-xs font-semibold text-[#B36A43] dark:border-[#C87D55]/35 dark:bg-[#C87D55]/15 dark:text-[#D9956F]">
             {primaryRoleLabel}
           </span>
         </div>
 
         {/* Thin Divider */}
-        <div className="my-6 h-px bg-slate-100 dark:bg-white/10" />
+        <div className="my-6 h-px bg-[#F4F4F5] dark:bg-white/10" />
 
         {/* Subtle Roles Sub-Panel */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[#E4E4E7] bg-slate-50/80 px-4 py-3 text-xs dark:border-white/10 dark:bg-slate-950/60">
-          <span className="inline-flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
-            <ShieldCheck className="h-4 w-4 text-[#C87D55] dark:text-amber-400" />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/80 px-4 py-3 text-xs dark:border-white/10 dark:bg-[#0C0C0E]/60">
+          <span className="inline-flex items-center gap-2 font-semibold text-zinc-700 dark:text-zinc-300">
+            <ShieldCheck className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
             Hesap Rolleri:
           </span>
           <div className="flex flex-wrap gap-1.5">
             {(user?.roles ?? []).map((role) => (
               <span
                 key={role}
-                className="rounded-full border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200"
+                className="rounded-full border border-[#E4E4E7] bg-white px-3 py-0.5 text-[11px] font-semibold text-zinc-700 dark:border-white/10 dark:bg-[#18181B] dark:text-zinc-200"
               >
                 {ROLE_LABELS[role] ?? role}
               </span>
@@ -257,12 +257,12 @@ export const CustomerProfilePage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-first-name"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Ad
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
                 <input
                   id="profile-first-name"
                   type="text"
@@ -271,7 +271,7 @@ export const CustomerProfilePage: React.FC = () => {
                   disabled={profileLoading}
                   required
                   autoComplete="given-name"
-                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 pl-11 pr-4 text-sm text-[#18181B] transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 disabled:opacity-60 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
                 />
               </div>
             </div>
@@ -279,7 +279,7 @@ export const CustomerProfilePage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-last-name"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Soyad
               </label>
@@ -291,7 +291,7 @@ export const CustomerProfilePage: React.FC = () => {
                 disabled={profileLoading}
                 required
                 autoComplete="family-name"
-                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 px-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 text-sm text-[#18181B] transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 disabled:opacity-60 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
               />
             </div>
           </div>
@@ -299,12 +299,12 @@ export const CustomerProfilePage: React.FC = () => {
           <div className="space-y-1.5">
             <label
               htmlFor="profile-phone"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
             >
               Telefon
             </label>
             <div className="relative">
-              <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+              <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
               <input
                 id="profile-phone"
                 type="tel"
@@ -314,7 +314,7 @@ export const CustomerProfilePage: React.FC = () => {
                 required
                 autoComplete="tel"
                 placeholder="0555 123 45 67"
-                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 pl-11 pr-4 text-sm text-[#18181B] transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 disabled:opacity-60 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
               />
             </div>
           </div>
@@ -323,7 +323,7 @@ export const CustomerProfilePage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-biography"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Uzmanlık Alanı / Biyografi
               </label>
@@ -335,7 +335,7 @@ export const CustomerProfilePage: React.FC = () => {
                 onChange={(e) => setBiography(e.target.value)}
                 disabled={profileLoading}
                 placeholder="Örn: Modern Saç Kesimi, Fade & Sakal Tasarımı"
-                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C87D55]/20 disabled:opacity-60 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:border-[#C87D55] dark:focus:bg-[#0C0C0E]"
               />
             </div>
           )}
@@ -345,7 +345,7 @@ export const CustomerProfilePage: React.FC = () => {
               type="submit"
               isLoading={savingProfile}
               disabled={profileLoading}
-              className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
             >
               Bilgileri Kaydet
             </Button>
@@ -363,14 +363,14 @@ export const CustomerProfilePage: React.FC = () => {
         {isCustomer ? (
           <>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#C87D55] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#C87D55]/25 bg-[#C87D55]/12 text-[#C87D55] dark:border-[#C87D55]/30 dark:bg-[#C87D55]/15 dark:text-[#C87D55]">
                 <ShieldAlert className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+                <h2 className="font-serif text-xl font-bold text-[#18181B] dark:text-white sm:text-2xl">
                   Randevu Güvenlik Durumu
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-[#71717A] dark:text-zinc-400">
                   Salonların ve diğer müşterilerin hakkını korumak için randevulara katılımınız
                   puanlanır.
                 </p>
@@ -378,20 +378,20 @@ export const CustomerProfilePage: React.FC = () => {
             </div>
 
             {/* Highlighted Strike Meter Sub-Panel */}
-            <div className="mt-6 space-y-4 rounded-[12px] border border-[#E4E4E7] bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70">
+            <div className="mt-6 space-y-4 rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/85 p-5 dark:border-white/10 dark:bg-[#0C0C0E]/70">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-700 dark:text-slate-300">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-700 dark:text-zinc-300">
                   GELMEME / NO-SHOW İHLAL SAYACI
                 </span>
                 <span
                   className={cn(
                     'inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold',
                     penaltyLoading
-                      ? 'border-slate-200 bg-white text-slate-500 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400'
+                      ? 'border-[#E4E4E7] bg-white text-[#71717A] dark:border-white/10 dark:bg-[#18181B] dark:text-zinc-400'
                       : activeStrikes === 0
                         ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                         : activeStrikes < 3
-                          ? 'border-amber-500/35 bg-amber-500/15 text-[#B36A43] dark:text-amber-300'
+                          ? 'border-[#C87D55]/35 bg-[#C87D55]/15 text-[#B36A43] dark:text-[#D9956F]'
                           : 'border-red-500/35 bg-red-500/15 text-red-600 dark:text-red-400',
                   )}
                 >
@@ -404,14 +404,14 @@ export const CustomerProfilePage: React.FC = () => {
               </div>
 
               {/* Smooth Horizontal Progress Bar */}
-              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200/90 dark:bg-slate-800">
+              <div className="h-3 w-full overflow-hidden rounded-full bg-[#E4E4E7]/90 dark:bg-zinc-800">
                 <div
                   className={cn(
                     'h-full rounded-full transition-all duration-500',
                     activeStrikes >= 3
                       ? 'bg-gradient-to-r from-red-500 to-rose-600'
                       : activeStrikes > 0
-                        ? 'bg-gradient-to-r from-amber-500 to-[#C87D55]'
+                        ? 'bg-gradient-to-r from-[#C87D55] to-[#C87D55]'
                         : 'bg-emerald-500',
                   )}
                   style={{ width: `${activeStrikes === 0 ? 0 : progressPercent}%` }}
@@ -421,7 +421,7 @@ export const CustomerProfilePage: React.FC = () => {
               {/* Status Warning / Info Text */}
               <div className="pt-0.5 text-xs">
                 {penaltyLoading ? (
-                  <p className="text-slate-500 dark:text-slate-400">
+                  <p className="text-[#71717A] dark:text-zinc-400">
                     Randevu güvenlik durumunuz kontrol ediliyor…
                   </p>
                 ) : activeStrikes === 0 ? (
@@ -436,7 +436,7 @@ export const CustomerProfilePage: React.FC = () => {
                       '3 kez randevuya gelmediğiniz için geçici olarak yeni randevu alımınız sınırlandırılmıştır.'}
                   </p>
                 ) : (
-                  <p className="flex items-center gap-2 font-medium text-[#B36A43] dark:text-amber-400">
+                  <p className="flex items-center gap-2 font-medium text-[#B36A43] dark:text-[#C87D55]">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     Randevunuzu katılamayacağınız durumlarda lütfen en az 2 saat öncesinden iptal
                     ediniz.
@@ -446,7 +446,7 @@ export const CustomerProfilePage: React.FC = () => {
             </div>
 
             {/* Bottom Muted Info Row */}
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#E4E4E7] pt-4 text-xs text-[#71717A] dark:border-white/10 dark:text-zinc-400">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 text-[#C87D55]" />
                 Ceza puanları 90 gün sonra otomatik olarak sıfırlanır.
@@ -460,14 +460,14 @@ export const CustomerProfilePage: React.FC = () => {
         ) : (
           <>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#C87D55] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#C87D55]/25 bg-[#C87D55]/12 text-[#C87D55] dark:border-[#C87D55]/30 dark:bg-[#C87D55]/15 dark:text-[#C87D55]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+                <h2 className="font-serif text-xl font-bold text-[#18181B] dark:text-white sm:text-2xl">
                   {isOwnerOrManager ? 'İşletme & Yetki Güvenliği' : 'Çalışan Portalı Güvenliği'}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-[#71717A] dark:text-zinc-400">
                   {isOwnerOrManager
                     ? 'Salon yönetimi, şube ayarları ve personel yetkilendirmeleriniz aktif olarak korunmaktadır.'
                     : 'Atandığınız şube ve günlük randevu akışınıza güvenli oturum üzerinden erişiyorsunuz.'}
@@ -475,14 +475,14 @@ export const CustomerProfilePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col justify-between gap-4 rounded-[12px] border border-[#E4E4E7] bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col justify-between gap-4 rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/85 p-5 dark:border-white/10 dark:bg-[#0C0C0E]/70 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
-                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                 <div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <p className="text-sm font-semibold text-[#18181B] dark:text-white">
                     {isOwnerOrManager ? 'Aktif İşletme Yetkisi' : 'Aktif Çalışan Profili'}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
                     {isOwnerOrManager
                       ? 'İşletme bilgilerini, şubeleri ve abonelik paketini yönetim menüsünden düzenleyebilirsin.'
                       : 'Çalıştığın şubeleri ve günlük müşteri randevularını sol menüden takip edebilirsin.'}
@@ -493,7 +493,7 @@ export const CustomerProfilePage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => navigate(isOwnerOrManager ? '/admin/business' : '/admin/workplaces')}
-                className="shrink-0 rounded-xl dark:border-amber-500/30 dark:text-amber-300"
+                className="shrink-0 rounded-xl dark:border-[#C87D55]/30 dark:text-[#D9956F]"
               >
                 {isOwnerOrManager ? 'İşletme Profili' : 'Çalıştığım Yerler'}
               </Button>
@@ -510,7 +510,7 @@ export const CustomerProfilePage: React.FC = () => {
         <Button
           variant="outline"
           onClick={() => navigate(secondaryAction.to)}
-          className="h-11 rounded-[8px] border-[#E4E4E7] bg-[#FFFFFF] px-5 text-sm font-semibold text-slate-700 hover:border-amber-500/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
+          className="h-11 rounded-[8px] border-[#E4E4E7] bg-[#FFFFFF] px-5 text-sm font-semibold text-zinc-700 hover:border-[#C87D55]/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-zinc-200 dark:hover:border-[#C87D55]/50 dark:hover:text-[#D9956F]"
         >
           {secondaryAction.label}
         </Button>

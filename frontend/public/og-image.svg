@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF9F6"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="96" y="108" width="72" height="72" rx="16" fill="#18181B"/>
+  <circle cx="122" cy="154" r="7" stroke="#FAF9F6" stroke-width="3"/>
+  <circle cx="142" cy="154" r="7" stroke="#FAF9F6" stroke-width="3"/>
+  <path d="M126 148L146 122M138 148L118 122" stroke="#C87D55" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="190" y="156" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.02em">Makas<tspan fill="#C87D55">Studio</tspan></text>
+  <text x="96" y="295" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">Tarzına en uygun stüdyoyu keşfet,</text>
+  <text x="96" y="365" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">saniyeler içinde randevunu al.</text>
+  <text x="96" y="438" fill="#71717A" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="400">Berber, kuaför ve unisex bakım stüdyoları için modern randevu platformu</text>
+  <rect x="96" y="492" width="160" height="6" rx="3" fill="#C87D55"/>
+</svg>

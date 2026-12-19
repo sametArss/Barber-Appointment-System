@@ -70,23 +70,23 @@ export const SuperAdminBusinessesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-slate-900 dark:text-[#FAF8F5]">
+        <h1 className="font-serif text-3xl font-semibold text-[#18181B] dark:text-[#FAF8F5]">
           İşletme Yönetimi
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
           Platformdaki tüm berber ve kuaför işletmelerini inceleyin, askıya alın veya aktifleştirin.
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-[240px] flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="İşletme adı, e-posta veya telefon ara..."
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
+            className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
           />
         </div>
 
@@ -98,8 +98,8 @@ export const SuperAdminBusinessesPage: React.FC = () => {
               onClick={() => setStatusFilter(st)}
               className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                 statusFilter === st
-                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-[#141417] dark:text-slate-300'
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                  : 'border-[#E4E4E7] bg-white text-[#71717A] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-300'
               }`}
             >
               {st === 'all' ? 'Tümü' : st === 'active' ? 'Aktif' : 'Askıda'}
@@ -116,7 +116,7 @@ export const SuperAdminBusinessesPage: React.FC = () => {
         </div>
       ) : items.length === 0 ? (
         <Card className="rounded-2xl">
-          <CardContent className="py-12 text-center text-sm text-slate-500">
+          <CardContent className="py-12 text-center text-sm text-[#71717A]">
             Arama kriterlerine uygun işletme bulunamadı.
           </CardContent>
         </Card>
@@ -129,14 +129,14 @@ export const SuperAdminBusinessesPage: React.FC = () => {
             >
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-400">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C87D55]/12 text-[#B36A43] dark:text-[#C87D55]">
                     <Building2 className="h-5 w-5" />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={`/superadmin/businesses/${biz.id}`}
-                        className="font-serif text-base font-semibold text-slate-900 transition hover:text-[#C87D55] dark:text-white dark:hover:text-amber-400"
+                        className="font-serif text-base font-semibold text-[#18181B] transition hover:text-[#C87D55] dark:text-white dark:hover:text-[#C87D55]"
                       >
                         {biz.name}
                       </Link>
@@ -145,10 +145,10 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                       </Badge>
                       <Badge variant="amber">{biz.activePlanName || 'Paket Yok'}</Badge>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                       {biz.email} • {biz.phoneNumber}
                     </p>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                    <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-300">
                       <strong>{biz.branchCount}</strong> şube • <strong>{biz.staffCount}</strong>{' '}
                       personel • <strong>{biz.totalAppointments}</strong> randevu • Toplam Ciro:{' '}
                       <strong>{formatCurrency(biz.totalRevenue)}</strong>{' '}
@@ -162,7 +162,7 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to={`/superadmin/businesses/${biz.id}`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-500/20 dark:text-amber-300"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#C87D55]/30 bg-[#C87D55]/10 px-3 py-1.5 text-xs font-semibold text-[#B36A43] transition hover:bg-[#C87D55]/20 dark:text-[#D9956F]"
                   >
                     Detay & Şubeler
                     <ChevronRight className="h-3.5 w-3.5" />

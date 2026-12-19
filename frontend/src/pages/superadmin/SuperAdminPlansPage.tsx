@@ -94,17 +94,17 @@ export const SuperAdminPlansPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-slate-900 dark:text-[#FAF8F5]">
+          <h1 className="font-serif text-3xl font-semibold text-[#18181B] dark:text-[#FAF8F5]">
             SaaS Abonelik Paketleri
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
             İşletmelerin seçebileceği abonelik planlarını, kotaları ve fiyatları yönetin.
           </p>
         </div>
 
         <Button
           onClick={openCreateModal}
-          className="h-10 gap-2 rounded-xl bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
+          className="h-10 gap-2 rounded-xl bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B]"
         >
           <Plus className="h-4 w-4" />
           Yeni Paket Oluştur
@@ -127,7 +127,7 @@ export const SuperAdminPlansPage: React.FC = () => {
               <CardHeader>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <CreditCard className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <CreditCard className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
                     <CardTitle className="font-serif text-xl">{plan.name}</CardTitle>
                   </div>
                   <Badge variant={plan.isActive ? 'success' : 'danger'}>
@@ -135,25 +135,25 @@ export const SuperAdminPlansPage: React.FC = () => {
                   </Badge>
                 </div>
                 {plan.description && (
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
                     {plan.description}
                   </p>
                 )}
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <div className="rounded-xl bg-amber-500/10 p-3">
-                  <p className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
+                <div className="rounded-xl bg-[#C87D55]/10 p-3">
+                  <p className="font-serif text-2xl font-bold text-[#18181B] dark:text-white">
                     {formatCurrency(plan.monthlyPrice)}
-                    <span className="text-xs font-normal text-slate-500"> / ay</span>
+                    <span className="text-xs font-normal text-[#71717A]"> / ay</span>
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-[#71717A] dark:text-zinc-300">
                     Yıllık: {formatCurrency(plan.annualPrice)} •{' '}
                     <strong>{plan.activeSubscriberCount}</strong> aktif abone
                   </p>
                 </div>
 
-                <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                <ul className="space-y-1.5 text-xs text-[#71717A] dark:text-zinc-300">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                     Maks. {plan.maxBranchCount} şube
@@ -168,13 +168,13 @@ export const SuperAdminPlansPage: React.FC = () => {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2
-                      className={`h-3.5 w-3.5 ${plan.hasSmsNotification ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-600'}`}
+                      className={`h-3.5 w-3.5 ${plan.hasSmsNotification ? 'text-emerald-500' : 'text-zinc-300 dark:text-[#71717A]'}`}
                     />
                     SMS Bildirimleri: {plan.hasSmsNotification ? 'Dahil' : 'Yok'}
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2
-                      className={`h-3.5 w-3.5 ${plan.hasAdvancedReporting ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-600'}`}
+                      className={`h-3.5 w-3.5 ${plan.hasAdvancedReporting ? 'text-emerald-500' : 'text-zinc-300 dark:text-[#71717A]'}`}
                     />
                     Gelişmiş Raporlama: {plan.hasAdvancedReporting ? 'Dahil' : 'Yok'}
                   </li>
@@ -201,13 +201,13 @@ export const SuperAdminPlansPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <Card className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] bg-white dark:bg-slate-900">
+          <Card className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] bg-white dark:bg-[#18181B]">
             <form onSubmit={handleSave}>
               <CardHeader className="relative">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                  className="absolute right-4 top-4 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-white"
                   aria-label="Kapat"
                 >
                   <X className="h-4 w-4" />
@@ -219,7 +219,7 @@ export const SuperAdminPlansPage: React.FC = () => {
 
               <CardContent className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                     Paket Adı
                   </label>
                   <input
@@ -227,25 +227,25 @@ export const SuperAdminPlansPage: React.FC = () => {
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                    className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                     Açıklama
                   </label>
                   <input
                     type="text"
                     value={form.description ?? ''}
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                    className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                       Aylık Fiyat (₺)
                     </label>
                     <input
@@ -256,11 +256,11 @@ export const SuperAdminPlansPage: React.FC = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, monthlyPrice: Number(e.target.value) }))
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                       Yıllık Fiyat (₺)
                     </label>
                     <input
@@ -271,14 +271,14 @@ export const SuperAdminPlansPage: React.FC = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, annualPrice: Number(e.target.value) }))
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                       Maks. Şube
                     </label>
                     <input
@@ -289,11 +289,11 @@ export const SuperAdminPlansPage: React.FC = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, maxBranchCount: Number(e.target.value) }))
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                       Şube/Personel
                     </label>
                     <input
@@ -304,11 +304,11 @@ export const SuperAdminPlansPage: React.FC = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, maxStaffPerBranch: Number(e.target.value) }))
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#71717A] dark:text-zinc-300">
                       Aylık Randevu
                     </label>
                     <input
@@ -319,12 +319,12 @@ export const SuperAdminPlansPage: React.FC = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, maxMonthlyAppointments: Number(e.target.value) }))
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm dark:border-white/10 dark:bg-slate-950"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] px-3 text-sm dark:border-white/10 dark:bg-[#0C0C0E]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+                <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   <label className="inline-flex cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
@@ -362,7 +362,7 @@ export const SuperAdminPlansPage: React.FC = () => {
                   <Button
                     type="submit"
                     isLoading={saving}
-                    className="bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
+                    className="bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B]"
                   >
                     Kaydet
                   </Button>

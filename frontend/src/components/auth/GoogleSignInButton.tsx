@@ -25,9 +25,9 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       return null;
     }
     return (
-      <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5 text-center text-[11px] text-slate-500 dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-400">
+      <div className="rounded-2xl border border-dashed border-[#E4E4E7] bg-[#FAF9F6]/70 px-4 py-2.5 text-center text-[11px] text-[#71717A] dark:border-white/10 dark:bg-[#0C0C0E]/40 dark:text-zinc-400">
         Google ile {mode === 'signup' ? 'kayıt' : 'giriş'} hazır — etkinleştirmek için{' '}
-        <code className="font-mono font-semibold text-amber-700 dark:text-amber-400">
+        <code className="font-mono font-semibold text-[#B36A43] dark:text-[#C87D55]">
           GOOGLE_CLIENT_ID
         </code>{' '}
         ekleyin.
@@ -73,8 +73,8 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
   return (
     <div className="space-y-3">
       <div className="relative flex items-center justify-center">
-        <div className="w-full border-t border-slate-200 dark:border-white/10" />
-        <span className="absolute bg-white px-3 text-[11px] font-medium text-slate-400 dark:bg-slate-900 dark:text-slate-500">
+        <div className="w-full border-t border-[#E4E4E7] dark:border-white/10" />
+        <span className="absolute bg-white px-3 text-[11px] font-medium text-zinc-400 dark:bg-[#18181B] dark:text-[#71717A]">
           veya
         </span>
       </div>

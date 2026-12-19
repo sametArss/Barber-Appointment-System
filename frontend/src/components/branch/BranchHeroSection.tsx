@@ -66,7 +66,7 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-amber-500/45 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/45 dark:hover:text-amber-400"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#71717A] transition-colors hover:border-[#C87D55]/45 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-300 dark:hover:border-[#C87D55]/45 dark:hover:text-[#C87D55]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Salon Listesine Dön
@@ -82,7 +82,7 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
                 'inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all disabled:opacity-50',
                 isFavorited
                   ? 'border-rose-500/40 bg-rose-50 text-rose-600 shadow-sm dark:border-rose-400/40 dark:bg-rose-500/15 dark:text-rose-300'
-                  : 'border-[#E4E4E7] bg-[#FFFFFF] text-slate-700 hover:border-rose-400/50 hover:text-rose-600 dark:border-white/10 dark:bg-[#141417] dark:text-slate-200 dark:hover:border-rose-400/45 dark:hover:text-rose-300',
+                  : 'border-[#E4E4E7] bg-[#FFFFFF] text-zinc-700 hover:border-rose-400/50 hover:text-rose-600 dark:border-white/10 dark:bg-[#141417] dark:text-zinc-200 dark:hover:border-rose-400/45 dark:hover:text-rose-300',
               )}
             >
               <Heart
@@ -98,7 +98,7 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
           <button
             type="button"
             onClick={onShare}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500/45 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-slate-200 dark:hover:border-amber-400/45 dark:hover:text-amber-400"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#C87D55]/45 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-zinc-200 dark:hover:border-[#C87D55]/45 dark:hover:text-[#C87D55]"
           >
             <Share2 className="h-3.5 w-3.5" />
             Paylaş
@@ -154,25 +154,25 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
                 {branch?.branchName ?? (loading ? 'Salon yükleniyor…' : 'Salon bilgisi alınamadı')}
               </h1>
               {branch?.businessDescription && (
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-zinc-300">
                   {branch.businessDescription}
                 </p>
               )}
             </div>
 
             {/* Contact Meta */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-[#71717A] dark:text-zinc-300">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                 <span>{fullAddress}</span>
               </span>
 
               {branch?.phoneNumber && (
                 <a
                   href={`tel:${branch.phoneNumber}`}
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#C87D55] dark:hover:text-amber-400"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#C87D55] dark:hover:text-[#C87D55]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                   <span>{branch.phoneNumber}</span>
                 </a>
               )}
@@ -222,7 +222,7 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
             <Button
               size="lg"
               onClick={onBook}
-              className="h-12 gap-2.5 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-12 gap-2.5 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
             >
               <CalendarPlus className="h-4.5 w-4.5" />
               Hemen Randevu Al
@@ -233,9 +233,9 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
                 href={`https://www.google.com/maps/dir/?api=1&destination=${branch.latitude},${branch.longitude}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] px-5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500/45 hover:text-[#C87D55] dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:border-amber-400/45 dark:hover:text-amber-400"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] px-5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#C87D55]/45 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#0C0C0E]/60 dark:text-zinc-200 dark:hover:border-[#C87D55]/45 dark:hover:text-[#C87D55]"
               >
-                <Navigation className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                <Navigation className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                 Yol Tarifi Al
               </a>
             )}
@@ -244,42 +244,42 @@ export const BranchHeroSection: React.FC<BranchHeroSectionProps> = ({
 
         {/* Live DB Stat Strip */}
         <div className="relative mt-7 grid grid-cols-2 gap-3 border-t border-[#E4E4E7] pt-6 dark:border-white/10 sm:grid-cols-4">
-          <div className="rounded-2xl border border-[#E4E4E7] bg-slate-50/75 px-4 py-3 dark:border-white/10 dark:bg-slate-950/50">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Star className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+          <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 py-3 dark:border-white/10 dark:bg-[#0C0C0E]/50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
+              <Star className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
               Salon Puanı
             </span>
-            <p className="mt-1 font-serif text-xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-1 font-serif text-xl font-bold text-[#18181B] dark:text-white">
               {averageRating !== null && reviewCount > 0 ? `${averageRating.toFixed(1)} / 5` : '—'}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E4E4E7] bg-slate-50/75 px-4 py-3 dark:border-white/10 dark:bg-slate-950/50">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Sparkles className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+          <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 py-3 dark:border-white/10 dark:bg-[#0C0C0E]/50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
+              <Sparkles className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
               Hizmet Çeşidi
             </span>
-            <p className="mt-1 font-serif text-xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-1 font-serif text-xl font-bold text-[#18181B] dark:text-white">
               {serviceCount}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E4E4E7] bg-slate-50/75 px-4 py-3 dark:border-white/10 dark:bg-slate-950/50">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Users className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+          <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 py-3 dark:border-white/10 dark:bg-[#0C0C0E]/50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
+              <Users className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
               Uzman Berber
             </span>
-            <p className="mt-1 font-serif text-xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-1 font-serif text-xl font-bold text-[#18181B] dark:text-white">
               {staffCount}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E4E4E7] bg-slate-50/75 px-4 py-3 dark:border-white/10 dark:bg-slate-950/50">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Scissors className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+          <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6]/75 px-4 py-3 dark:border-white/10 dark:bg-[#0C0C0E]/50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400">
+              <Scissors className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
               Başlangıç Fiyatı
             </span>
-            <p className="mt-1 font-serif text-xl font-bold text-[#C87D55] dark:text-amber-400">
+            <p className="mt-1 font-serif text-xl font-bold text-[#C87D55] dark:text-[#C87D55]">
               {minPrice !== null ? formatCurrency(minPrice) : '—'}
             </p>
           </div>

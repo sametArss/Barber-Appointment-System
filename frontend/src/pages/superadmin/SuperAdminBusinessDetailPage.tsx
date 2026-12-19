@@ -88,7 +88,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
     return (
       <Card className="rounded-2xl">
         <CardContent className="space-y-4 py-12 text-center">
-          <p className="text-sm text-slate-500 dark:text-slate-400">İşletme bulunamadı.</p>
+          <p className="text-sm text-[#71717A] dark:text-zinc-400">İşletme bulunamadı.</p>
           <Link to="/superadmin/businesses">
             <Button variant="outline" size="sm" className="gap-1.5 rounded-xl">
               <ArrowLeft className="h-4 w-4" />
@@ -119,14 +119,14 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
         <div className="space-y-2">
           <Link
             to="/superadmin/businesses"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-amber-700 dark:text-slate-400 dark:hover:text-amber-400"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#71717A] transition hover:text-[#B36A43] dark:text-zinc-400 dark:hover:text-[#C87D55]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Tüm İşletmelere Dön
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-3xl font-semibold text-slate-900 dark:text-[#FAF8F5]">
+            <h1 className="font-serif text-3xl font-semibold text-[#18181B] dark:text-[#FAF8F5]">
               {detail.name}
             </h1>
             <Badge variant={detail.isActive ? 'success' : 'danger'}>
@@ -136,7 +136,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
           </div>
 
           {detail.description && (
-            <p className="max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+            <p className="max-w-2xl text-sm text-[#71717A] dark:text-zinc-400">
               {detail.description}
             </p>
           )}
@@ -162,17 +162,17 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
       <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
         <CardContent className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-400">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C87D55]/12 text-[#B36A43] dark:text-[#C87D55]">
               <User className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 İşletme Sahibi
               </p>
-              <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="truncate text-sm font-semibold text-[#18181B] dark:text-white">
                 {detail.ownerName || 'Belirtilmemiş'}
               </p>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+              <p className="truncate text-xs text-[#71717A] dark:text-zinc-400">
                 {detail.ownerEmail || detail.email || '—'}
               </p>
             </div>
@@ -183,13 +183,13 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
               <Phone className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 İletişim
               </p>
-              <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="truncate text-sm font-semibold text-[#18181B] dark:text-white">
                 {detail.phoneNumber}
               </p>
-              <p className="flex items-center gap-1 truncate text-xs text-slate-500 dark:text-slate-400">
+              <p className="flex items-center gap-1 truncate text-xs text-[#71717A] dark:text-zinc-400">
                 <Mail className="h-3 w-3 shrink-0" />
                 {detail.email || '—'}
               </p>
@@ -201,13 +201,13 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
               <Building2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Kapasite
               </p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-sm font-semibold text-[#18181B] dark:text-white">
                 {detail.activeBranches}/{detail.totalBranches} Aktif Şube
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#71717A] dark:text-zinc-400">
                 {detail.totalStaff} personel • {detail.totalServices} hizmet
               </p>
             </div>
@@ -218,13 +218,13 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
               <Star className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Puan Durumu
               </p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-sm font-semibold text-[#18181B] dark:text-white">
                 ★ {detail.averageRating.toFixed(1)} / 5.0
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#71717A] dark:text-zinc-400">
                 Toplam {detail.reviewCount} müşteri yorumu
               </p>
             </div>
@@ -236,14 +236,14 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-medium text-[#71717A] dark:text-zinc-400">
               <span>Toplam Randevu</span>
-              <CalendarCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              <CalendarCheck className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
             </div>
-            <p className="mt-2 font-serif text-2xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-2 font-serif text-2xl font-bold text-[#18181B] dark:text-white">
               {detail.totalAppointments}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[11px] text-[#71717A]">
               {detail.confirmedAppointments} onaylı • {detail.pendingAppointments} bekleyen
             </p>
           </CardContent>
@@ -251,27 +251,27 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
 
         <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-emerald-500/20 dark:bg-[#141417]">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-medium text-[#71717A] dark:text-zinc-400">
               <span>Yapılan (Tamamlanan)</span>
               <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             </div>
             <p className="mt-2 font-serif text-2xl font-bold text-emerald-700 dark:text-emerald-400">
               {detail.completedAppointments}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">Tamamlanma: %{completionRate}</p>
+            <p className="mt-0.5 text-[11px] text-[#71717A]">Tamamlanma: %{completionRate}</p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-red-500/20 dark:bg-[#141417]">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-medium text-[#71717A] dark:text-zinc-400">
               <span>İptal / Gelinmeyen</span>
               <XCircle className="h-4 w-4 text-red-500 dark:text-red-400" />
             </div>
             <p className="mt-2 font-serif text-2xl font-bold text-red-600 dark:text-red-400">
               {detail.cancelledAppointments + detail.noShowAppointments}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[11px] text-[#71717A]">
               {detail.cancelledAppointments} iptal • {detail.noShowAppointments} gelmedi (%{cancelRate})
             </p>
           </CardContent>
@@ -279,24 +279,24 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
 
         <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-medium text-[#71717A] dark:text-zinc-400">
               <span>Bekleyen / Onaylı</span>
               <Clock className="h-4 w-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <p className="mt-2 font-serif text-2xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-2 font-serif text-2xl font-bold text-[#18181B] dark:text-white">
               {detail.pendingAppointments + detail.confirmedAppointments}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">Aktif yaklaşan randevular</p>
+            <p className="mt-0.5 text-[11px] text-[#71717A]">Aktif yaklaşan randevular</p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-medium text-[#71717A] dark:text-zinc-400">
               <span>Toplam Ciro</span>
-              <Wallet className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              <Wallet className="h-4 w-4 text-[#C87D55] dark:text-[#C87D55]" />
             </div>
-            <p className="mt-2 font-serif text-2xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-2 font-serif text-2xl font-bold text-[#18181B] dark:text-white">
               {formatCurrency(detail.totalRevenue)}
             </p>
             <p className="mt-0.5 text-[11px] text-emerald-700 dark:text-emerald-400">
@@ -322,17 +322,17 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
       {/* Şubeler Listesi */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
+          <h2 className="font-serif text-xl font-semibold text-[#18181B] dark:text-white">
             Şubeler ({detail.branches.length})
           </h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#71717A] dark:text-zinc-400">
             Her şubenin müşteri vitrin sayfasına direkt gidebilirsiniz
           </span>
         </div>
 
         {detail.branches.length === 0 ? (
           <Card className="rounded-2xl">
-            <CardContent className="py-10 text-center text-sm text-slate-500">
+            <CardContent className="py-10 text-center text-sm text-[#71717A]">
               Bu işletmeye bağlı şube bulunmuyor.
             </CardContent>
           </Card>
@@ -341,21 +341,21 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
             {detail.branches.map((br) => (
               <Card
                 key={br.id}
-                className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] transition hover:border-amber-500/40 dark:border-zinc-800 dark:bg-[#141417]"
+                className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] transition hover:border-[#C87D55]/40 dark:border-zinc-800 dark:bg-[#141417]"
               >
                 <CardContent className="space-y-4 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-white">
+                        <h3 className="font-serif text-lg font-semibold text-[#18181B] dark:text-white">
                           {br.name}
                         </h3>
                         <Badge variant={br.isActive ? 'success' : 'danger'}>
                           {br.isActive ? 'Aktif' : 'Pasif'}
                         </Badge>
                       </div>
-                      <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-[#71717A] dark:text-zinc-400">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                         <span className="truncate">
                           {br.district}, {br.city} — {br.address}
                         </span>
@@ -366,7 +366,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                       href={`/branch/${br.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#C87D55] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-700 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#C87D55] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-700 dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Salon Sitesini Ziyaret Et
@@ -374,21 +374,21 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                   </div>
 
                   {/* Şube Özet Satırı */}
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-700 dark:text-amber-300">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#71717A] dark:text-zinc-300">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#C87D55]/10 px-2.5 py-1 font-semibold text-[#B36A43] dark:text-[#D9956F]">
                       <Star className="h-3.5 w-3.5 fill-current" />
                       {br.averageRating.toFixed(1)} ({br.reviewCount} yorum)
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-slate-400" />
+                      <Users className="h-3.5 w-3.5 text-zinc-400" />
                       <strong>{br.staffCount}</strong> personel
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Scissors className="h-3.5 w-3.5 text-slate-400" />
+                      <Scissors className="h-3.5 w-3.5 text-zinc-400" />
                       <strong>{br.serviceCount}</strong> hizmet
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Wallet className="h-3.5 w-3.5 text-slate-400" />
+                      <Wallet className="h-3.5 w-3.5 text-zinc-400" />
                       Toplam: <strong>{formatCurrency(br.totalRevenue)}</strong>{' '}
                       <span className="text-emerald-700 dark:text-emerald-400">
                         (Bu ay: <strong>{formatCurrency(br.currentMonthRevenue)}</strong>)
@@ -397,10 +397,10 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                   </div>
 
                   {/* Şube Randevu Kırılımı */}
-                  <div className="grid grid-cols-4 gap-2 rounded-xl border border-[#E4E4E7] bg-slate-50/70 p-3 text-center dark:border-white/10 dark:bg-slate-950/50">
+                  <div className="grid grid-cols-4 gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/70 p-3 text-center dark:border-white/10 dark:bg-[#0C0C0E]/50">
                     <div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Toplam</p>
-                      <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                      <p className="text-[11px] text-[#71717A] dark:text-zinc-400">Toplam</p>
+                      <p className="mt-0.5 text-sm font-bold text-[#18181B] dark:text-white">
                         {br.totalAppointments}
                       </p>
                     </div>

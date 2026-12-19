@@ -132,10 +132,10 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-white">
+          <h3 className="font-serif text-lg font-semibold text-[#18181B] dark:text-white">
             {title || (branchId ? 'Şube Fotoğraf Galerisi' : 'İşletme Ortak Fotoğraf Galerisi')}
           </h3>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
             {description ||
               (branchId
                 ? 'Bu şubeye özel fotoğraflar. İlk fotoğraf veya seçili kapak, müşteri vitrininde öne çıkar.'
@@ -180,13 +180,13 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 py-10 text-center transition hover:border-amber-500/50 hover:bg-amber-50/40 dark:border-white/10 dark:bg-slate-950/40 dark:hover:border-amber-400/40"
+          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#E4E4E7] bg-[#FAF9F6]/70 py-10 text-center transition hover:border-[#C87D55]/50 hover:bg-[#C87D55]/10/40 dark:border-white/10 dark:bg-[#0C0C0E]/40 dark:hover:border-[#C87D55]/40"
         >
-          <ImagePlus className="h-7 w-7 text-amber-600 dark:text-amber-400" />
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <ImagePlus className="h-7 w-7 text-[#C87D55] dark:text-[#C87D55]" />
+          <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">
             Henüz fotoğraf eklenmemiş
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-[#71717A] dark:text-zinc-400">
             JPEG, PNG veya WebP • Maks. 5 MB • Otomatik EXIF temizliği &amp; WebP optimizasyonu
           </p>
         </button>
@@ -197,7 +197,7 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
             return (
               <div
                 key={item.id}
-                className="group relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-slate-100 dark:border-white/10 dark:bg-slate-950"
+                className="group relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5] dark:border-white/10 dark:bg-[#0C0C0E]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   {imgUrl && (
@@ -211,18 +211,18 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
                 </div>
 
                 {item.isCover && (
-                  <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">
+                  <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#C87D55] px-2.5 py-0.5 text-[10px] font-bold text-[#18181B] shadow">
                     <Star className="h-3 w-3 fill-current" />
                     Kapak
                   </span>
                 )}
 
-                <div className="flex items-center justify-between gap-1 bg-[#FFFFFF] p-2 dark:bg-slate-900/95">
+                <div className="flex items-center justify-between gap-1 bg-[#FFFFFF] p-2 dark:bg-[#18181B]/95">
                   <button
                     type="button"
                     disabled={item.isCover || busyId === item.id}
                     onClick={() => void handleSetCover(item)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-amber-700 transition hover:bg-amber-500/10 disabled:cursor-default disabled:opacity-50 dark:text-amber-300"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#B36A43] transition hover:bg-[#C87D55]/10 disabled:cursor-default disabled:opacity-50 dark:text-[#D9956F]"
                   >
                     <Star className="h-3 w-3" />
                     {item.isCover ? 'Kapak' : 'Kapak Yap'}

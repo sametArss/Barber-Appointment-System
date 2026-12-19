@@ -118,26 +118,26 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
       aria-modal="true"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] border border-amber-500/30 bg-[#FFFFFF] p-6 shadow-2xl dark:bg-slate-900/95">
+      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] border border-[#C87D55]/30 bg-[#FFFFFF] p-6 shadow-2xl dark:bg-[#18181B]/95">
         <button
           type="button"
           onClick={onClose}
           disabled={submitting}
-          className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          className="absolute right-4 top-4 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
           aria-label="Kapat"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-start gap-3 pr-8">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/12 text-[#C87D55] dark:text-amber-400">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C87D55]/30 bg-[#C87D55]/12 text-[#C87D55] dark:text-[#C87D55]">
             <CalendarClock className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-white">
               Yeni Saat Teklif Et
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[#71717A] dark:text-zinc-400">
               {appointment.customerFullName} · {appointment.serviceName} (Mevcut: {currentFormatted})
             </p>
           </div>
@@ -145,7 +145,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Yeni Tarih Seçin
             </label>
             <input
@@ -154,14 +154,14 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
               required
-              className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
+              className="h-10 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/80 px-3.5 text-xs font-semibold text-[#18181B] focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0C0C0E]/70 dark:text-slate-100"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="mb-1.5 flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               <span>Müsait Saatler</span>
-              <span className="text-[11px] font-normal text-slate-400">
+              <span className="text-[11px] font-normal text-zinc-400">
                 {appointment.durationSnapshot} dk
               </span>
             </label>
@@ -173,7 +173,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
                 ))}
               </div>
             ) : slots.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+              <div className="rounded-xl border border-dashed border-[#E4E4E7] p-5 text-center text-xs text-[#71717A] dark:border-white/10 dark:text-zinc-400">
                 Seçilen tarih için başka müsait saat bulunamadı. Farklı bir tarih seçebilirsiniz.
               </div>
             ) : (
@@ -188,8 +188,8 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
                       className={cn(
                         'flex cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-2 text-xs font-bold transition-all',
                         active
-                          ? 'border-[#C87D55] bg-[#C87D55] text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-amber-500/50 hover:bg-amber-50/50 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200',
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white shadow-sm dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                          : 'border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#C87D55]/50 hover:bg-[#C87D55]/8 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-zinc-200',
                       )}
                     >
                       <span className="inline-flex items-center gap-1">
@@ -204,7 +204,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Müşteriye Kısa Not (İsteğe Bağlı)
             </label>
             <input
@@ -213,16 +213,16 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Örn. 15:00'te yoğunluk oldu, 16:00 sizin için uygun mu?"
-              className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
+              className="h-10 w-full rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6]/80 px-3.5 text-xs text-[#18181B] placeholder:text-zinc-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0C0C0E]/70 dark:text-slate-100"
             />
           </div>
 
-          <p className="rounded-xl border border-amber-500/25 bg-amber-50/70 p-3 text-[11px] leading-relaxed text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+          <p className="rounded-xl border border-[#C87D55]/25 bg-[#C87D55]/10 p-3 text-[11px] leading-relaxed text-amber-900 dark:bg-[#C87D55]/10 dark:text-amber-200">
             Müşteriye bildirim gönderilecektir. Müşteri yeni saati onaylarsa randevu güncellenir;
             reddederse veya mevcut randevu saatine kadar onaylamazsa randevu otomatik iptal edilir.
           </p>
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-4 dark:border-white/10">
+          <div className="flex justify-end gap-2 border-t border-[#E4E4E7] pt-4 dark:border-white/10">
             <Button type="button" variant="ghost" size="sm" onClick={onClose} disabled={submitting}>
               Vazgeç
             </Button>
@@ -231,7 +231,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               size="sm"
               disabled={!selectedSlot}
               isLoading={submitting}
-              className="h-10 gap-1.5 rounded-[12px] bg-[#C87D55] px-5 font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
+              className="h-10 gap-1.5 rounded-[12px] bg-[#C87D55] px-5 font-semibold text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B]"
             >
               <Send className="h-3.5 w-3.5" />
               Teklifi Gönder

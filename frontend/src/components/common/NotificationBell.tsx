@@ -27,7 +27,7 @@ const getNotificationIcon = (item: NotificationResponse) => {
     case 2: // AppointmentCreated
       return {
         icon: CalendarPlus,
-        boxClass: 'border-amber-500/30 bg-amber-500/12 text-[#C87D55] dark:text-amber-400',
+        boxClass: 'border-[#C87D55]/30 bg-[#C87D55]/12 text-[#C87D55] dark:text-[#C87D55]',
       };
     case 3: // AppointmentConfirmed
       return {
@@ -47,7 +47,7 @@ const getNotificationIcon = (item: NotificationResponse) => {
     default:
       return {
         icon: Bell,
-        boxClass: 'border-amber-500/25 bg-amber-500/10 text-[#C87D55] dark:text-amber-400',
+        boxClass: 'border-[#C87D55]/25 bg-[#C87D55]/10 text-[#C87D55] dark:text-[#C87D55]',
       };
   }
 };
@@ -210,27 +210,27 @@ export const NotificationBell: React.FC = () => {
         type="button"
         onClick={() => void handleToggle()}
         aria-label="Bildirimler"
-        className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-slate-600 shadow-sm transition-colors hover:border-amber-500/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:text-amber-400"
+        className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-[#71717A] shadow-sm transition-colors hover:border-[#C87D55]/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-zinc-300 dark:hover:border-[#C87D55]/50 dark:hover:text-[#C87D55]"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C87D55] px-1 text-[9px] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C87D55] px-1 text-[9px] font-bold text-white shadow-sm dark:bg-[#C87D55] dark:text-[#18181B]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2.5 w-[380px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] shadow-2xl dark:border-zinc-800 dark:bg-slate-900/95">
+        <div className="absolute right-0 z-50 mt-2.5 w-[380px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] shadow-2xl dark:border-zinc-800 dark:bg-[#18181B]/95">
           {/* Header */}
-          <div className="border-b border-slate-100 px-4 py-3.5 dark:border-white/10">
+          <div className="border-b border-[#E4E4E7] px-4 py-3.5 dark:border-white/10">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-base font-bold text-slate-900 dark:text-white">
+                <span className="font-serif text-base font-bold text-[#18181B] dark:text-white">
                   Bildirimler
                 </span>
                 {unreadCount > 0 && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-[#B36A43] dark:text-amber-300">
+                  <span className="rounded-full bg-[#C87D55]/15 px-2 py-0.5 text-[10px] font-bold text-[#B36A43] dark:text-[#D9956F]">
                     {unreadCount} yeni
                   </span>
                 )}
@@ -240,7 +240,7 @@ export const NotificationBell: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleMarkAllAsRead()}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-[#C87D55]"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   Tümünü Oku
@@ -249,15 +249,15 @@ export const NotificationBell: React.FC = () => {
             </div>
 
             {/* Filter Tabs */}
-            <div className="mt-2.5 inline-flex rounded-xl border border-[#E4E4E7] bg-slate-50/80 p-0.5 dark:border-white/10 dark:bg-slate-950/60">
+            <div className="mt-2.5 inline-flex rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]/80 p-0.5 dark:border-white/10 dark:bg-[#0C0C0E]/60">
               <button
                 type="button"
                 onClick={() => handleSwitchTab('all')}
                 className={cn(
                   'cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors',
                   tab === 'all'
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
+                    ? 'bg-white text-[#18181B] shadow-sm dark:bg-zinc-800 dark:text-white'
+                    : 'text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-zinc-200',
                 )}
               >
                 Tümü
@@ -268,8 +268,8 @@ export const NotificationBell: React.FC = () => {
                 className={cn(
                   'cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors',
                   tab === 'unread'
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
+                    ? 'bg-white text-[#18181B] shadow-sm dark:bg-zinc-800 dark:text-white'
+                    : 'text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-zinc-200',
                 )}
               >
                 Okunmamış ({unreadCount})
@@ -280,11 +280,11 @@ export const NotificationBell: React.FC = () => {
           {/* Notification List */}
           <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto dark:divide-white/10">
             {loading ? (
-              <div className="p-6 text-center text-xs text-slate-400">Yükleniyor...</div>
+              <div className="p-6 text-center text-xs text-zinc-400">Yükleniyor...</div>
             ) : visibleItems.length === 0 ? (
               <div className="p-8 text-center">
-                <Bell className="mx-auto h-7 w-7 text-slate-300 dark:text-slate-600" />
-                <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <Bell className="mx-auto h-7 w-7 text-zinc-300 dark:text-[#71717A]" />
+                <p className="mt-2 text-xs font-medium text-[#71717A] dark:text-zinc-400">
                   {tab === 'unread'
                     ? 'Okunmamış bildiriminiz kalmadı.'
                     : 'Henüz bildiriminiz bulunmuyor.'}
@@ -300,8 +300,8 @@ export const NotificationBell: React.FC = () => {
                       type="button"
                       onClick={() => !item.isRead && void handleMarkAsRead(item.id)}
                       className={cn(
-                        'flex w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-white/5',
-                        !item.isRead && 'bg-amber-50/45 dark:bg-amber-500/8',
+                        'flex w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#FAF9F6] dark:hover:bg-white/5',
+                        !item.isRead && 'bg-[#C87D55]/10/45 dark:bg-[#C87D55]/8',
                       )}
                     >
                       <div
@@ -314,17 +314,17 @@ export const NotificationBell: React.FC = () => {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-xs font-bold text-slate-900 dark:text-white">
+                          <p className="text-xs font-bold text-[#18181B] dark:text-white">
                             {item.title}
                           </p>
                           {!item.isRead && (
-                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#C87D55] dark:bg-amber-400" />
+                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#C87D55] dark:bg-[#C87D55]" />
                           )}
                         </div>
-                        <p className="mt-1 whitespace-normal break-words text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-1 whitespace-normal break-words text-xs leading-relaxed text-[#71717A] dark:text-zinc-300">
                           {item.message}
                         </p>
-                        <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 dark:text-slate-500">
+                        <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-zinc-400 dark:text-[#71717A]">
                           <Clock className="h-3 w-3" />
                           {new Date(item.createdDate).toLocaleString('tr-TR', {
                             day: '2-digit',
@@ -343,7 +343,7 @@ export const NotificationBell: React.FC = () => {
                       type="button"
                       disabled={loadingMore}
                       onClick={() => void handleLoadMore()}
-                      className="w-full cursor-pointer rounded-xl border border-[#E4E4E7] py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-500/40 hover:text-amber-700 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:text-amber-300"
+                      className="w-full cursor-pointer rounded-xl border border-[#E4E4E7] py-1.5 text-xs font-semibold text-[#71717A] transition hover:border-[#C87D55]/40 hover:text-[#B36A43] disabled:opacity-50 dark:border-white/10 dark:text-zinc-300 dark:hover:text-[#D9956F]"
                     >
                       {loadingMore ? 'Yükleniyor...' : 'Daha Fazla Bildirim Yükle'}
                     </button>

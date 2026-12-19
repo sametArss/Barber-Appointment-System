@@ -20,10 +20,10 @@ const ThemeAwareToaster = () => {
         classNames: {
           toast:
             theme === 'dark'
-              ? 'bg-slate-900 border border-slate-800 text-slate-100'
-              : 'bg-white border border-slate-200 text-slate-900 shadow-lg',
-          title: theme === 'dark' ? 'text-slate-100 font-medium' : 'text-slate-900 font-medium',
-          description: theme === 'dark' ? 'text-slate-400' : 'text-slate-600',
+              ? 'bg-[#18181B] border border-slate-800 text-slate-100'
+              : 'bg-white border border-[#E4E4E7] text-[#18181B] shadow-lg',
+          title: theme === 'dark' ? 'text-slate-100 font-medium' : 'text-[#18181B] font-medium',
+          description: theme === 'dark' ? 'text-zinc-400' : 'text-[#71717A]',
         },
       }}
     />

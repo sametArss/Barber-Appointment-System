@@ -27,11 +27,11 @@ function levelBadgeClass(level: string): string {
     case 'FTL':
       return 'bg-red-500/20 text-red-300 border-red-500/40';
     case 'WRN':
-      return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      return 'bg-[#C87D55]/20 text-[#D9956F] border-[#C87D55]/40';
     case 'INF':
       return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
     default:
-      return 'bg-slate-500/20 text-slate-300 border-slate-500/40';
+      return 'bg-[#FAF9F6]0/20 text-zinc-300 border-slate-500/40';
   }
 }
 
@@ -236,14 +236,14 @@ export const SuperAdminLogsPage: React.FC = () => {
     return (
       <div
         key={rowKey}
-        className="border-b border-slate-800/80 transition hover:bg-slate-800/40"
+        className="border-b border-slate-800/80 transition hover:bg-zinc-800/40"
       >
         <button
           type="button"
           onClick={() => hasDetails && setExpandedId(isExpanded ? null : rowKey)}
           className="flex w-full cursor-pointer items-start gap-2.5 px-3 py-2 text-left font-mono text-xs leading-relaxed"
         >
-          <span className="mt-0.5 text-slate-500">
+          <span className="mt-0.5 text-[#71717A]">
             {hasDetails ? (
               isExpanded ? (
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export const SuperAdminLogsPage: React.FC = () => {
             )}
           </span>
 
-          <span className="shrink-0 text-slate-500">{formatLogTime(entry.timestamp)}</span>
+          <span className="shrink-0 text-[#71717A]">{formatLogTime(entry.timestamp)}</span>
 
           <span
             className={`shrink-0 rounded border px-1.5 py-0.2 text-[10px] font-bold ${levelBadgeClass(entry.level)}`}
@@ -263,36 +263,36 @@ export const SuperAdminLogsPage: React.FC = () => {
             {entry.level}
           </span>
 
-          <span className="min-w-0 flex-1 break-words text-slate-200">{entry.message}</span>
+          <span className="min-w-0 flex-1 break-words text-zinc-200">{entry.message}</span>
 
           {entry.elapsedMs != null && (
-            <span className="hidden shrink-0 text-[11px] text-slate-400 sm:inline">
+            <span className="hidden shrink-0 text-[11px] text-zinc-400 sm:inline">
               {entry.elapsedMs} ms
             </span>
           )}
         </button>
 
         {isExpanded && hasDetails && (
-          <div className="space-y-1.5 bg-slate-950/80 px-9 pb-3 pt-1 font-mono text-[11px] text-slate-400">
+          <div className="space-y-1.5 bg-[#0C0C0E]/80 px-9 pb-3 pt-1 font-mono text-[11px] text-zinc-400">
             <div className="flex flex-wrap gap-x-4 gap-y-1">
               {entry.userEmail && (
                 <span>
-                  <strong className="text-slate-300">Kullanıcı:</strong> {entry.userEmail}
+                  <strong className="text-zinc-300">Kullanıcı:</strong> {entry.userEmail}
                 </span>
               )}
               {entry.tenantId && (
                 <span>
-                  <strong className="text-slate-300">TenantId:</strong> {entry.tenantId}
+                  <strong className="text-zinc-300">TenantId:</strong> {entry.tenantId}
                 </span>
               )}
               {entry.traceId && (
                 <span>
-                  <strong className="text-slate-300">TraceId:</strong> {entry.traceId}
+                  <strong className="text-zinc-300">TraceId:</strong> {entry.traceId}
                 </span>
               )}
               {entry.sourceContext && (
                 <span>
-                  <strong className="text-slate-300">Kaynak:</strong> {entry.sourceContext}
+                  <strong className="text-zinc-300">Kaynak:</strong> {entry.sourceContext}
                 </span>
               )}
             </div>
@@ -311,22 +311,22 @@ export const SuperAdminLogsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-slate-900 dark:text-[#FAF8F5]">
+          <h1 className="font-serif text-3xl font-semibold text-[#18181B] dark:text-[#FAF8F5]">
             Sistem Logları
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
             Canlı akan sistem olaylarını izleyin ve günlük 100 MB rolling arşiv dosyalarını inceleyin.
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#141417]">
+        <div className="flex rounded-xl border border-[#E4E4E7] bg-white p-1 dark:border-white/10 dark:bg-[#141417]">
           <button
             type="button"
             onClick={() => setActiveTab('live')}
             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'live'
-                ? 'bg-[#C87D55] text-white dark:bg-amber-500 dark:text-slate-950'
-                : 'text-slate-600 dark:text-slate-300'
+                ? 'bg-[#C87D55] text-white dark:bg-[#C87D55] dark:text-[#18181B]'
+                : 'text-[#71717A] dark:text-zinc-300'
             }`}
           >
             <Terminal className="h-3.5 w-3.5" />
@@ -337,8 +337,8 @@ export const SuperAdminLogsPage: React.FC = () => {
             onClick={() => setActiveTab('archive')}
             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'archive'
-                ? 'bg-[#C87D55] text-white dark:bg-amber-500 dark:text-slate-950'
-                : 'text-slate-600 dark:text-slate-300'
+                ? 'bg-[#C87D55] text-white dark:bg-[#C87D55] dark:text-[#18181B]'
+                : 'text-[#71717A] dark:text-zinc-300'
             }`}
           >
             <FileText className="h-3.5 w-3.5" />
@@ -378,7 +378,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     autoScroll
                       ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                      : 'border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
+                      : 'border-[#E4E4E7] text-[#71717A] dark:border-white/10 dark:text-zinc-300'
                   }`}
                 >
                   <ArrowDownToLine className="h-3.5 w-3.5" />
@@ -389,7 +389,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                   value={liveLimit}
                   onChange={(e) => setLiveLimit(Number(e.target.value))}
                   aria-label="Gösterilecek log sayısı"
-                  className="h-9 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950 dark:text-slate-200"
+                  className="h-9 rounded-xl border border-[#E4E4E7] bg-white px-2.5 text-xs font-semibold text-zinc-700 dark:border-white/10 dark:bg-[#0C0C0E] dark:text-zinc-200"
                 >
                   {LIMIT_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -408,8 +408,8 @@ export const SuperAdminLogsPage: React.FC = () => {
                       onClick={() => setLiveLevel(lvl)}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                         liveLevel === lvl
-                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                          : 'border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                          : 'border-[#E4E4E7] text-[#71717A] dark:border-white/10 dark:text-zinc-300'
                       }`}
                     >
                       {lvl === 'ALL' ? 'Tümü' : lvl}
@@ -418,13 +418,13 @@ export const SuperAdminLogsPage: React.FC = () => {
                 </div>
 
                 <div className="relative min-w-[200px]">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                   <input
                     type="text"
                     value={liveSearch}
                     onChange={(e) => setLiveSearch(e.target.value)}
                     placeholder="Endpoint, e-posta, hata ara..."
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs dark:border-white/10 dark:bg-slate-950"
+                    className="h-9 w-full rounded-xl border border-[#E4E4E7] bg-white pl-8 pr-3 text-xs dark:border-white/10 dark:bg-[#0C0C0E]"
                   />
                 </div>
 
@@ -443,18 +443,18 @@ export const SuperAdminLogsPage: React.FC = () => {
 
           {/* Terminal Görünümü */}
           <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120] shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-slate-800 bg-[#18181B]/90 px-4 py-2.5">
               <div className="flex items-center gap-2.5">
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
-                    isStreaming ? 'animate-pulse bg-emerald-400' : 'bg-slate-500'
+                    isStreaming ? 'animate-pulse bg-emerald-400' : 'bg-[#FAF9F6]0'
                   }`}
                 />
-                <span className="font-mono text-xs font-semibold text-slate-200">
+                <span className="font-mono text-xs font-semibold text-zinc-200">
                   {isStreaming ? 'CANLI AKIŞ (2 sn)' : 'DURAKLATILDI'}
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-zinc-400">
                 Gösterilen: {liveLogs.length} / {liveLimit} • RAM Tampon: {bufferInfo.total}/
                 {bufferInfo.capacity}
               </span>
@@ -467,11 +467,11 @@ export const SuperAdminLogsPage: React.FC = () => {
               {liveLoading ? (
                 <div className="space-y-2 p-4">
                   {Array.from({ length: 8 }).map((_, i) => (
-                    <Skeleton key={i} className="h-6 rounded bg-slate-800/70" />
+                    <Skeleton key={i} className="h-6 rounded bg-zinc-800/70" />
                   ))}
                 </div>
               ) : liveLogs.length === 0 ? (
-                <div className="flex h-full items-center justify-center font-mono text-xs text-slate-500">
+                <div className="flex h-full items-center justify-center font-mono text-xs text-[#71717A]">
                   Kriterlere uygun canlı log kaydı bulunmuyor.
                 </div>
               ) : (
@@ -486,7 +486,7 @@ export const SuperAdminLogsPage: React.FC = () => {
           <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417] lg:col-span-4">
             <CardContent className="space-y-3 p-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-base font-semibold text-slate-900 dark:text-white">
+                <h2 className="font-serif text-base font-semibold text-[#18181B] dark:text-white">
                   Günlük Log Dosyaları
                 </h2>
                 <Button
@@ -498,7 +498,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                   <RefreshCw className="h-3.5 w-3.5" />
                 </Button>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                 Günlük otomatik bölünür • Maks. 100 MB / dosya • Son 30 dosya saklanır.
               </p>
 
@@ -509,7 +509,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                   ))}
                 </div>
               ) : files.length === 0 ? (
-                <p className="py-8 text-center text-xs text-slate-500">
+                <p className="py-8 text-center text-xs text-[#71717A]">
                   Henüz arşiv log dosyası oluşmadı.
                 </p>
               ) : (
@@ -521,8 +521,8 @@ export const SuperAdminLogsPage: React.FC = () => {
                         key={f.fileName}
                         className={`flex items-center justify-between gap-2 rounded-xl border p-3 transition ${
                           active
-                            ? 'border-amber-500 bg-amber-500/10 dark:border-amber-400/60'
-                            : 'border-[#E4E4E7] bg-slate-50/70 hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50'
+                            ? 'border-[#C87D55] bg-[#C87D55]/10 dark:border-[#C87D55]/60'
+                            : 'border-[#E4E4E7] bg-[#FAF9F6]/70 hover:border-[#C87D55]/40 dark:border-white/10 dark:bg-[#0C0C0E]/50'
                         }`}
                       >
                         <button
@@ -531,12 +531,12 @@ export const SuperAdminLogsPage: React.FC = () => {
                           className="min-w-0 flex-1 cursor-pointer text-left"
                         >
                           <div className="flex items-center gap-1.5">
-                            <span className="truncate font-mono text-xs font-semibold text-slate-900 dark:text-white">
+                            <span className="truncate font-mono text-xs font-semibold text-[#18181B] dark:text-white">
                               {f.fileName}
                             </span>
                             {f.isToday && <Badge variant="success">Bugün</Badge>}
                           </div>
-                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="mt-0.5 text-[11px] text-[#71717A] dark:text-zinc-400">
                             {f.sizeMb.toFixed(2)} MB • {formatFileDate(f.lastModified)}
                           </p>
                         </button>
@@ -571,8 +571,8 @@ export const SuperAdminLogsPage: React.FC = () => {
                       onClick={() => setArchiveLevel(lvl)}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                         archiveLevel === lvl
-                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                          : 'border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-[#C87D55] dark:bg-[#C87D55] dark:text-[#18181B]'
+                          : 'border-[#E4E4E7] text-[#71717A] dark:border-white/10 dark:text-zinc-300'
                       }`}
                     >
                       {lvl === 'ALL' ? 'Tümü' : lvl}
@@ -581,24 +581,24 @@ export const SuperAdminLogsPage: React.FC = () => {
                 </div>
 
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                   <input
                     type="text"
                     value={archiveSearch}
                     onChange={(e) => setArchiveSearch(e.target.value)}
                     placeholder="Dosya içinde ara..."
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs dark:border-white/10 dark:bg-slate-950"
+                    className="h-9 w-full rounded-xl border border-[#E4E4E7] bg-white pl-8 pr-3 text-xs dark:border-white/10 dark:bg-[#0C0C0E]"
                   />
                 </div>
               </CardContent>
             </Card>
 
             <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120] shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-2.5">
-                <span className="font-mono text-xs font-semibold text-slate-200">
+              <div className="flex items-center justify-between border-b border-slate-800 bg-[#18181B]/90 px-4 py-2.5">
+                <span className="font-mono text-xs font-semibold text-zinc-200">
                   {selectedFile || 'Dosya seçilmedi'}
                 </span>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] text-zinc-400">
                   Son {archiveLogs.length} eşleşen satır
                 </span>
               </div>
@@ -607,11 +607,11 @@ export const SuperAdminLogsPage: React.FC = () => {
                 {archiveLoading ? (
                   <div className="space-y-2 p-4">
                     {Array.from({ length: 8 }).map((_, i) => (
-                      <Skeleton key={i} className="h-6 rounded bg-slate-800/70" />
+                      <Skeleton key={i} className="h-6 rounded bg-zinc-800/70" />
                     ))}
                   </div>
                 ) : archiveLogs.length === 0 ? (
-                  <div className="flex h-full items-center justify-center font-mono text-xs text-slate-500">
+                  <div className="flex h-full items-center justify-center font-mono text-xs text-[#71717A]">
                     Seçili dosyada eşleşen kayıt bulunamadı.
                   </div>
                 ) : (

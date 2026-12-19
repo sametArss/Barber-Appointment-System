@@ -111,10 +111,10 @@ export const AdminSubscriptionPage: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+        <h1 className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-zinc-50">
           Paket ve Kullanım
         </h1>
-        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
+        <p className="text-xs text-[#71717A] dark:text-zinc-400 mt-1">
           Aktif abonelik durumunuzu, şube/personel kotalarınızı ve plan yükseltme seçeneklerini inceleyin.
         </p>
       </div>
@@ -126,7 +126,7 @@ export const AdminSubscriptionPage: React.FC = () => {
           <CardHeader>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500 text-slate-950 shadow-md">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C87D55] text-[#18181B] shadow-md">
                   <Crown className="h-6 w-6" />
                 </div>
                 <div>
@@ -145,7 +145,7 @@ export const AdminSubscriptionPage: React.FC = () => {
                 </div>
               </div>
 
-              <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              <span className="text-xs font-semibold text-[#71717A] dark:text-zinc-400">
                 Otomatik Yenileme: {sub.autoRenew ? 'Açık' : 'Kapalı'}
               </span>
             </div>
@@ -153,16 +153,16 @@ export const AdminSubscriptionPage: React.FC = () => {
 
           <CardContent className="space-y-4 pt-2">
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6] p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-600 dark:text-zinc-400">Şube Kullanımı</span>
-                  <span className="text-amber-600 dark:text-amber-400">
+                  <span className="text-[#71717A] dark:text-zinc-400">Şube Kullanımı</span>
+                  <span className="text-[#C87D55] dark:text-[#C87D55]">
                     {sub.currentBranchCount} / {sub.maxBranchCount}
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-[#E4E4E7] dark:bg-zinc-800 overflow-hidden">
                   <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-300"
+                    className="h-full bg-[#C87D55] rounded-full transition-all duration-300"
                     style={{
                       width: `${Math.min(100, (sub.currentBranchCount / Math.max(1, sub.maxBranchCount)) * 100)}%`,
                     }}
@@ -170,16 +170,16 @@ export const AdminSubscriptionPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6] p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-600 dark:text-zinc-400">Personel Kapasitesi</span>
-                  <span className="text-amber-600 dark:text-amber-400">
+                  <span className="text-[#71717A] dark:text-zinc-400">Personel Kapasitesi</span>
+                  <span className="text-[#C87D55] dark:text-[#C87D55]">
                     {sub.currentStaffCount} / {sub.maxStaffPerBranch * sub.maxBranchCount}
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-[#E4E4E7] dark:bg-zinc-800 overflow-hidden">
                   <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-300"
+                    className="h-full bg-[#C87D55] rounded-full transition-all duration-300"
                     style={{
                       width: `${Math.min(100, (sub.currentStaffCount / (sub.maxStaffPerBranch * sub.maxBranchCount || 1)) * 100)}%`,
                     }}
@@ -187,14 +187,14 @@ export const AdminSubscriptionPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6] p-4 dark:border-zinc-800 dark:bg-zinc-950/70 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-600 dark:text-zinc-400">Aylık Randevu Kotası</span>
+                  <span className="text-[#71717A] dark:text-zinc-400">Aylık Randevu Kotası</span>
                   <span className="text-emerald-600 dark:text-emerald-400">
                     {sub.maxMonthlyAppointments} Randevu/Ay
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                   Aylık dönem için üst sınır.
                 </p>
               </div>
@@ -247,10 +247,10 @@ export const AdminSubscriptionPage: React.FC = () => {
           <Card>
             <CardContent className="flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h4 className="font-semibold text-slate-900 dark:text-zinc-100">
+                <h4 className="font-semibold text-[#18181B] dark:text-zinc-100">
                   Paketler yüklenemedi
                 </h4>
-                <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">{plansError}</p>
+                <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">{plansError}</p>
               </div>
               <Button variant="outline" onClick={fetchData} className="gap-2">
                 <RefreshCw className="h-4 w-4" /> Yeniden dene
@@ -260,11 +260,11 @@ export const AdminSubscriptionPage: React.FC = () => {
         ) : plans.length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center">
-              <Crown className="mx-auto h-8 w-8 text-amber-500" />
-              <h4 className="mt-3 font-semibold text-slate-900 dark:text-zinc-100">
+              <Crown className="mx-auto h-8 w-8 text-[#C87D55]" />
+              <h4 className="mt-3 font-semibold text-[#18181B] dark:text-zinc-100">
                 Henüz sunulan paket yok
               </h4>
-              <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-sm text-[#71717A] dark:text-zinc-400">
                 Paketler sisteme eklendiğinde burada görünecek.
               </p>
               <Button variant="outline" onClick={fetchData} className="mt-4 gap-2">
@@ -301,7 +301,7 @@ export const AdminSubscriptionPage: React.FC = () => {
                     </div>
                   </CardHeader>
 
-                  <CardContent className="space-y-3 text-xs text-slate-600 dark:text-zinc-300">
+                  <CardContent className="space-y-3 text-xs text-[#71717A] dark:text-zinc-300">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
                       <span>Maksimum {p.maxBranchCount} Şube Tanımlama</span>

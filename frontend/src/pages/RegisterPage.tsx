@@ -296,18 +296,18 @@ export const RegisterPage: React.FC = () => {
 
   const inputBaseClass = (hasError?: string, withLeftIcon = false, withRightIcon = false) =>
     cn(
-      'h-12 w-full rounded-[8px] border bg-slate-50/75 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+      'h-12 w-full rounded-[8px] border bg-[#FAF9F6]/75 text-sm text-[#18181B] placeholder:text-zinc-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-[#0C0C0E]/60 dark:text-slate-100 dark:placeholder:text-[#71717A] dark:focus:bg-[#0C0C0E]',
       withLeftIcon ? 'pl-11' : 'pl-4',
       withRightIcon ? 'pr-11' : 'pr-4',
       hasError
         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-        : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+        : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-[#C87D55]/20 dark:border-white/10 dark:focus:border-[#C87D55]',
     );
 
   const renderPersonalFields = () => (
     <div className="space-y-4">
       {mode === 'owner' && (
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-700 dark:border-white/10 dark:text-amber-400">
+        <div className="flex items-center gap-2 border-b border-[#E4E4E7] pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#B36A43] dark:border-white/10 dark:text-[#C87D55]">
           <User className="h-4 w-4" />
           <span>Adım 1 · Kişisel Bilgiler</span>
         </div>
@@ -318,12 +318,12 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-first-name"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Ad
           </label>
           <div className="relative">
-            <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
             <input
               id="reg-first-name"
               type="text"
@@ -344,7 +344,7 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-last-name"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Soyad
           </label>
@@ -367,12 +367,12 @@ export const RegisterPage: React.FC = () => {
       <div className="space-y-1.5">
         <label
           htmlFor="reg-email"
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+          className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
         >
           E-posta
         </label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+          <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
           <input
             id="reg-email"
             type="email"
@@ -393,12 +393,12 @@ export const RegisterPage: React.FC = () => {
       <div className="space-y-1.5">
         <label
           htmlFor="reg-phone"
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+          className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
         >
           Telefon Numarası
         </label>
         <div className="relative">
-          <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+          <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
           <input
             id="reg-phone"
             type="tel"
@@ -422,12 +422,12 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-password"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Şifre
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
             <input
               id="reg-password"
               type={showPassword ? 'text' : 'password'}
@@ -445,7 +445,7 @@ export const RegisterPage: React.FC = () => {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition-colors hover:text-amber-600 dark:text-slate-500 dark:hover:text-amber-400"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 transition-colors hover:text-[#C87D55] dark:text-[#71717A] dark:hover:text-[#C87D55]"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -456,12 +456,12 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-confirm-password"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Şifre Tekrar
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
             <input
               id="reg-confirm-password"
               type={showConfirmPassword ? 'text' : 'password'}
@@ -478,7 +478,7 @@ export const RegisterPage: React.FC = () => {
               type="button"
               onClick={() => setShowConfirmPassword((prev) => !prev)}
               aria-label={showConfirmPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition-colors hover:text-amber-600 dark:text-slate-500 dark:hover:text-amber-400"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 transition-colors hover:text-[#C87D55] dark:text-[#71717A] dark:hover:text-[#C87D55]"
             >
               {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -496,7 +496,7 @@ export const RegisterPage: React.FC = () => {
             'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-medium transition-colors',
             hasMinLength
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400',
+              : 'border-[#E4E4E7] bg-[#FAF9F6] text-[#71717A] dark:border-white/10 dark:bg-white/5 dark:text-zinc-400',
           )}
         >
           <Check className="h-3 w-3" />
@@ -507,7 +507,7 @@ export const RegisterPage: React.FC = () => {
             'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-medium transition-colors',
             hasUpperCase
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400',
+              : 'border-[#E4E4E7] bg-[#FAF9F6] text-[#71717A] dark:border-white/10 dark:bg-white/5 dark:text-zinc-400',
           )}
         >
           <Check className="h-3 w-3" />
@@ -518,7 +518,7 @@ export const RegisterPage: React.FC = () => {
             'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-medium transition-colors',
             hasLowerCase
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400',
+              : 'border-[#E4E4E7] bg-[#FAF9F6] text-[#71717A] dark:border-white/10 dark:bg-white/5 dark:text-zinc-400',
           )}
         >
           <Check className="h-3 w-3" />
@@ -530,7 +530,7 @@ export const RegisterPage: React.FC = () => {
 
   const renderSalonFields = () => (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-700 dark:border-white/10 dark:text-amber-400">
+      <div className="flex items-center gap-2 border-b border-[#E4E4E7] pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#B36A43] dark:border-white/10 dark:text-[#C87D55]">
         <Store className="h-4 w-4" />
         <span>Adım 2 · Salon ve İşletme Bilgileri</span>
       </div>
@@ -540,7 +540,7 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-business-name"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Salon / İşletme Adı
           </label>
@@ -563,7 +563,7 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-branch-name"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Merkez Şube Adı
           </label>
@@ -589,7 +589,7 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-city"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             Şehir
           </label>
@@ -610,7 +610,7 @@ export const RegisterPage: React.FC = () => {
         <div className="space-y-1.5">
           <label
             htmlFor="reg-district"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
           >
             İlçe
           </label>
@@ -633,12 +633,12 @@ export const RegisterPage: React.FC = () => {
       <div className="space-y-1.5">
         <label
           htmlFor="reg-address"
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+          className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
         >
           Açık Adres
         </label>
         <div className="relative">
-          <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+          <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-[#71717A]" />
           <input
             id="reg-address"
             type="text"
@@ -655,17 +655,17 @@ export const RegisterPage: React.FC = () => {
       </div>
 
       {/* Highlighted Amber Dashed Sub-Panel for Geolocation & Coordinates */}
-      <div className="space-y-3.5 rounded-[12px] border border-dashed border-amber-500/50 bg-amber-50/70 p-4 dark:border-amber-400/35 dark:bg-amber-500/[0.07]">
+      <div className="space-y-3.5 rounded-[12px] border border-dashed border-[#C87D55]/50 bg-[#C87D55]/10 p-4 dark:border-[#C87D55]/35 dark:bg-[#C87D55]/[0.07]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#C87D55]/15 text-[#B36A43] dark:text-[#C87D55]">
               <MapPin className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <p className="text-xs font-semibold text-[#18181B] dark:text-slate-100">
                 Salon Harita Konumu
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                 Konumunuzu koordinat ile de belirleyebilirsiniz.
               </p>
             </div>
@@ -676,7 +676,7 @@ export const RegisterPage: React.FC = () => {
             size="sm"
             onClick={captureLocation}
             isLoading={locating}
-            className="shrink-0 gap-1.5 rounded-xl border-amber-500/40 bg-[#FFFFFF] text-amber-800 hover:bg-amber-100/70 dark:border-amber-400/40 dark:bg-[#141417] dark:text-amber-300 dark:hover:bg-amber-500/15"
+            className="shrink-0 gap-1.5 rounded-xl border-[#C87D55]/40 bg-[#FFFFFF] text-[#B36A43] hover:bg-[#C87D55]/15 dark:border-[#C87D55]/40 dark:bg-[#141417] dark:text-[#D9956F] dark:hover:bg-[#C87D55]/15"
           >
             <LocateFixed className="h-4 w-4" />
             Konumumu Al
@@ -687,7 +687,7 @@ export const RegisterPage: React.FC = () => {
           <div className="space-y-1">
             <label
               htmlFor="reg-lat"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+              className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
             >
               Enlem (LAT)
             </label>
@@ -711,7 +711,7 @@ export const RegisterPage: React.FC = () => {
           <div className="space-y-1">
             <label
               htmlFor="reg-lng"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+              className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A] dark:text-zinc-400"
             >
               Boylam (LNG)
             </label>
@@ -738,27 +738,27 @@ export const RegisterPage: React.FC = () => {
 
   const renderPreviewStep = () => (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-700 dark:border-white/10 dark:text-amber-400">
+      <div className="flex items-center gap-2 border-b border-[#E4E4E7] pb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#B36A43] dark:border-white/10 dark:text-[#C87D55]">
         <CheckCircle2 className="h-4 w-4" />
         <span>Adım 3 · Bilgilerin Ön İzlemesi</span>
       </div>
 
-      <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="text-xs leading-relaxed text-[#71717A] dark:text-zinc-400">
         Salonunuzu oluşturmadan önce girdiğiniz bilgileri son kez kontrol edin. Dilerseniz ilgili
         bölümü hemen düzenleyebilirsiniz.
       </p>
 
       {/* Yetkili Bilgileri Özet Kartı */}
-      <div className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/75 p-4 dark:border-white/10 dark:bg-slate-950/60">
+      <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/75 p-4 dark:border-white/10 dark:bg-[#0C0C0E]/60">
         <div className="mb-3 flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-            <User className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B] dark:text-zinc-200">
+            <User className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
             Yetkili Bilgileri
           </span>
           <button
             type="button"
             onClick={() => setOwnerStep(1)}
-            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-amber-700 hover:underline dark:text-amber-400"
+            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#B36A43] hover:underline dark:text-[#C87D55]"
           >
             <Pencil className="h-3 w-3" />
             Düzenle
@@ -766,33 +766,33 @@ export const RegisterPage: React.FC = () => {
         </div>
         <dl className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
           <div>
-            <dt className="text-slate-400 dark:text-slate-500">Ad Soyad</dt>
-            <dd className="font-semibold text-slate-900 dark:text-slate-100">
+            <dt className="text-zinc-400 dark:text-[#71717A]">Ad Soyad</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-slate-100">
               {firstName.trim()} {lastName.trim()}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-400 dark:text-slate-500">Telefon</dt>
-            <dd className="font-semibold text-slate-900 dark:text-slate-100">{phoneNumber.trim()}</dd>
+            <dt className="text-zinc-400 dark:text-[#71717A]">Telefon</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-slate-100">{phoneNumber.trim()}</dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-slate-400 dark:text-slate-500">E-posta</dt>
-            <dd className="font-semibold text-slate-900 dark:text-slate-100">{email.trim()}</dd>
+            <dt className="text-zinc-400 dark:text-[#71717A]">E-posta</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-slate-100">{email.trim()}</dd>
           </div>
         </dl>
       </div>
 
       {/* Salon & Şube Bilgileri Özet Kartı */}
-      <div className="rounded-[12px] border border-amber-500/25 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-500/[0.06]">
+      <div className="rounded-[12px] border border-[#C87D55]/25 bg-[#C87D55]/10/60 p-4 dark:border-[#C87D55]/25 dark:bg-[#C87D55]/[0.06]">
         <div className="mb-3 flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-            <Store className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B] dark:text-zinc-200">
+            <Store className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
             Salon &amp; Merkez Şube
           </span>
           <button
             type="button"
             onClick={() => setOwnerStep(2)}
-            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-amber-700 hover:underline dark:text-amber-400"
+            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#B36A43] hover:underline dark:text-[#C87D55]"
           >
             <Pencil className="h-3 w-3" />
             Düzenle
@@ -800,28 +800,28 @@ export const RegisterPage: React.FC = () => {
         </div>
         <dl className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Salon Adı</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">{businessName.trim()}</dd>
+            <dt className="text-[#71717A] dark:text-zinc-400">Salon Adı</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-white">{businessName.trim()}</dd>
           </div>
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Merkez Şube</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">{branchName.trim()}</dd>
+            <dt className="text-[#71717A] dark:text-zinc-400">Merkez Şube</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-white">{branchName.trim()}</dd>
           </div>
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Şehir / İlçe</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">
+            <dt className="text-[#71717A] dark:text-zinc-400">Şehir / İlçe</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-white">
               {district.trim()}, {city.trim()}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Koordinatlar</dt>
-            <dd className="font-mono text-[11px] font-semibold text-slate-800 dark:text-amber-200">
+            <dt className="text-[#71717A] dark:text-zinc-400">Koordinatlar</dt>
+            <dd className="font-mono text-[11px] font-semibold text-[#18181B] dark:text-amber-200">
               {Number(latitude).toFixed(4)}, {Number(longitude).toFixed(4)}
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-slate-500 dark:text-slate-400">Açık Adres</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">{address.trim()}</dd>
+            <dt className="text-[#71717A] dark:text-zinc-400">Açık Adres</dt>
+            <dd className="font-semibold text-[#18181B] dark:text-white">{address.trim()}</dd>
           </div>
         </dl>
       </div>
@@ -829,7 +829,7 @@ export const RegisterPage: React.FC = () => {
   );
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF9F6] px-4 py-12 text-slate-900 transition-colors duration-300 dark:bg-[#0C0C0E] dark:text-slate-100">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF9F6] px-4 py-12 text-[#18181B] transition-colors duration-300 dark:bg-[#0C0C0E] dark:text-slate-100">
       {/* Ambient Background Glow */}
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(217,119,6,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(245,158,11,0.16),transparent_65%)]" />
 
@@ -847,14 +847,14 @@ export const RegisterPage: React.FC = () => {
         {/* Top Brand & Playfair Display Heading */}
         <div className="flex flex-col items-center text-center">
           <Link to="/" className="group mb-4 inline-flex items-center justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-white/60 text-amber-600 shadow-[0_14px_34px_-12px_rgba(217,119,6,0.4)] backdrop-blur-xl transition-transform duration-200 group-hover:scale-105 dark:border-amber-400/40 dark:from-amber-500/25 dark:to-slate-900/70 dark:text-amber-400">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C87D55]/30 bg-gradient-to-br from-[#C87D55]/20 via-amber-500/10 to-white/60 text-[#C87D55] shadow-[0_14px_34px_-12px_rgba(217,119,6,0.4)] backdrop-blur-xl transition-transform duration-200 group-hover:scale-105 dark:border-[#C87D55]/40 dark:from-[#C87D55]/25 dark:to-slate-900/70 dark:text-[#C87D55]">
               <Scissors className="h-6 w-6" strokeWidth={1.75} />
             </div>
           </Link>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-[2.2rem]">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5] sm:text-[2.2rem]">
             Hesap Oluşturun
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-sm text-[#71717A] dark:text-zinc-400">
             {mode === 'customer'
               ? 'Saniyeler içinde hesabınızı açın ve favori berberinizden yerinizi ayırtın.'
               : 'Salonunuzu 2 kolay adımda tanımlayın, ön izleyin ve hemen başlayın.'}
@@ -873,14 +873,14 @@ export const RegisterPage: React.FC = () => {
             className={cn(
               'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] py-2.5 text-xs font-semibold transition-colors',
               mode === 'customer'
-                ? 'text-white dark:text-slate-950'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100',
+                ? 'text-white dark:text-[#18181B]'
+                : 'text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-slate-100',
             )}
           >
             {mode === 'customer' && (
               <motion.div
                 layoutId="register-mode-pill"
-                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-amber-500"
+                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-[#C87D55]"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               />
             )}
@@ -900,14 +900,14 @@ export const RegisterPage: React.FC = () => {
             className={cn(
               'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] py-2.5 text-xs font-semibold transition-colors',
               mode === 'owner'
-                ? 'text-white dark:text-slate-950'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100',
+                ? 'text-white dark:text-[#18181B]'
+                : 'text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-slate-100',
             )}
           >
             {mode === 'owner' && (
               <motion.div
                 layoutId="register-mode-pill"
-                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-amber-500"
+                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-[#C87D55]"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               />
             )}
@@ -939,8 +939,8 @@ export const RegisterPage: React.FC = () => {
                         isCompleted
                           ? 'bg-emerald-500 text-white'
                           : isActive
-                            ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/30 dark:bg-amber-500 dark:text-slate-950'
-                            : 'border border-slate-200 bg-slate-100 text-slate-400 dark:border-white/10 dark:bg-slate-800 dark:text-slate-500',
+                            ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/30 dark:bg-[#C87D55] dark:text-[#18181B]'
+                            : 'border border-[#E4E4E7] bg-[#F4F4F5] text-zinc-400 dark:border-white/10 dark:bg-zinc-800 dark:text-[#71717A]',
                       )}
                     >
                       {isCompleted ? <Check className="h-3.5 w-3.5" /> : item.step}
@@ -949,10 +949,10 @@ export const RegisterPage: React.FC = () => {
                       className={cn(
                         'hidden text-xs font-semibold sm:inline',
                         isActive
-                          ? 'text-slate-900 dark:text-white'
+                          ? 'text-[#18181B] dark:text-white'
                           : isCompleted
                             ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-slate-400 dark:text-slate-500',
+                            : 'text-zinc-400 dark:text-[#71717A]',
                       )}
                     >
                       {item.label}
@@ -963,7 +963,7 @@ export const RegisterPage: React.FC = () => {
                           'h-0.5 flex-1 rounded-full transition-colors',
                           ownerStep > item.step
                             ? 'bg-emerald-500'
-                            : 'bg-slate-200 dark:bg-white/10',
+                            : 'bg-[#E4E4E7] dark:bg-white/10',
                         )}
                       />
                     )}
@@ -1050,7 +1050,7 @@ export const RegisterPage: React.FC = () => {
                 <Button
                   type="submit"
                   isLoading={isLoading}
-                  className="h-12 flex-1 gap-2 rounded-[8px] bg-[#C87D55] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                  className="h-12 flex-1 gap-2 rounded-[8px] bg-[#C87D55] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
                 >
                   {ownerStep === 1 && (
                     <>
@@ -1083,11 +1083,11 @@ export const RegisterPage: React.FC = () => {
         </motion.div>
 
         {/* Below Card Login Link */}
-        <div className="text-center text-xs text-slate-500 dark:text-slate-400">
+        <div className="text-center text-xs text-[#71717A] dark:text-zinc-400">
           Zaten bir hesabınız var mı?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-amber-400 dark:hover:text-amber-300"
+            className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-[#C87D55] dark:hover:text-[#D9956F]"
           >
             Giriş Yapın →
           </Link>

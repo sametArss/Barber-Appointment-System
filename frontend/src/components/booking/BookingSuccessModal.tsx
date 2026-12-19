@@ -23,12 +23,12 @@ export const BookingSuccessModal: React.FC<BookingSuccessModalProps> = ({
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="relative w-full max-w-md rounded-[12px] border border-amber-500/25 bg-[#FFFFFF] p-6 shadow-2xl dark:bg-slate-900/95 sm:p-7"
+      className="relative w-full max-w-md rounded-[12px] border border-[#C87D55]/25 bg-[#FFFFFF] p-6 shadow-2xl dark:bg-[#18181B]/95 sm:p-7"
     >
       <button
         type="button"
         onClick={onViewAppointments}
-        className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-100"
+        className="absolute right-4 top-4 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-slate-100"
         aria-label="Kapat"
       >
         <X className="h-4 w-4" />
@@ -38,36 +38,36 @@ export const BookingSuccessModal: React.FC<BookingSuccessModalProps> = ({
         <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
+        <h3 className="font-serif text-2xl font-bold text-[#18181B] dark:text-white">
           Randevunuz Oluşturuldu!
         </h3>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-[#71717A] dark:text-zinc-400">
           Rezervasyon kaydınız onay bekliyor durumunda sisteme eklendi.
         </p>
       </div>
 
       <div className="mt-5 space-y-2.5 text-xs">
-        <div className="flex justify-between rounded-[8px] border border-slate-100 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-950/70">
-          <span className="text-slate-500 dark:text-slate-400">Şube</span>
-          <span className="font-semibold text-slate-900 dark:text-white">
+        <div className="flex justify-between rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0C0C0E]/70">
+          <span className="text-[#71717A] dark:text-zinc-400">Şube</span>
+          <span className="font-semibold text-[#18181B] dark:text-white">
             {appointment.branchName}
           </span>
         </div>
-        <div className="flex justify-between rounded-[8px] border border-slate-100 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-950/70">
-          <span className="text-slate-500 dark:text-slate-400">Hizmet</span>
-          <span className="font-semibold text-slate-900 dark:text-white">
+        <div className="flex justify-between rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0C0C0E]/70">
+          <span className="text-[#71717A] dark:text-zinc-400">Hizmet</span>
+          <span className="font-semibold text-[#18181B] dark:text-white">
             {appointment.serviceName} ({appointment.durationSnapshot} dk)
           </span>
         </div>
-        <div className="flex justify-between rounded-[8px] border border-slate-100 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-950/70">
-          <span className="text-slate-500 dark:text-slate-400">Berber</span>
-          <span className="font-semibold text-slate-900 dark:text-white">
+        <div className="flex justify-between rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0C0C0E]/70">
+          <span className="text-[#71717A] dark:text-zinc-400">Berber</span>
+          <span className="font-semibold text-[#18181B] dark:text-white">
             {appointment.staffFullName}
           </span>
         </div>
-        <div className="flex justify-between rounded-[8px] border border-slate-100 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-950/70">
-          <span className="text-slate-500 dark:text-slate-400">Ücret</span>
-          <span className="font-serif text-base font-bold text-[#C87D55] dark:text-amber-400">
+        <div className="flex justify-between rounded-[8px] border border-[#E4E4E7] bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0C0C0E]/70">
+          <span className="text-[#71717A] dark:text-zinc-400">Ücret</span>
+          <span className="font-serif text-base font-bold text-[#C87D55] dark:text-[#C87D55]">
             {formatCurrency(appointment.priceSnapshot)}
           </span>
         </div>
@@ -82,7 +82,7 @@ export const BookingSuccessModal: React.FC<BookingSuccessModalProps> = ({
           Keşfet&apos;e Dön
         </Button>
         <Button
-          className="h-11 flex-1 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
+          className="h-11 flex-1 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B]"
           onClick={onViewAppointments}
         >
           Randevularım

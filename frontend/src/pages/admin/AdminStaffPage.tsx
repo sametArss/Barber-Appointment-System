@@ -304,13 +304,13 @@ export const AdminStaffPage: React.FC = () => {
       {/* Editorial Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-[#C87D55]">
             Ekip &amp; Vardiya
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
+          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#18181B] dark:text-[#FAF8F5] sm:text-4xl">
             Personel &amp; Çalışma Saatleri
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-[#71717A] dark:text-zinc-400">
             Berber kadronuzu yönetin, şube ve hizmet atamalarını, mesai/mola aralıklarını belirleyin.
           </p>
         </div>
@@ -320,7 +320,7 @@ export const AdminStaffPage: React.FC = () => {
             setSelectedStaffBranchIds(branches[0]?.id ? [branches[0].id] : []);
             setOpenAddModal(true);
           }}
-          className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+          className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-[#C87D55] dark:text-[#18181B] dark:hover:bg-[#C87D55]"
           disabled={branches.length === 0}
         >
           <Plus className="h-4 w-4" />
@@ -336,11 +336,11 @@ export const AdminStaffPage: React.FC = () => {
         </div>
       ) : staffList.length === 0 ? (
         <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
-          <Users className="mx-auto h-10 w-10 text-[#C87D55]/50 dark:text-amber-400/50" />
-          <h3 className="mt-3 font-serif text-xl font-bold text-slate-900 dark:text-white">
+          <Users className="mx-auto h-10 w-10 text-[#C87D55]/50 dark:text-[#C87D55]/50" />
+          <h3 className="mt-3 font-serif text-xl font-bold text-[#18181B] dark:text-white">
             Henüz personel kaydınız bulunmuyor
           </h3>
-          <p className="mx-auto mt-1.5 max-w-sm text-xs text-slate-500 dark:text-slate-400">
+          <p className="mx-auto mt-1.5 max-w-sm text-xs text-[#71717A] dark:text-zinc-400">
             Salonunuzdaki uzmanları sisteme ekleyin ve randevu takvimini aktif edin.
           </p>
         </div>
@@ -357,15 +357,15 @@ export const AdminStaffPage: React.FC = () => {
               <article
                 key={s.id}
                 className={cn(
-                  'flex flex-col justify-between rounded-[12px] border bg-[#FFFFFF] p-5.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/45 dark:bg-[#141417]',
+                  'flex flex-col justify-between rounded-[12px] border bg-[#FFFFFF] p-5.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C87D55]/45 dark:bg-[#141417]',
                   s.isBookable
                     ? 'border-[#E4E4E7] dark:border-zinc-800'
-                    : 'border-slate-200/60 opacity-80 dark:border-white/10',
+                    : 'border-[#E4E4E7]/60 opacity-80 dark:border-white/10',
                 )}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-base font-bold text-[#C87D55] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C87D55]/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-base font-bold text-[#C87D55] shadow-sm dark:border-[#C87D55]/35 dark:from-[#C87D55]/25 dark:to-slate-900 dark:text-[#D9956F]">
                       {initials}
                     </div>
                     <span
@@ -373,7 +373,7 @@ export const AdminStaffPage: React.FC = () => {
                         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold',
                         s.isBookable
                           ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-300'
-                          : 'border-slate-300 bg-slate-100 text-slate-600 dark:border-white/15 dark:bg-white/10 dark:text-slate-300',
+                          : 'border-zinc-300 bg-[#F4F4F5] text-[#71717A] dark:border-white/15 dark:bg-white/10 dark:text-zinc-300',
                       )}
                     >
                       <span
@@ -386,20 +386,20 @@ export const AdminStaffPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <h2 className="mt-3.5 font-serif text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="mt-3.5 font-serif text-lg font-bold text-[#18181B] dark:text-white">
                     {s.fullName}
                   </h2>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 line-clamp-1 text-xs text-[#71717A] dark:text-zinc-400">
                     {s.biography || 'Uzman Berber'}
                   </p>
 
-                  <div className="mt-3.5 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
+                  <div className="mt-3.5 space-y-1.5 border-t border-[#E4E4E7] pt-3 text-xs text-[#71717A] dark:border-white/10 dark:text-zinc-300">
                     <p className="flex items-center gap-2 truncate">
-                      <User className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                      <User className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                       <span className="truncate">{s.email}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-[#C87D55]" />
                       <span>{s.phoneNumber || 'Telefon yok'}</span>
                     </p>
                   </div>
@@ -411,7 +411,7 @@ export const AdminStaffPage: React.FC = () => {
                         return (
                           <span
                             key={bId}
-                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-amber-400/25 dark:text-amber-300"
+                            className="inline-flex items-center gap-1 rounded-full border border-[#C87D55]/25 bg-[#C87D55]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-[#C87D55]/25 dark:text-[#D9956F]"
                           >
                             <Building2 className="h-2.5 w-2.5" />
                             {br?.name ?? 'Şube'}
@@ -419,7 +419,7 @@ export const AdminStaffPage: React.FC = () => {
                         );
                       })
                     ) : (
-                      <span className="text-[11px] italic text-slate-400">Şube atanmamış</span>
+                      <span className="text-[11px] italic text-zinc-400">Şube atanmamış</span>
                     )}
                   </div>
 
@@ -428,21 +428,21 @@ export const AdminStaffPage: React.FC = () => {
                       (s.assignedServiceNames ?? []).map((srvName) => (
                         <span
                           key={srvName}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-slate-50 px-2.5 py-0.5 text-[10px] font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
+                          className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#FAF9F6] px-2.5 py-0.5 text-[10px] font-semibold text-zinc-700 dark:border-white/10 dark:bg-[#0C0C0E]/60 dark:text-zinc-200"
                         >
-                          <Sparkles className="h-2.5 w-2.5 text-[#C87D55] dark:text-amber-400" />
+                          <Sparkles className="h-2.5 w-2.5 text-[#C87D55] dark:text-[#C87D55]" />
                           {srvName}
                         </span>
                       ))
                     ) : (
-                      <span className="text-[11px] italic text-[#C87D55]/80 dark:text-amber-400/80">
+                      <span className="text-[11px] italic text-[#C87D55]/80 dark:text-[#C87D55]/80">
                         Henüz hizmet atanmamış
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5 dark:border-white/10">
+                <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[#E4E4E7] pt-3.5 dark:border-white/10">
                   <Button
                     size="sm"
                     variant="outline"
@@ -464,7 +464,7 @@ export const AdminStaffPage: React.FC = () => {
                     className="h-9 gap-1.5 rounded-[12px] text-xs font-semibold"
                     onClick={() => openWorkingHours(s)}
                   >
-                    <Clock className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
+                    <Clock className="h-3.5 w-3.5 text-[#C87D55] dark:text-[#C87D55]" />
                     Mesai &amp; Mola
                   </Button>
                 </div>
@@ -481,7 +481,7 @@ export const AdminStaffPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditingStaff(null)}
-                className="absolute right-5 top-5 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                className="absolute right-5 top-5 text-zinc-400 hover:text-[#71717A] dark:hover:text-zinc-200"
                 aria-label="Kapat"
               >
                 <X className="h-5 w-5" />
@@ -496,7 +496,7 @@ export const AdminStaffPage: React.FC = () => {
             <CardContent>
               <form onSubmit={saveStaffProfile} className="space-y-4">
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     Çalışma Durumu
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -507,7 +507,7 @@ export const AdminStaffPage: React.FC = () => {
                         'cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all',
                         editingBookable
                           ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400',
+                          : 'border-[#E4E4E7] bg-white text-[#71717A] hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400',
                       )}
                     >
                       Aktif (Randevuya Açık)
@@ -519,31 +519,31 @@ export const AdminStaffPage: React.FC = () => {
                         'cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all',
                         !editingBookable
                           ? 'border-rose-500 bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400',
+                          : 'border-[#E4E4E7] bg-white text-[#71717A] hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400',
                       )}
                     >
                       Pasife Al (Randevuya Kapalı)
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                     Geçmiş randevu kayıtlarını korumak için personel silinmez; pasife alındığında yeni randevu almaz.
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     Çalıştığı Şubeler (Dükkanlarınız)
                   </label>
-                  <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <div className="space-y-1.5 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
                     {branches.length === 0 ? (
-                      <p className="text-xs text-slate-500">Kayıtlı şubeniz bulunmuyor.</p>
+                      <p className="text-xs text-[#71717A]">Kayıtlı şubeniz bulunmuyor.</p>
                     ) : (
                       branches.map((branch) => {
                         const checked = editingBranchIds.includes(branch.id);
                         return (
                           <label
                             key={branch.id}
-                            className="flex cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-800 hover:bg-white/70 dark:text-zinc-200 dark:hover:bg-zinc-800/60"
+                            className="flex cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-[#18181B] hover:bg-white/70 dark:text-zinc-200 dark:hover:bg-zinc-800/60"
                           >
                             <span className="flex items-center gap-2.5">
                               <input
@@ -559,10 +559,10 @@ export const AdminStaffPage: React.FC = () => {
                                 className="h-4 w-4 accent-amber-600"
                               />
                               <span>{branch.name}</span>
-                              <span className="text-slate-400">({branch.district})</span>
+                              <span className="text-zinc-400">({branch.district})</span>
                             </span>
                             {checked && (
-                              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                              <span className="rounded-full bg-[#C87D55]/15 px-2 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:text-[#D9956F]">
                                 Atandı
                               </span>
                             )}
@@ -575,7 +575,7 @@ export const AdminStaffPage: React.FC = () => {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                       Verdiği Hizmetler ({editingServiceIds.length}/{businessServices.length})
                     </label>
                     {businessServices.length > 0 && (
@@ -588,7 +588,7 @@ export const AdminStaffPage: React.FC = () => {
                               : businessServices.map((srv) => srv.id),
                           )
                         }
-                        className="cursor-pointer text-[11px] font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                        className="cursor-pointer text-[11px] font-semibold text-[#B36A43] hover:underline dark:text-[#C87D55]"
                       >
                         {editingServiceIds.length === businessServices.length
                           ? 'Tümünü Temizle'
@@ -596,9 +596,9 @@ export const AdminStaffPage: React.FC = () => {
                       </button>
                     )}
                   </div>
-                  <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
                     {businessServices.length === 0 ? (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#71717A]">
                         Henüz işletmeye eklenmiş aktif hizmet yok.
                       </p>
                     ) : (
@@ -607,7 +607,7 @@ export const AdminStaffPage: React.FC = () => {
                         return (
                           <label
                             key={srv.id}
-                            className="flex cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-800 hover:bg-white/70 dark:text-zinc-200 dark:hover:bg-zinc-800/60"
+                            className="flex cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-[#18181B] hover:bg-white/70 dark:text-zinc-200 dark:hover:bg-zinc-800/60"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <input
@@ -624,7 +624,7 @@ export const AdminStaffPage: React.FC = () => {
                               />
                               <span className="truncate">{srv.name}</span>
                             </span>
-                            <span className="shrink-0 text-[11px] text-slate-400">
+                            <span className="shrink-0 text-[11px] text-zinc-400">
                               {srv.durationMinutes} dk · {formatCurrency(srv.basePrice)}
                             </span>
                           </label>
@@ -632,7 +632,7 @@ export const AdminStaffPage: React.FC = () => {
                       })
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-[#71717A] dark:text-zinc-400">
                     Müşteriler randevu alırken bu personeli yalnızca burada seçili olan hizmetlerde
                     görür.
                   </p>
@@ -646,7 +646,7 @@ export const AdminStaffPage: React.FC = () => {
                   placeholder="Uzmanlık alanı ve deneyim"
                 />
 
-                <div className="flex justify-end gap-2 border-t border-slate-100 pt-4 dark:border-zinc-800">
+                <div className="flex justify-end gap-2 border-t border-[#E4E4E7] pt-4 dark:border-zinc-800">
                   <Button type="button" variant="ghost" onClick={() => setEditingStaff(null)}>
                     İptal
                   </Button>
@@ -667,7 +667,7 @@ export const AdminStaffPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpenAddModal(false)}
-                className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                className="absolute right-4 top-4 text-zinc-400 hover:text-[#71717A] dark:hover:text-zinc-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -692,21 +692,21 @@ export const AdminStaffPage: React.FC = () => {
                   value={biography}
                   onChange={(e) => setBiography(e.target.value)}
                 />
-                <p className="rounded-xl border border-amber-500/20 bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                <p className="rounded-xl border border-[#C87D55]/20 bg-[#C87D55]/10/80 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
                   Personelin sisteme kayıtlı e-posta adresini girin. Ad, soyad ve telefon bilgileri
                   hesabından otomatik alınır; uzmanlık alanını çalışan kendi profilinden de dilediği
                   zaman düzenleyebilir.
                 </p>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     Çalışacağı şubeler
                   </label>
-                  <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <div className="space-y-1.5 rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
                     {branches.map((branch) => (
                       <label
                         key={branch.id}
-                        className="flex cursor-pointer items-center gap-2.5 py-1 text-xs font-medium text-slate-800 dark:text-zinc-200"
+                        className="flex cursor-pointer items-center gap-2.5 py-1 text-xs font-medium text-[#18181B] dark:text-zinc-200"
                       >
                         <input
                           type="checkbox"
@@ -720,13 +720,13 @@ export const AdminStaffPage: React.FC = () => {
                           }
                           className="h-4 w-4 accent-amber-600"
                         />
-                        {branch.name} <span className="text-slate-400">({branch.district})</span>
+                        {branch.name} <span className="text-zinc-400">({branch.district})</span>
                       </label>
                     ))}
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-zinc-800">
+                <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E7] dark:border-zinc-800">
                   <Button variant="ghost" size="sm" onClick={() => setOpenAddModal(false)}>
                     İptal
                   </Button>
@@ -747,7 +747,7 @@ export const AdminStaffPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpenHoursModal(false)}
-                className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                className="absolute right-4 top-4 text-zinc-400 hover:text-[#71717A] dark:hover:text-zinc-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -759,7 +759,7 @@ export const AdminStaffPage: React.FC = () => {
             <CardContent>
               <form onSubmit={handleSaveWorkingHours} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     Geçerli Şube
                   </label>
                   <select
@@ -768,7 +768,7 @@ export const AdminStaffPage: React.FC = () => {
                       setSelectedBranchId(e.target.value);
                       loadWorkingHours(selectedStaff.id, e.target.value);
                     }}
-                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs dark:border-zinc-800 dark:bg-zinc-900 text-slate-900 dark:text-zinc-100"
+                    className="h-10 w-full rounded-xl border border-zinc-300 bg-white px-3 text-xs dark:border-zinc-800 dark:bg-zinc-900 text-[#18181B] dark:text-zinc-100"
                   >
                     {branches
                       .filter((b) => selectedStaff.assignedBranchIds.includes(b.id))
@@ -802,12 +802,12 @@ export const AdminStaffPage: React.FC = () => {
                             key={label}
                             className={`rounded-xl border p-3 ${
                               day.active
-                                ? 'border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/5'
-                                : 'border-slate-200 dark:border-zinc-800'
+                                ? 'border-[#C87D55]/30 bg-[#C87D55]/10/40 dark:bg-[#C87D55]/5'
+                                : 'border-[#E4E4E7] dark:border-zinc-800'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-3">
-                              <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-zinc-200">
+                              <label className="flex items-center gap-2 text-sm font-semibold text-[#18181B] dark:text-zinc-200">
                                 <input
                                   type="checkbox"
                                   checked={day.active}
@@ -824,47 +824,47 @@ export const AdminStaffPage: React.FC = () => {
                             </div>
                             {day.active && (
                               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                                <label className="text-[10px] text-slate-500">
+                                <label className="text-[10px] text-[#71717A]">
                                   Başlangıç
                                   <input
                                     type="time"
                                     value={day.start}
                                     onChange={(e) => updateDay({ start: e.target.value })}
                                     required
-                                    className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="mt-1 h-9 w-full rounded-lg border border-[#E4E4E7] bg-white px-2 text-xs text-[#18181B] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                   />
                                 </label>
-                                <label className="text-[10px] text-slate-500">
+                                <label className="text-[10px] text-[#71717A]">
                                   Bitiş
                                   <input
                                     type="time"
                                     value={day.end}
                                     onChange={(e) => updateDay({ end: e.target.value })}
                                     required
-                                    className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="mt-1 h-9 w-full rounded-lg border border-[#E4E4E7] bg-white px-2 text-xs text-[#18181B] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                   />
                                 </label>
-                                <label className="text-[10px] text-slate-500">
+                                <label className="text-[10px] text-[#71717A]">
                                   Mola başlangıcı
                                   <input
                                     type="time"
                                     value={day.breakStart}
                                     disabled={!day.hasBreak}
                                     onChange={(e) => updateDay({ breakStart: e.target.value })}
-                                    className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="mt-1 h-9 w-full rounded-lg border border-[#E4E4E7] bg-white px-2 text-xs text-[#18181B] disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                   />
                                 </label>
-                                <label className="text-[10px] text-slate-500">
+                                <label className="text-[10px] text-[#71717A]">
                                   Mola bitişi
                                   <input
                                     type="time"
                                     value={day.breakEnd}
                                     disabled={!day.hasBreak}
                                     onChange={(e) => updateDay({ breakEnd: e.target.value })}
-                                    className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="mt-1 h-9 w-full rounded-lg border border-[#E4E4E7] bg-white px-2 text-xs text-[#18181B] disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                   />
                                 </label>
-                                <label className="col-span-2 flex items-center gap-2 text-[11px] text-slate-600 dark:text-zinc-400 sm:col-span-4">
+                                <label className="col-span-2 flex items-center gap-2 text-[11px] text-[#71717A] dark:text-zinc-400 sm:col-span-4">
                                   <input
                                     type="checkbox"
                                     checked={day.hasBreak}
@@ -882,12 +882,12 @@ export const AdminStaffPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-400">
+                <div className="rounded-xl border border-[#C87D55]/30 bg-[#C87D55]/10 p-3 text-xs text-[#B36A43] dark:text-[#C87D55]">
                   Çalışma saatleri seçilen şube ve personel için kaydedilir. Kapalı günler randevu
                   saatlerinde görünmez.
                 </div>
 
-                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-zinc-800">
+                <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E7] dark:border-zinc-800">
                   <Button variant="ghost" size="sm" onClick={() => setOpenHoursModal(false)}>
                     Kapat
                   </Button>

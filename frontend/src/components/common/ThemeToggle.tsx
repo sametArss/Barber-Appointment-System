@@ -15,7 +15,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-amber-500/50 dark:hover:text-amber-400 cursor-pointer ${className || ''}`}
+      className={`relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-zinc-700 shadow-sm transition-colors hover:border-[#C87D55]/50 hover:text-[#C87D55] dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-[#C87D55]/50 dark:hover:text-[#C87D55] cursor-pointer ${className || ''}`}
       aria-label={isDark ? 'Açık Temaya Geç' : 'Koyu Temaya Geç'}
       title={isDark ? 'Açık Temaya Geç' : 'Koyu Temaya Geç'}
     >
@@ -28,7 +28,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
             exit={{ opacity: 0, rotate: 60, scale: 0.7 }}
             transition={{ duration: 0.2 }}
           >
-            <Moon className="h-4 w-4 text-amber-400" />
+            <Moon className="h-4 w-4 text-[#C87D55]" />
           </motion.div>
         ) : (
           <motion.div
@@ -38,7 +38,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
             exit={{ opacity: 0, rotate: -60, scale: 0.7 }}
             transition={{ duration: 0.2 }}
           >
-            <Sun className="h-4 w-4 text-amber-600" />
+            <Sun className="h-4 w-4 text-[#C87D55]" />
           </motion.div>
         )}
       </AnimatePresence>

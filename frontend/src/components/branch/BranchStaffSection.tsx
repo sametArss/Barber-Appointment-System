@@ -24,12 +24,12 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
 
   return (
     <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-7">
-      <div className="border-b border-slate-100 pb-5 dark:border-white/10">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
+      <div className="border-b border-[#E4E4E7] pb-5 dark:border-white/10">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-[#C87D55]">
           Ekip
         </p>
-        <h2 className="mt-1 flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-          <UserCheck className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
+        <h2 className="mt-1 flex items-center gap-2 font-serif text-2xl font-semibold text-[#18181B] dark:text-white">
+          <UserCheck className="h-5 w-5 text-[#C87D55] dark:text-[#C87D55]" />
           Uzman Kadro
         </h2>
       </div>
@@ -40,7 +40,7 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
             <Skeleton key={idx} className="h-24 w-full rounded-[12px]" />
           ))
         ) : staff.length === 0 ? (
-          <div className="rounded-[12px] border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="rounded-[12px] border border-dashed border-[#E4E4E7] py-10 text-center text-sm text-[#71717A] dark:border-white/10 dark:text-zinc-400">
             Bu şubede randevuya açık personel kaydı bulunamadı.
           </div>
         ) : (
@@ -57,21 +57,21 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
             return (
               <div
                 key={person.id}
-                className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/55 p-4 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50 dark:hover:border-amber-400/40"
+                className="rounded-[12px] border border-[#E4E4E7] bg-[#FAF9F6]/55 p-4 transition-colors hover:border-[#C87D55]/40 dark:border-white/10 dark:bg-[#0C0C0E]/50 dark:hover:border-[#C87D55]/40"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#C87D55] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#C87D55]/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#C87D55] dark:border-[#C87D55]/35 dark:from-[#C87D55]/25 dark:to-slate-900 dark:text-[#D9956F]">
                     {initials}
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="truncate font-serif text-base font-bold text-slate-900 dark:text-white">
+                      <h3 className="truncate font-serif text-base font-bold text-[#18181B] dark:text-white">
                         {person.fullName}
                       </h3>
                       {ratingInfo ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-[#B36A43] dark:text-amber-300">
-                          <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#C87D55]/30 bg-[#C87D55]/10 px-2 py-0.5 text-[11px] font-bold text-[#B36A43] dark:text-[#D9956F]">
+                          <Star className="h-3 w-3 fill-[#C87D55] text-[#C87D55]" />
                           {ratingInfo.avg}
                           <span className="font-normal opacity-75">({ratingInfo.count})</span>
                         </span>
@@ -83,24 +83,24 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
                       )}
                     </div>
 
-                    <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[#71717A] dark:text-zinc-400">
                       {person.biography || 'Profesyonel Saç & Sakal Tasarım Uzmanı'}
                     </p>
                   </div>
                 </div>
 
                 {assignedNames.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3 dark:border-white/10">
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#E4E4E7]/60 pt-3 dark:border-white/10">
                     {assignedNames.slice(0, 4).map((srvName) => (
                       <span
                         key={srvName}
-                        className="rounded-full border border-amber-500/25 bg-amber-500/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-300"
+                        className="rounded-full border border-[#C87D55]/25 bg-[#C87D55]/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-[#C87D55]/25 dark:bg-[#C87D55]/12 dark:text-[#D9956F]"
                       >
                         {srvName}
                       </span>
                     ))}
                     {assignedNames.length > 4 && (
-                      <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                      <span className="rounded-full bg-[#E4E4E7]/70 px-2 py-0.5 text-[10px] font-semibold text-[#71717A] dark:bg-white/10 dark:text-zinc-300">
                         +{assignedNames.length - 4}
                       </span>
                     )}

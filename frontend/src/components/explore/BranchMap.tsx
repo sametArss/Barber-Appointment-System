@@ -145,7 +145,7 @@ export const BranchMap: React.FC<BranchMapProps> = ({
         />}
         {!areaSearch && <Marker position={[userLocation.lat, userLocation.lng]} icon={USER_ICON}>
           <Popup>
-            <div className="p-1 font-semibold text-xs text-slate-800">
+            <div className="p-1 font-semibold text-xs text-[#18181B]">
               📍 Bulunduğunuz Konum
             </div>
           </Popup>
@@ -164,21 +164,21 @@ export const BranchMap: React.FC<BranchMapProps> = ({
               }}
             >
               <Popup>
-                <div className="min-w-60 p-2 text-slate-900 space-y-2.5">
+                <div className="min-w-60 p-2 text-[#18181B] space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 uppercase tracking-wide">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C87D55] uppercase tracking-wide">
                         <Scissors className="h-3 w-3" />
                         {branch.businessName}
                       </span>
-                      <h4 className="text-sm font-bold text-slate-900 leading-tight">
+                      <h4 className="text-sm font-bold text-[#18181B] leading-tight">
                         {branch.branchName}
                       </h4>
                     </div>
                   </div>
 
-                  <p className="flex items-center gap-1 text-xs text-slate-600 font-medium">
-                    <MapPin className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <p className="flex items-center gap-1 text-xs text-[#71717A] font-medium">
+                    <MapPin className="h-3.5 w-3.5 text-[#C87D55] shrink-0" />
                     <span>{areaSearch ? `${branch.district}, ${branch.city}` : `${formatDistance(branch.distanceMeters)} uzaklıkta`}</span>
                   </p>
 
@@ -187,7 +187,7 @@ export const BranchMap: React.FC<BranchMapProps> = ({
                       {branch.offeredServices.slice(0, 3).map((srv) => (
                         <span
                           key={srv}
-                          className="rounded-lg bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 border border-amber-200/60"
+                          className="rounded-lg bg-[#C87D55]/10 px-2 py-0.5 text-[10px] font-semibold text-[#B36A43] border border-[#C87D55]/30/60"
                         >
                           {srv}
                         </span>
@@ -195,7 +195,7 @@ export const BranchMap: React.FC<BranchMapProps> = ({
                     </div>
                   )}
 
-                  <div className="flex gap-2 pt-1 border-t border-slate-100">
+                  <div className="flex gap-2 pt-1 border-t border-[#E4E4E7]">
                     <Button
                       size="sm"
                       className="flex-1 text-xs"
