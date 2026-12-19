@@ -22,19 +22,22 @@ namespace BarberBooking.Business.Services
         private readonly INotificationService _notificationService;
         private readonly ICacheService _cacheService;
         private readonly IDistributedLockService _distributedLockService;
+        private readonly ISubscriptionService _subscriptionService;
 
         public AppointmentManager(
             IUnitOfWork unitOfWork,
             ICurrentTenantService tenantService,
             INotificationService notificationService,
             ICacheService cacheService,
-            IDistributedLockService distributedLockService)
+            IDistributedLockService distributedLockService,
+            ISubscriptionService subscriptionService)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
             _notificationService = notificationService;
             _cacheService = cacheService;
             _distributedLockService = distributedLockService;
+            _subscriptionService = subscriptionService;
         }
 
         public async Task<IDataResult<IReadOnlyList<AvailableSlotResponseDto>>> GetAvailableSlotsAsync(AvailableSlotsQueryDto query, CancellationToken cancellationToken = default)
@@ -46,8 +49,11 @@ namespace BarberBooking.Business.Services
                 return DataResult<IReadOnlyList<AvailableSlotResponseDto>>.Ok(cachedSlots);
             }
 
-            var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(b => b.Id == query.BranchId, cancellationToken);
-            if (branch == null || !branch.IsActive)
+            var branch = await _unitOfWork.Repository<Branch>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Include(b => b.Business)
+                .FirstOrDefaultAsync(b => b.Id == query.BranchId, cancellationToken);
+            if (branch == null || !branch.IsActive || branch.Business == null || !branch.Business.IsActive)
             {
                 return DataResult<IReadOnlyList<AvailableSlotResponseDto>>.Fail("Şube bulunamadı veya hizmete kapalı.", 404);
             }
@@ -204,10 +210,20 @@ namespace BarberBooking.Business.Services
                     409);
             }
 
-            var branch = await _unitOfWork.Repository<Branch>().FirstOrDefaultAsync(b => b.Id == request.BranchId, cancellationToken);
-            if (branch == null || !branch.IsActive)
+            var branch = await _unitOfWork.Repository<Branch>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Include(b => b.Business)
+                .FirstOrDefaultAsync(b => b.Id == request.BranchId, cancellationToken);
+            if (branch == null || !branch.IsActive || branch.Business == null || !branch.Business.IsActive)
             {
-                return DataResult<AppointmentResponseDto>.Fail("Şube bulunamadı.", 404);
+                return DataResult<AppointmentResponseDto>.Fail("Şube bulunamadı veya işletme şu an hizmete kapalı.", 404);
+            }
+
+            // İşletme aylık abonelik randevu kotası kontrolü
+            var monthlyQuotaCheck = await _subscriptionService.CheckMonthlyAppointmentLimitAsync(branch.BusinessId, cancellationToken);
+            if (!monthlyQuotaCheck.Success)
+            {
+                return DataResult<AppointmentResponseDto>.Fail(monthlyQuotaCheck.Message ?? "Aylık randevu limitine ulaşıldı.", monthlyQuotaCheck.StatusCode);
             }
 
             // Müşteri ceza & blokaj kontrolü
@@ -276,6 +292,32 @@ namespace BarberBooking.Business.Services
                 return DataResult<AppointmentResponseDto>.Fail("Geçmiş zamana randevu alınamaz.", 400);
             }
 
+            // Müşteri spam & çakışan randevu koruması
+            var customerPendingCount = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .CountAsync(a => a.CustomerUserId == customerUserId.Value &&
+                                 a.Status == AppointmentStatus.Pending &&
+                                 a.StartAt > DateTimeOffset.UtcNow,
+                            cancellationToken);
+
+            if (customerPendingCount >= 5)
+            {
+                return DataResult<AppointmentResponseDto>.Fail("Aynı anda en fazla 5 onay bekleyen randevunuz olabilir.", 400);
+            }
+
+            var hasCustomerOverlap = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .AnyAsync(a => a.CustomerUserId == customerUserId.Value &&
+                               (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Confirmed) &&
+                               a.StartAt < endUtc &&
+                               a.EndAt > startUtc,
+                          cancellationToken);
+
+            if (hasCustomerOverlap)
+            {
+                return DataResult<AppointmentResponseDto>.Fail("Seçilen saat aralığında zaten başka bir randevunuz bulunmaktadır.", 409);
+            }
+
             // Şube kapalı/tatil kontrolü (yalnızca Closed tipindeki istisnalar)
             var hasBranchClosure = await _unitOfWork.Repository<BranchScheduleException>().QueryAsNoTracking()
                 .IgnoreQueryFilters()
@@ -291,9 +333,10 @@ namespace BarberBooking.Business.Services
                 return DataResult<AppointmentResponseDto>.Fail("Şube seçilen tarih/saat aralığında kapalıdır.", 400);
             }
 
-            // Personel mesai ve mola kontrolü (yerel saat)
-            var localStart = startUtc.ToOffset(TimeSpan.FromHours(3));
-            var localEnd = endUtc.ToOffset(TimeSpan.FromHours(3));
+            // Personel mesai ve mola kontrolü (şube saat dilimine göre yerel saat)
+            var branchTz = ResolveBranchTimeZone(branch.TimeZoneId);
+            var localStart = TimeZoneInfo.ConvertTime(startUtc, branchTz);
+            var localEnd = TimeZoneInfo.ConvertTime(endUtc, branchTz);
             var dayOfWeek = localStart.DayOfWeek;
             var startTimeOnly = TimeOnly.FromDateTime(localStart.DateTime);
             var endTimeOnly = TimeOnly.FromDateTime(localEnd.DateTime);
@@ -448,6 +491,18 @@ namespace BarberBooking.Business.Services
             return false;
         }
 
+        private static TimeZoneInfo ResolveBranchTimeZone(string? timeZoneId)
+        {
+            try
+            {
+                return TimeZoneInfo.FindSystemTimeZoneById(string.IsNullOrWhiteSpace(timeZoneId) ? "Europe/Istanbul" : timeZoneId);
+            }
+            catch
+            {
+                return TimeZoneInfo.Utc;
+            }
+        }
+
         public async Task<IResult> CancelAppointmentAsync(CancelAppointmentRequestDto request, CancellationToken cancellationToken = default)
         {
             var userId = _tenantService.UserId;
@@ -457,7 +512,11 @@ namespace BarberBooking.Business.Services
             }
 
             var appointmentRepo = _unitOfWork.Repository<Appointment>();
-            var appointment = await appointmentRepo.GetByIdAsync(request.AppointmentId, cancellationToken);
+            var appointment = await appointmentRepo.Query()
+                .IgnoreQueryFilters()
+                .Include(a => a.StaffProfile)
+                    .ThenInclude(sp => sp.BusinessMember)
+                .FirstOrDefaultAsync(a => a.Id == request.AppointmentId, cancellationToken);
             if (appointment == null)
             {
                 return Result.Fail("Randevu bulunamadı.", 404);
@@ -468,19 +527,44 @@ namespace BarberBooking.Business.Services
                 return Result.Fail("Tamamlanmış, gelinmemiş veya zaten iptal edilmiş randevular iptal edilemez.", 400);
             }
 
-            // Randevuyu sadece müşteri, işletme sahibi/yöneticisi veya atanan personel iptal edebilir
+            // Randevuyu sadece müşteri, işletme sahibi/yöneticisi, atanan personel veya SuperAdmin iptal edebilir
             var isCustomer = appointment.CustomerUserId == userId.Value;
-            var isBusinessStaff = _tenantService.BusinessId.HasValue && _tenantService.BusinessId.Value == appointment.BusinessId;
+            var isBusinessManager = _tenantService.IsBusinessManagerOrOwner &&
+                                    _tenantService.BusinessId.HasValue &&
+                                    _tenantService.BusinessId.Value == appointment.BusinessId;
+            var isAssignedStaff = appointment.StaffProfile?.BusinessMember != null &&
+                                  appointment.StaffProfile.BusinessMember.UserId == userId.Value &&
+                                  appointment.StaffProfile.BusinessMember.IsActive;
 
-            if (!isCustomer && !isBusinessStaff && !_tenantService.IsSuperAdmin)
+            if (!isCustomer && !isBusinessManager && !isAssignedStaff && !_tenantService.IsSuperAdmin)
             {
                 return Result.Fail("Bu randevuyu iptal etme yetkiniz bulunmamaktadır.", 403);
             }
 
+            // Müşteri iptal son süresi kuralı (No-Show cezasından kaçışı engellemek için)
+            var isCustomerOnly = isCustomer && !isBusinessManager && !isAssignedStaff && !_tenantService.IsSuperAdmin;
+            if (isCustomerOnly)
+            {
+                var nowUtc = DateTimeOffset.UtcNow;
+                if (nowUtc >= appointment.StartAt)
+                {
+                    return Result.Fail("Başlangıç saati geçmiş randevular iptal edilemez.", 400);
+                }
+
+                if (appointment.StartAt - nowUtc < TimeSpan.FromHours(2))
+                {
+                    return Result.Fail("Randevuya 2 saatten az süre kaldığı için iptal edemezsiniz. Lütfen salon ile iletişime geçiniz.", 400);
+                }
+            }
+
+            var cancelReason = string.IsNullOrWhiteSpace(request?.Reason)
+                ? "Belirtilmedi"
+                : request.Reason.Trim();
+
             var oldStatus = appointment.Status;
             appointment.Status = AppointmentStatus.Cancelled;
             appointment.CancelledAt = DateTimeOffset.UtcNow;
-            appointment.CancellationReason = request.Reason.Trim();
+            appointment.CancellationReason = cancelReason;
             appointment.CancelledByUserId = userId.Value;
 
             appointmentRepo.Update(appointment);
@@ -492,7 +576,7 @@ namespace BarberBooking.Business.Services
                 OldStatus = oldStatus,
                 NewStatus = AppointmentStatus.Cancelled,
                 ChangedByUserId = userId.Value,
-                Note = request.Reason.Trim()
+                Note = cancelReason
             };
 
             await _unitOfWork.Repository<AppointmentStatusHistory>().AddAsync(history, cancellationToken);
@@ -501,17 +585,14 @@ namespace BarberBooking.Business.Services
             await _cacheService.RemoveByPrefixAsync($"slots:{appointment.BranchId}:{appointment.StaffProfileId}", cancellationToken);
 
             var cancelDate = appointment.StartAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd.MM.yyyy HH:mm");
-            if (isCustomer)
+            if (isCustomerOnly)
             {
-                var staffProfile = await _unitOfWork.Repository<StaffProfile>().Query()
-                    .Include(sp => sp.BusinessMember)
-                    .FirstOrDefaultAsync(sp => sp.Id == appointment.StaffProfileId, cancellationToken);
                 await TryNotifyBusinessAndStaffAsync(
                     appointment.BusinessId,
-                    staffProfile?.BusinessMember.UserId,
+                    appointment.StaffProfile?.BusinessMember?.UserId,
                     NotificationType.AppointmentCancelled,
                     "Randevu Müşteri Tarafından İptal Edildi",
-                    $"{cancelDate} tarihli randevu müşteri tarafından iptal edildi. Neden: {request.Reason.Trim()}",
+                    $"{cancelDate} tarihli randevu müşteri tarafından iptal edildi. Neden: {cancelReason}",
                     appointment.Id,
                     cancellationToken);
             }
@@ -521,7 +602,7 @@ namespace BarberBooking.Business.Services
                     appointment.CustomerUserId,
                     NotificationType.AppointmentCancelled,
                     "Randevunuz İptal Edildi",
-                    $"{cancelDate} tarihli randevunuz salon tarafından iptal edildi. Neden: {request.Reason.Trim()}",
+                    $"{cancelDate} tarihli randevunuz salon tarafından iptal edildi. Neden: {cancelReason}",
                     appointment.Id,
                     cancellationToken);
             }
@@ -645,7 +726,7 @@ namespace BarberBooking.Business.Services
                             ? "Randevuya gelmedi (Otomatik No-Show cezası)."
                             : note.Trim(),
                         IsActive = true,
-                        ExpiresAt = now.AddDays(30)
+                        ExpiresAt = now.AddDays(90)
                     };
 
                     await _unitOfWork.Repository<CustomerPenalty>().AddAsync(autoPenalty, cancellationToken);
@@ -862,7 +943,8 @@ namespace BarberBooking.Business.Services
             }
 
             var isAssignedStaff = appointment.StaffProfile.BusinessMember.UserId == userId.Value && appointment.StaffProfile.BusinessMember.IsActive;
-            var isBusinessManager = _tenantService.BusinessId.HasValue && _tenantService.BusinessId.Value == appointment.BusinessId;
+            var isBusinessManager = _tenantService.IsSuperAdmin ||
+                (_tenantService.IsBusinessManagerOrOwner && _tenantService.BusinessId.HasValue && _tenantService.BusinessId.Value == appointment.BusinessId);
 
             if (!isAssignedStaff && !isBusinessManager)
             {

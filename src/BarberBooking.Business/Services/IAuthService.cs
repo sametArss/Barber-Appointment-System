@@ -10,5 +10,7 @@ namespace BarberBooking.Business.Services
         Task<IDataResult<AuthResponseDto>> LoginWithGoogleAsync(GoogleLoginRequestDto request, CancellationToken cancellationToken = default);
         Task<IDataResult<AuthResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto request, CancellationToken cancellationToken = default);
         Task<IResult> LogoutAsync(string? accessTokenJti, DateTimeOffset? accessTokenExpiresAt, string? refreshToken = null, CancellationToken cancellationToken = default);
+        Task<IResult> ForgotPasswordAsync(ForgotPasswordRequestDto request, CancellationToken cancellationToken = default);
+        Task<IResult> ResetPasswordAsync(ResetPasswordRequestDto request, CancellationToken cancellationToken = default);
     }
 }

@@ -11,9 +11,19 @@ namespace BarberBooking.DataAccess.Seed
 {
     public static class DatabaseSeeder
     {
-        public static async Task SeedAsync(BarberBookingDbContext context, bool seedDemoData = true)
+        public static async Task SeedAsync(
+            BarberBookingDbContext context,
+            bool seedDemoData = true,
+            bool autoMigrate = true,
+            string? initialAdminEmail = null,
+            string? initialAdminPasswordHash = null,
+            string? initialAdminFirstName = null,
+            string? initialAdminLastName = null)
         {
-            await context.Database.MigrateAsync();
+            if (autoMigrate)
+            {
+                await context.Database.MigrateAsync();
+            }
 
             // 1. Roller (tüm ortamlarda idempotent olarak garanti edilir)
             var roles = new[] { "SystemAdmin", "BusinessOwner", "BusinessManager", "Employee", "Customer" };
@@ -29,6 +39,32 @@ namespace BarberBooking.DataAccess.Seed
                 }
             }
             await context.SaveChangesAsync();
+
+            // Production ortamı için güvenli env-tabanlı ilk SystemAdmin bootstrap'ı
+            if (!string.IsNullOrWhiteSpace(initialAdminEmail) && !string.IsNullOrWhiteSpace(initialAdminPasswordHash))
+            {
+                var trimmedEmail = initialAdminEmail.Trim();
+                var normalizedEmail = trimmedEmail.ToUpperInvariant();
+                if (!await context.Users.AnyAsync(u => u.NormalizedEmail == normalizedEmail))
+                {
+                    var sysAdminRole = await context.Roles.FirstAsync(r => r.Name == "SystemAdmin");
+                    var adminUser = new User
+                    {
+                        Id = Guid.NewGuid(),
+                        FirstName = string.IsNullOrWhiteSpace(initialAdminFirstName) ? "Sistem" : initialAdminFirstName.Trim(),
+                        LastName = string.IsNullOrWhiteSpace(initialAdminLastName) ? "Yöneticisi" : initialAdminLastName.Trim(),
+                        Email = trimmedEmail,
+                        NormalizedEmail = normalizedEmail,
+                        PhoneNumber = "05000000000",
+                        PasswordHash = initialAdminPasswordHash,
+                        IsEmailVerified = true,
+                        IsActive = true
+                    };
+                    await context.Users.AddAsync(adminUser);
+                    await context.UserRoles.AddAsync(new UserRole { UserId = adminUser.Id, RoleId = sysAdminRole.Id });
+                    await context.SaveChangesAsync();
+                }
+            }
 
             // Production ortamında demo kullanıcı/işletme verisi (123456 şifreli) asla yüklenmez
             if (!seedDemoData)

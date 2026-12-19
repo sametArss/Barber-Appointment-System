@@ -1,4 +1,6 @@
+using BarberBooking.Business.Caching;
 using BarberBooking.DataAccess.Repositories;
+using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Common;
 using BarberBooking.Entities.Subscriptions;
@@ -12,15 +14,24 @@ namespace BarberBooking.Business.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentTenantService _tenantService;
+        private readonly ICacheService _cacheService;
 
-        public SubscriptionManager(IUnitOfWork unitOfWork, ICurrentTenantService tenantService)
+        public SubscriptionManager(IUnitOfWork unitOfWork, ICurrentTenantService tenantService, ICacheService cacheService)
         {
             _unitOfWork = unitOfWork;
             _tenantService = tenantService;
+            _cacheService = cacheService;
         }
 
         public async Task<IDataResult<IReadOnlyList<SubscriptionPlanDto>>> GetActivePlansAsync(CancellationToken cancellationToken = default)
         {
+            const string cacheKey = "subscription-plans:active";
+            var cached = await _cacheService.GetAsync<List<SubscriptionPlanDto>>(cacheKey, cancellationToken);
+            if (cached != null)
+            {
+                return DataResult<IReadOnlyList<SubscriptionPlanDto>>.Ok(cached);
+            }
+
             var plans = await _unitOfWork.Repository<SubscriptionPlan>().GetAsync(p => p.IsActive, cancellationToken);
             var response = plans.Select(p => new SubscriptionPlanDto
             {
@@ -36,6 +47,8 @@ namespace BarberBooking.Business.Services
                 HasAdvancedReporting = p.HasAdvancedReporting,
                 IsActive = p.IsActive
             }).ToList();
+
+            await _cacheService.SetAsync(cacheKey, response, TimeSpan.FromMinutes(30), cancellationToken);
 
             return DataResult<IReadOnlyList<SubscriptionPlanDto>>.Ok(response);
         }
@@ -149,7 +162,9 @@ namespace BarberBooking.Business.Services
             }
 
             var sub = await _unitOfWork.Repository<BusinessSubscription>().Query()
-                .FirstOrDefaultAsync(s => s.BusinessId == businessId.Value && s.Status == SubscriptionStatus.Active, cancellationToken);
+                .FirstOrDefaultAsync(s => s.BusinessId == businessId.Value &&
+                                          (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial),
+                                     cancellationToken);
 
             if (sub == null)
             {
@@ -158,7 +173,7 @@ namespace BarberBooking.Business.Services
 
             sub.AutoRenew = false;
             sub.CancelledAt = DateTimeOffset.UtcNow;
-            sub.CancellationReason = reason.Trim();
+            sub.CancellationReason = string.IsNullOrWhiteSpace(reason) ? "Kullanıcı tarafından iptal edildi." : reason.Trim();
             sub.Status = SubscriptionStatus.Cancelled;
 
             _unitOfWork.Repository<BusinessSubscription>().Update(sub);
@@ -216,6 +231,63 @@ namespace BarberBooking.Business.Services
             if (currentStaffInBranch >= sub.Plan.MaxStaffPerBranch)
             {
                 return Result.Fail($"Bu şube için maksimum çalışan limitine ({sub.Plan.MaxStaffPerBranch}) ulaştınız. Lütfen paketinizi yükseltiniz.", 403);
+            }
+
+            return Result.Ok();
+        }
+
+        public async Task<IResult> CheckMonthlyAppointmentLimitAsync(Guid businessId, CancellationToken cancellationToken = default)
+        {
+            var now = DateTimeOffset.UtcNow;
+            var sub = await _unitOfWork.Repository<BusinessSubscription>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Include(s => s.Plan)
+                .Where(s => s.BusinessId == businessId &&
+                            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) &&
+                            s.EndDate > now)
+                .OrderByDescending(s => s.EndDate)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            // Aktif abonelik yoksa veya sınırsız (<= 0) ise engelleme
+            if (sub == null || sub.Plan.MaxMonthlyAppointments <= 0)
+            {
+                return Result.Ok();
+            }
+
+            var monthStartUtc = new DateTimeOffset(now.Year, now.Month, 1, 0, 0, 0, TimeSpan.Zero);
+            var monthEndUtc = monthStartUtc.AddMonths(1);
+
+            var currentMonthCount = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .CountAsync(a => a.BusinessId == businessId &&
+                                 a.CreatedAt >= monthStartUtc &&
+                                 a.CreatedAt < monthEndUtc &&
+                                 a.Status != AppointmentStatus.Cancelled,
+                            cancellationToken);
+
+            if (currentMonthCount >= sub.Plan.MaxMonthlyAppointments)
+            {
+                return Result.Fail("Bu işletme aylık randevu limitine ulaşmıştır. Lütfen daha sonra tekrar deneyiniz.", 403);
+            }
+
+            return Result.Ok();
+        }
+
+        public async Task<IResult> CheckAdvancedReportingAccessAsync(Guid businessId, CancellationToken cancellationToken = default)
+        {
+            var now = DateTimeOffset.UtcNow;
+            var sub = await _unitOfWork.Repository<BusinessSubscription>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Include(s => s.Plan)
+                .Where(s => s.BusinessId == businessId &&
+                            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) &&
+                            s.EndDate > now)
+                .OrderByDescending(s => s.EndDate)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (sub == null || !sub.Plan.HasAdvancedReporting)
+            {
+                return Result.Fail("Gelişmiş raporlama özelliği yalnızca Pro abonelik planında kullanılabilir.", 403);
             }
 
             return Result.Ok();

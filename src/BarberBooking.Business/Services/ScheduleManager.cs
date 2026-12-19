@@ -229,7 +229,8 @@ namespace BarberBooking.Business.Services
             }
 
             var isSelf = staff.BusinessMember.UserId == userId.Value && staff.BusinessMember.IsActive;
-            var isBusinessManager = businessId.HasValue && staff.BusinessMember.BusinessId == businessId.Value;
+            var isBusinessManager = _tenantService.IsSuperAdmin ||
+                (_tenantService.IsBusinessManagerOrOwner && businessId.HasValue && staff.BusinessMember.BusinessId == businessId.Value);
 
             if (!isSelf && !isBusinessManager)
             {

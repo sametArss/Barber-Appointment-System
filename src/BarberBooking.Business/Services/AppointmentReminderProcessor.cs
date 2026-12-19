@@ -2,6 +2,7 @@ using BarberBooking.DataAccess.Context;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Notifications;
+using BarberBooking.Entities.Subscriptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -68,7 +69,7 @@ namespace BarberBooking.Business.Services
 
             if (upcomingAppointments.Count > 0)
             {
-                var notificationRepo = _unitOfWork.Repository<Notification>();
+                var remindersToSend = new List<(Guid UserId, string Title, string Message, Guid AppointmentId)>();
 
                 foreach (var appt in upcomingAppointments)
                 {
@@ -79,7 +80,7 @@ namespace BarberBooking.Business.Services
                             ? "yaklaşık 1 saat"
                             : $"{remainingMinutes} dakika";
 
-                    var timeStr = appt.StartAt.ToOffset(TimeSpan.FromHours(3)).ToString("HH:mm");
+                    var timeStr = FormatLocalTime(appt.StartAt, appt.Branch?.TimeZoneId, "HH:mm");
                     var staffName = appt.StaffProfile?.BusinessMember?.User != null
                         ? $"{appt.StaffProfile.BusinessMember.User.FirstName} {appt.StaffProfile.BusinessMember.User.LastName}".Trim()
                         : "personeliniz";
@@ -94,23 +95,31 @@ namespace BarberBooking.Business.Services
 
                     appt.ReminderSentAt = now;
                     appointmentRepo.Update(appt);
-
-                    await notificationRepo.AddAsync(new Notification
-                    {
-                        Id = Guid.NewGuid(),
-                        UserId = appt.CustomerUserId,
-                        Type = NotificationType.AppointmentReminder,
-                        Title = title,
-                        Message = message,
-                        RelatedEntityId = appt.Id,
-                        IsRead = false
-                    }, cancellationToken);
-
+                    remindersToSend.Add((appt.CustomerUserId, title, message, appt.Id));
                     remindersSent++;
                 }
 
-                // Tek SaveChangesAsync ile tüm ReminderSentAt + Notification kayıtları toplu yazılır
+                // ReminderSentAt işaretlemelerini tek SaveChangesAsync ile yaz
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+                // Bildirimleri INotificationService üzerinden gönder (DB + gerçek Email/SMS sağlayıcısı)
+                foreach (var r in remindersToSend)
+                {
+                    try
+                    {
+                        await _notificationService.SendNotificationAsync(
+                            r.UserId,
+                            NotificationType.AppointmentReminder,
+                            r.Title,
+                            r.Message,
+                            r.AppointmentId,
+                            cancellationToken);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Randevu hatırlatma bildirimi gönderilemedi. AppointmentId={AppointmentId}", r.AppointmentId);
+                    }
+                }
             }
 
             // 2) Saat değişikliği teklifi süresi dolmuş (StartAt geçmiş) randevuları arka planda otomatik iptal et
@@ -161,7 +170,7 @@ namespace BarberBooking.Business.Services
 
                 foreach (var appt in expiredReschedules)
                 {
-                    var dateStr = appt.StartAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd.MM.yyyy HH:mm");
+                    var dateStr = FormatLocalTime(appt.StartAt, appt.Branch?.TimeZoneId, "dd.MM.yyyy HH:mm");
                     var branchName = appt.Branch?.Name ?? "Salon";
                     try
                     {
@@ -195,8 +204,61 @@ namespace BarberBooking.Business.Services
                 }
             }
 
+            // 3) Başlangıç saati geçmiş ama hâlâ Pending (onaylanmamış) kalan randevuları otomatik iptal et
+            var expiredPending = await appointmentRepo.Query()
+                .IgnoreQueryFilters()
+                .Where(a => a.Status == AppointmentStatus.Pending && a.StartAt <= now)
+                .OrderBy(a => a.StartAt)
+                .Take(200)
+                .ToListAsync(cancellationToken);
+
+            if (expiredPending.Count > 0)
+            {
+                var historyRepo = _unitOfWork.Repository<AppointmentStatusHistory>();
+                foreach (var appt in expiredPending)
+                {
+                    appt.Status = AppointmentStatus.Cancelled;
+                    appt.CancelledAt = now;
+                    appt.CancellationReason = "Randevu saati geçtiği için onaylanmayan talep otomatik iptal edildi.";
+                    appointmentRepo.Update(appt);
+
+                    await historyRepo.AddAsync(new AppointmentStatusHistory
+                    {
+                        Id = Guid.NewGuid(),
+                        AppointmentId = appt.Id,
+                        OldStatus = AppointmentStatus.Pending,
+                        NewStatus = AppointmentStatus.Cancelled,
+                        ChangedByUserId = appt.CustomerUserId,
+                        Note = appt.CancellationReason
+                    }, cancellationToken);
+                }
+
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+
+            // 4) Süresi dolmuş abonelikleri otomatik Expired durumuna geçir
+            await _unitOfWork.Repository<BusinessSubscription>().Query()
+                .IgnoreQueryFilters()
+                .Where(s => (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trial) && s.EndDate <= now)
+                .ExecuteUpdateAsync(
+                    setters => setters.SetProperty(s => s.Status, SubscriptionStatus.Expired),
+                    cancellationToken);
+
             await lockTx.CommitAsync(cancellationToken);
             return (remindersSent, expiredCount);
+        }
+
+        private static string FormatLocalTime(DateTimeOffset utc, string? timeZoneId, string format)
+        {
+            try
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId ?? "Europe/Istanbul");
+                return TimeZoneInfo.ConvertTime(utc, tz).ToString(format);
+            }
+            catch
+            {
+                return utc.ToOffset(TimeSpan.FromHours(3)).ToString(format);
+            }
         }
 
         public async Task<int> CleanupOldNotificationsAsync(int retentionDays = 30, CancellationToken cancellationToken = default)

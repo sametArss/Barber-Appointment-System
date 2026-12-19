@@ -57,13 +57,43 @@ namespace BarberBooking.Business.Services
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
             try
             {
-                var user = await userRepo.FirstOrDefaultAsync(u => u.NormalizedEmail == emailNormalized, cancellationToken);
+                var user = await userRepo.Query()
+                    .Include(u => u.UserRoles)
+                        .ThenInclude(ur => ur.Role)
+                    .FirstOrDefaultAsync(u => u.NormalizedEmail == emailNormalized, cancellationToken);
                 if (user == null)
                 {
                     await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                     return DataResult<StaffResponseDto>.Fail(
                         "Bu e-posta ile kayıtlı bir kullanıcı bulunamadı. Personelin önce sisteme üye olması gerekmektedir.",
                         404);
+                }
+
+                if (!user.IsActive)
+                {
+                    await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+                    return DataResult<StaffResponseDto>.Fail("Pasif durumdaki bir kullanıcı personel olarak eklenemez.", 400);
+                }
+
+                var targetRoles = user.UserRoles.Select(ur => ur.Role.Name).ToList();
+                if (targetRoles.Any(r => r.Equals("SystemAdmin", StringComparison.OrdinalIgnoreCase) || r.Equals("SuperAdmin", StringComparison.OrdinalIgnoreCase)))
+                {
+                    await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+                    return DataResult<StaffResponseDto>.Fail("Sistem yöneticisi hesapları personel olarak eklenemez.", 403);
+                }
+
+                var hasOtherBusinessManagement = await _unitOfWork.Repository<BusinessMember>().QueryAsNoTracking()
+                    .IgnoreQueryFilters()
+                    .AnyAsync(m => m.UserId == user.Id &&
+                                   m.BusinessId != businessId.Value &&
+                                   m.IsActive &&
+                                   (m.Role == BusinessRole.Owner || m.Role == BusinessRole.Manager),
+                              cancellationToken);
+
+                if (hasOtherBusinessManagement)
+                {
+                    await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+                    return DataResult<StaffResponseDto>.Fail("Başka bir işletmenin sahibi veya yöneticisi olan hesaplar doğrudan personel olarak eklenemez.", 403);
                 }
 
                 var accountAlreadyExisted = true;

@@ -11,5 +11,7 @@ namespace BarberBooking.Business.Services
         Task<IResult> CancelSubscriptionAsync(string reason, CancellationToken cancellationToken = default);
         Task<IResult> CheckBranchLimitAsync(Guid businessId, CancellationToken cancellationToken = default);
         Task<IResult> CheckStaffLimitAsync(Guid businessId, Guid branchId, CancellationToken cancellationToken = default);
+        Task<IResult> CheckMonthlyAppointmentLimitAsync(Guid businessId, CancellationToken cancellationToken = default);
+        Task<IResult> CheckAdvancedReportingAccessAsync(Guid businessId, CancellationToken cancellationToken = default);
     }
 }

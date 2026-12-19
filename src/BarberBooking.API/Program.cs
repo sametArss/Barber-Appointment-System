@@ -4,6 +4,7 @@ using BarberBooking.API.Logging;
 using BarberBooking.API.Middlewares;
 using BarberBooking.Business;
 using BarberBooking.Business.Caching;
+using BarberBooking.Business.Security;
 using BarberBooking.DataAccess;
 using BarberBooking.DataAccess.Context;
 using BarberBooking.DataAccess.Seed;
@@ -216,7 +217,25 @@ app.UseForwardedHeaders();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<BarberBookingDbContext>();
-    await DatabaseSeeder.SeedAsync(dbContext, seedDemoData: app.Environment.IsDevelopment());
+    var autoMigrate = builder.Configuration.GetValue<bool?>("Database:AutoMigrate") ?? app.Environment.IsDevelopment();
+
+    string? initialAdminEmail = builder.Configuration["InitialAdmin:Email"];
+    string? initialAdminPassword = builder.Configuration["InitialAdmin:Password"];
+    string? initialAdminPasswordHash = null;
+    if (!string.IsNullOrWhiteSpace(initialAdminEmail) && !string.IsNullOrWhiteSpace(initialAdminPassword))
+    {
+        var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
+        initialAdminPasswordHash = passwordHasher.HashPassword(initialAdminPassword);
+    }
+
+    await DatabaseSeeder.SeedAsync(
+        dbContext,
+        seedDemoData: app.Environment.IsDevelopment(),
+        autoMigrate: autoMigrate,
+        initialAdminEmail: initialAdminEmail,
+        initialAdminPasswordHash: initialAdminPasswordHash,
+        initialAdminFirstName: builder.Configuration["InitialAdmin:FirstName"],
+        initialAdminLastName: builder.Configuration["InitialAdmin:LastName"]);
 }
 
 if (app.Environment.IsDevelopment())
@@ -267,7 +286,7 @@ app.UseSerilogRequestLogging(options =>
     options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
     {
         var email = httpContext.User?.FindFirstValue(ClaimTypes.Email);
-        var tenantId = httpContext.User?.FindFirstValue("BusinessId");
+        var tenantId = httpContext.User?.FindFirstValue("business_id");
         if (!string.IsNullOrEmpty(email)) diagnosticContext.Set("UserEmail", email);
         if (!string.IsNullOrEmpty(tenantId)) diagnosticContext.Set("TenantId", tenantId);
         diagnosticContext.Set("TraceId", httpContext.TraceIdentifier);

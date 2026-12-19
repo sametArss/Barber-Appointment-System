@@ -35,5 +35,9 @@ namespace BarberBooking.Business.Security
         public bool IsSuperAdmin =>
             (_httpContextAccessor.HttpContext?.User?.IsInRole("SystemAdmin") ?? false) ||
             (_httpContextAccessor.HttpContext?.User?.IsInRole("SuperAdmin") ?? false);
+
+        public bool IsBusinessManagerOrOwner =>
+            (_httpContextAccessor.HttpContext?.User?.IsInRole("BusinessOwner") ?? false) ||
+            (_httpContextAccessor.HttpContext?.User?.IsInRole("BusinessManager") ?? false);
     }
 }

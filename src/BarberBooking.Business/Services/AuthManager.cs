@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using BarberBooking.Business.Caching;
+using BarberBooking.Business.Notifications;
 using BarberBooking.Business.Security;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Businesses;
@@ -10,6 +11,7 @@ using BarberBooking.Shared.DTOs.Auth;
 using BarberBooking.Shared.Results;
 using Google.Apis.Auth;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace BarberBooking.Business.Services
@@ -21,19 +23,25 @@ namespace BarberBooking.Business.Services
         private readonly ITokenService _tokenService;
         private readonly GoogleAuthSettings _googleAuthSettings;
         private readonly ICacheService _cacheService;
+        private readonly IEmailSender _emailSender;
+        private readonly ILogger<AuthManager> _logger;
 
         public AuthManager(
             IUnitOfWork unitOfWork,
             IPasswordHasher passwordHasher,
             ITokenService tokenService,
             IOptions<GoogleAuthSettings> googleAuthOptions,
-            ICacheService cacheService)
+            ICacheService cacheService,
+            IEmailSender emailSender,
+            ILogger<AuthManager> logger)
         {
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
             _googleAuthSettings = googleAuthOptions.Value;
             _cacheService = cacheService;
+            _emailSender = emailSender;
+            _logger = logger;
         }
 
         public async Task<IDataResult<AuthResponseDto>> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default)
@@ -146,9 +154,12 @@ namespace BarberBooking.Business.Services
 
             var roles = user.UserRoles.Select(ur => ur.Role.Name).ToList();
 
-            // İşletme üyeliği kontrolü
-            var memberRepo = _unitOfWork.Repository<BusinessMember>();
-            var member = await memberRepo.FirstOrDefaultAsync(m => m.UserId == user.Id, cancellationToken);
+            // İşletme üyeliği kontrolü (Aktif ve en yüksek yetkili rol öncelikli)
+            var member = await _unitOfWork.Repository<BusinessMember>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => m.UserId == user.Id && m.IsActive)
+                .OrderBy(m => m.Role)
+                .FirstOrDefaultAsync(cancellationToken);
             Guid? businessId = member?.BusinessId;
 
             var tokenResponse = _tokenService.CreateToken(user, roles, businessId);
@@ -303,8 +314,11 @@ namespace BarberBooking.Business.Services
                 roles = new List<string> { customerRole.Name };
             }
 
-            var member = await _unitOfWork.Repository<BusinessMember>()
-                .FirstOrDefaultAsync(m => m.UserId == user.Id, cancellationToken);
+            var member = await _unitOfWork.Repository<BusinessMember>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => m.UserId == user.Id && m.IsActive)
+                .OrderBy(m => m.Role)
+                .FirstOrDefaultAsync(cancellationToken);
             Guid? businessId = member?.BusinessId;
 
             var tokenResponse = _tokenService.CreateToken(user, roles, businessId);
@@ -327,16 +341,36 @@ namespace BarberBooking.Business.Services
 
         public async Task<IDataResult<AuthResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto request, CancellationToken cancellationToken = default)
         {
-            var incomingTokenHash = HashToken(request.RefreshToken);
+            if (request == null || string.IsNullOrWhiteSpace(request.RefreshToken))
+            {
+                return DataResult<AuthResponseDto>.Fail("Refresh token zorunludur.", 400);
+            }
+
+            var incomingTokenHash = HashToken(request.RefreshToken.Trim());
 
             var refreshTokenRepo = _unitOfWork.Repository<RefreshToken>();
             var storedToken = await refreshTokenRepo.FirstOrDefaultAsync(
                 rt => rt.TokenHash == incomingTokenHash,
                 cancellationToken);
 
-            if (storedToken == null || storedToken.ExpiresAt <= DateTime.UtcNow || storedToken.RevokedAt != null)
+            if (storedToken == null || storedToken.ExpiresAt <= DateTime.UtcNow)
             {
                 return DataResult<AuthResponseDto>.Fail("Geçersiz veya süresi dolmuş refresh token.", 401);
+            }
+
+            // Güvenlik: İptal edilmiş bir refresh token tekrar kullanılırsa (token hırsızlığı şüphesi)
+            // kullanıcının tüm aktif oturumlarını anında iptal et (Refresh Token Reuse Detection)
+            if (storedToken.RevokedAt != null)
+            {
+                var nowUtc = DateTime.UtcNow;
+                await refreshTokenRepo.Query()
+                    .Where(rt => rt.UserId == storedToken.UserId && rt.RevokedAt == null)
+                    .ExecuteUpdateAsync(
+                        setters => setters.SetProperty(rt => rt.RevokedAt, nowUtc),
+                        cancellationToken);
+
+                _logger.LogWarning("Refresh token reuse detected for UserId {UserId}. All active refresh tokens revoked.", storedToken.UserId);
+                return DataResult<AuthResponseDto>.Fail("Güvenlik ihlali tespit edildi: İptal edilmiş oturum belirteci tekrar kullanıldı. Tüm oturumlarınız sonlandırıldı.", 401);
             }
 
             var userRepo = _unitOfWork.Repository<User>();
@@ -356,8 +390,11 @@ namespace BarberBooking.Business.Services
 
             var roles = user.UserRoles.Select(ur => ur.Role.Name).ToList();
 
-            var memberRepo = _unitOfWork.Repository<BusinessMember>();
-            var member = await memberRepo.FirstOrDefaultAsync(m => m.UserId == user.Id, cancellationToken);
+            var member = await _unitOfWork.Repository<BusinessMember>().QueryAsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(m => m.UserId == user.Id && m.IsActive)
+                .OrderBy(m => m.Role)
+                .FirstOrDefaultAsync(cancellationToken);
             Guid? businessId = member?.BusinessId;
 
             var tokenResponse = _tokenService.CreateToken(user, roles, businessId);
@@ -412,6 +449,125 @@ namespace BarberBooking.Business.Services
             }
 
             return Result.Ok("Oturum başarıyla sonlandırıldı.");
+        }
+
+        public async Task<IResult> ForgotPasswordAsync(ForgotPasswordRequestDto request, CancellationToken cancellationToken = default)
+        {
+            const string genericMessage = "Eğer bu e-posta adresi sistemde kayıtlıysa, şifre sıfırlama kodu gönderildi.";
+
+            if (request == null || string.IsNullOrWhiteSpace(request.Email))
+            {
+                return Result.Fail("E-posta adresi zorunludur.", 400);
+            }
+
+            var emailNormalized = request.Email.Trim().ToUpperInvariant();
+            var user = await _unitOfWork.Repository<User>().FirstOrDefaultAsync(
+                u => u.NormalizedEmail == emailNormalized && u.IsActive,
+                cancellationToken);
+
+            if (user == null)
+            {
+                // User enumeration koruması: kullanıcı yoksa da aynı başarılı yanıtı dön
+                return Result.Ok(genericMessage);
+            }
+
+            var resetCode = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
+            var codeHash = HashToken($"{emailNormalized}:{resetCode}");
+
+            await _cacheService.SetAsync($"pwd-reset:{emailNormalized}", codeHash, TimeSpan.FromMinutes(15), cancellationToken);
+            await _cacheService.RemoveAsync($"pwd-reset-attempts:{emailNormalized}", cancellationToken);
+
+            try
+            {
+                await _emailSender.SendEmailAsync(
+                    user.Email,
+                    "BarberBooking Şifre Sıfırlama Kodu",
+                    $"Şifre sıfırlama kodunuz: {resetCode}. Bu kod 15 dakika süreyle geçerlidir.",
+                    cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Password reset email could not be sent for UserId {UserId}.", user.Id);
+            }
+
+            _logger.LogInformation("Password reset code generated for UserId {UserId}.", user.Id);
+            return Result.Ok(genericMessage);
+        }
+
+        public async Task<IResult> ResetPasswordAsync(ResetPasswordRequestDto request, CancellationToken cancellationToken = default)
+        {
+            if (request == null ||
+                string.IsNullOrWhiteSpace(request.Email) ||
+                string.IsNullOrWhiteSpace(request.ResetCode) ||
+                string.IsNullOrWhiteSpace(request.NewPassword))
+            {
+                return Result.Fail("E-posta, sıfırlama kodu ve yeni şifre zorunludur.", 400);
+            }
+
+            if (request.NewPassword.Length < 8 ||
+                !request.NewPassword.Any(char.IsUpper) ||
+                !request.NewPassword.Any(char.IsLower) ||
+                !request.NewPassword.Any(char.IsDigit))
+            {
+                return Result.Fail("Yeni şifre en az 8 karakter olmalı ve en az bir büyük harf, bir küçük harf ve bir rakam içermelidir.", 400);
+            }
+
+            var emailNormalized = request.Email.Trim().ToUpperInvariant();
+            var resetKey = $"pwd-reset:{emailNormalized}";
+            var attemptsKey = $"pwd-reset-attempts:{emailNormalized}";
+
+            var attempts = await _cacheService.GetAsync<int>(attemptsKey, cancellationToken);
+            if (attempts >= 5)
+            {
+                await _cacheService.RemoveAsync(resetKey, cancellationToken);
+                return Result.Fail("Çok fazla hatalı kod denemesi. Lütfen yeni bir sıfırlama kodu talep ediniz.", 429);
+            }
+
+            var storedHash = await _cacheService.GetAsync<string>(resetKey, cancellationToken);
+            if (string.IsNullOrWhiteSpace(storedHash))
+            {
+                return Result.Fail("Sıfırlama kodu geçersiz veya süresi dolmuş.", 400);
+            }
+
+            var incomingHash = HashToken($"{emailNormalized}:{request.ResetCode.Trim()}");
+            var storedBytes = Encoding.UTF8.GetBytes(storedHash);
+            var incomingBytes = Encoding.UTF8.GetBytes(incomingHash);
+
+            if (storedBytes.Length != incomingBytes.Length ||
+                !CryptographicOperations.FixedTimeEquals(storedBytes, incomingBytes))
+            {
+                await _cacheService.SetAsync(attemptsKey, attempts + 1, TimeSpan.FromMinutes(15), cancellationToken);
+                return Result.Fail("Sıfırlama kodu geçersiz veya süresi dolmuş.", 400);
+            }
+
+            var userRepo = _unitOfWork.Repository<User>();
+            var user = await userRepo.FirstOrDefaultAsync(
+                u => u.NormalizedEmail == emailNormalized && u.IsActive,
+                cancellationToken);
+
+            if (user == null)
+            {
+                return Result.Fail("Kullanıcı bulunamadı.", 404);
+            }
+
+            user.PasswordHash = _passwordHasher.HashPassword(request.NewPassword);
+            user.FailedLoginAttempts = 0;
+            user.LockoutEnd = null;
+            userRepo.Update(user);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            // Tek kullanımlık sıfırlama kodunu sil ve tüm aktif oturumları sonlandır
+            await _cacheService.RemoveAsync(resetKey, cancellationToken);
+            await _cacheService.RemoveAsync(attemptsKey, cancellationToken);
+
+            var nowUtc = DateTime.UtcNow;
+            await _unitOfWork.Repository<RefreshToken>().Query()
+                .Where(rt => rt.UserId == user.Id && rt.RevokedAt == null)
+                .ExecuteUpdateAsync(
+                    setters => setters.SetProperty(rt => rt.RevokedAt, nowUtc),
+                    cancellationToken);
+
+            return Result.Ok("Şifreniz başarıyla sıfırlandı. Yeni şifrenizle giriş yapabilirsiniz.");
         }
 
         private static string HashToken(string token)

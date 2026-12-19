@@ -115,9 +115,13 @@ namespace BarberBooking.Business.Services
                 return Result.Fail("Oturum açmanız gerekmektedir.", 401);
             }
 
-            if (string.IsNullOrWhiteSpace(request.NewPassword) || request.NewPassword.Length < 6)
+            if (string.IsNullOrWhiteSpace(request?.NewPassword) ||
+                request.NewPassword.Length < 8 ||
+                !request.NewPassword.Any(char.IsUpper) ||
+                !request.NewPassword.Any(char.IsLower) ||
+                !request.NewPassword.Any(char.IsDigit))
             {
-                return Result.Fail("Yeni şifre en az 6 karakter olmalıdır.", 400);
+                return Result.Fail("Yeni şifre en az 8 karakter olmalı ve en az bir büyük harf, bir küçük harf ve bir rakam içermelidir.", 400);
             }
 
             var userRepo = _unitOfWork.Repository<User>();

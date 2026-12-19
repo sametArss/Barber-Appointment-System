@@ -1,6 +1,8 @@
 using BarberBooking.DataAccess.Repositories;
+using BarberBooking.Entities.Appointments;
 using BarberBooking.Entities.Common;
 using BarberBooking.Entities.Customers;
+using BarberBooking.Entities.Identity;
 using BarberBooking.Entities.Notifications;
 using BarberBooking.Shared.DTOs.Customers;
 using BarberBooking.Shared.Results;
@@ -40,8 +42,28 @@ namespace BarberBooking.Business.Services
                 return Result.Fail("Geçersiz ceza nedeni.", 400);
             }
 
+            var customerExists = await _unitOfWork.Repository<User>().AnyAsync(u => u.Id == request.CustomerUserId, cancellationToken);
+            if (!customerExists)
+            {
+                return Result.Fail("Müşteri bulunamadı.", 404);
+            }
+
             if (request.AppointmentId.HasValue)
             {
+                var appointment = await _unitOfWork.Repository<Appointment>().QueryAsNoTracking()
+                    .IgnoreQueryFilters()
+                    .FirstOrDefaultAsync(a => a.Id == request.AppointmentId.Value, cancellationToken);
+
+                if (appointment == null)
+                {
+                    return Result.Fail("Belirtilen randevu bulunamadı.", 404);
+                }
+
+                if (appointment.BusinessId != businessId.Value || appointment.CustomerUserId != request.CustomerUserId)
+                {
+                    return Result.Fail("Bu randevu işletmenize veya belirtilen müşteriye ait değil.", 403);
+                }
+
                 var alreadyExists = await _unitOfWork.Repository<CustomerPenalty>().Query()
                     .IgnoreQueryFilters()
                     .AnyAsync(p => p.AppointmentId == request.AppointmentId.Value && p.IsActive, cancellationToken);

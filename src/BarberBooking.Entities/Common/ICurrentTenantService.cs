@@ -5,5 +5,6 @@ namespace BarberBooking.Entities.Common
         Guid? BusinessId { get; }
         Guid? UserId { get; }
         bool IsSuperAdmin { get; }
+        bool IsBusinessManagerOrOwner { get; }
     }
 }

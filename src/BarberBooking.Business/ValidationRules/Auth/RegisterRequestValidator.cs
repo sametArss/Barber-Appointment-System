@@ -1,4 +1,4 @@
-﻿using BarberBooking.Shared.DTOs.Auth;
+using BarberBooking.Shared.DTOs.Auth;
 using FluentValidation;
 
 namespace BarberBooking.Business.ValidationRules.Auth
@@ -26,7 +26,7 @@ namespace BarberBooking.Business.ValidationRules.Auth
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("Şifre alanı zorunludur.")
-                .MinimumLength(6).WithMessage("Şifre en az 6 karakter olmalıdır.")
+                .MinimumLength(8).WithMessage("Şifre en az 8 karakter olmalıdır.")
                 .Matches(@"[A-Z]").WithMessage("Şifre en az bir büyük harf içermelidir.")
                 .Matches(@"[a-z]").WithMessage("Şifre en az bir küçük harf içermelidir.")
                 .Matches(@"[0-9]").WithMessage("Şifre en az bir rakam içermelidir.");

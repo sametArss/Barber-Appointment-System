@@ -17,19 +17,19 @@
 ## 2. 🔴 P0 — Kritik (Canlıya Çıkış Bloklayıcıları)
 
 ### Güvenlik & Yetkilendirme
-- [ ] **İşletme içi yetki yükseltme (IDOR) düzeltmesi:**
-  - `src/BarberBooking.Business/Services/ScheduleManager.cs:232` (`AuthorizeStaffScheduleAccessAsync`): `business_id` yanında `BusinessOwner` / `BusinessManager` rol kontrolü ekle; `Employee` sadece kendi takvimini yönetebilsin.
-  - `src/BarberBooking.Business/Services/AppointmentManager.cs:446` (`CancelAppointmentAsync`) ve `:834` (`ProposeRescheduleAsync`): `Employee` sadece kendine atanmış randevulara işlem yapabilsin.
-- [ ] **Onaysız personel ekleme açığı:**
-  - `src/BarberBooking.Business/Services/StaffManager.cs:60-104` (`CreateStaffAsync`): Mevcut kullanıcıları (özellikle `SystemAdmin` veya başka işletme sahiplerini) onaysız `Employee` yapmayı engelle; davet (invitation) akışına geçir.
+- [x] **İşletme içi yetki yükseltme (IDOR) düzeltmesi:**
+  - `src/BarberBooking.Business/Services/ScheduleManager.cs:232` (`AuthorizeStaffScheduleAccessAsync`): `IsBusinessManagerOrOwner` rol kontrolü eklendi; `Employee` artık yalnızca kendi takvimini yönetebiliyor.
+  - `src/BarberBooking.Business/Services/AppointmentManager.cs` (`CancelAppointmentAsync` ve `ProposeRescheduleAsync`): `Employee` artık yalnızca kendine atanmış randevulara işlem yapabiliyor.
+- [~] **Onaysız personel ekleme açığı (Kısmi — Kritik engel kapatıldı):**
+  - `src/BarberBooking.Business/Services/StaffManager.cs`: Pasif kullanıcı, `SystemAdmin`/`SuperAdmin` ve başka işletme `Owner`/`Manager` hesaplarının doğrudan personel olarak eklenmesi `403` ile engellendi; deterministik `business_id` önceliği eklendi. *(İleride tam davet/onay akışı eklenebilir.)*
 - [ ] **Hardcoded secret temizliği:**
   - `src/BarberBooking.API/appsettings.json:3, 6` ve `docker-compose.yml:9, 32-34` içindeki DB şifrelerini ve `JwtSettings:SecretKey` değerini environment variable / secret manager'a taşı.
   - `appsettings.json:18` `AllowedHosts` değerini production domain ile sınırla.
-- [ ] **Token güvenliği ve Logout:**
-  - `POST /api/auth/logout` endpoint'i + Redis JWT blacklist + refresh token iptali *(Redis entegrasyonu kapsamında yapılacak)*.
-  - Frontend'de `localStorage` yerine `HttpOnly; Secure; SameSite` cookie değerlendirmesi veya XSS sertleştirmesi (`frontend/src/store/useAuthStore.ts:81-90`).
-  - Frontend logout aksiyonlarını backend `/api/auth/logout` endpoint'ine bağla.
-  - Refresh token reuse detection (iptal edilmiş refresh token tekrar gönderilirse kullanıcının tüm oturumlarını iptal et).
+- [~] **Token güvenliği ve Logout (Backend tamamlandı, Frontend Adım 2'de bağlanacak):**
+  - [x] `POST /api/auth/logout` endpoint'i + Redis JWT blacklist + refresh token iptali tamamlandı.
+  - [x] Refresh token reuse detection (iptal edilmiş refresh token tekrar gönderilirse kullanıcının tüm oturumlarını iptal et) tamamlandı.
+  - [ ] Frontend'de `localStorage` yerine `HttpOnly; Secure; SameSite` cookie değerlendirmesi veya XSS sertleştirmesi (`frontend/src/store/useAuthStore.ts:81-90`).
+  - [ ] Frontend logout aksiyonlarını backend `/api/auth/logout` endpoint'ine bağla.
 
 ### Gelir & İş Modeli
 - [ ] **Ödeme Altyapısı (iyzico / PayTR / Stripe):**
@@ -56,14 +56,14 @@
 ## 3. 🟠 P1 — Yüksek Öncelikli Eksikler
 
 ### Auth & Hesap Yönetimi
-- [ ] **Şifremi Unuttum / Şifre Sıfırlama** (Backend + Frontend).
+- [~] **Şifremi Unuttum / Şifre Sıfırlama:** Backend (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`, Redis 15 dk TTL + 5 deneme limiti + constant-time kontrol) tamamlandı; Frontend ekranları Adım 2'de bağlanacak.
 - [ ] **E-posta / Telefon (OTP) Doğrulama** (`User.IsEmailVerified` akışının tamamlanması).
-- [ ] **Şifre Değiştirme & Hesap Silme** (Frontend `CustomerProfilePage.tsx` + 8+ karakter güçlü şifre politikası).
+- [~] **Şifre Değiştirme & Hesap Silme:** Backend 8+ karakter güçlü şifre politikası (kayıt, şifre değiştirme, şifre sıfırlama) tamamlandı; Frontend `CustomerProfilePage.tsx` şifre değiştirme ve hesap silme Adım 2'de eklenecek.
 
 ### İş Mantığı & Zamanlama
-- [ ] **İptal son süresi (Cancellation Cutoff):** `AppointmentManager.cs:424-501` müşterinin `StartAt` geçtikten sonra veya randevuya X dakika kala iptal edip No-Show cezasından kaçmasını engelle.
-- [ ] **Askıya alınan işletme kontrolü:** `AppointmentManager.cs:35-39, 182-186` içinde `branch.Business.IsActive` kontrolü ekle.
-- [ ] **Ceza (Penalty) tutarlılığı & sahiplik doğrulaması:** 30 gün vs 90 gün çelişkisini gider (`AppointmentManager.cs:619` vs `PenaltyManager.cs:17`); `PenaltyManager.AddPenaltyAsync` içinde `AppointmentId` ve `CustomerUserId` sahiplik doğrulaması yap.
+- [x] **İptal son süresi (Cancellation Cutoff):** `AppointmentManager.CancelAppointmentAsync` içinde müşterinin `StartAt` geçtikten sonra veya randevuya 2 saatten az kala iptal etmesi engellendi; null `Reason` koruması eklendi.
+- [x] **Askıya alınan işletme kontrolü:** `AppointmentManager.GetAvailableSlotsAsync` ve `CreateAppointmentAsync` içinde `branch.Business.IsActive` kontrolü eklendi.
+- [x] **Ceza (Penalty) tutarlılığı & sahiplik doğrulaması:** Otomatik ve manuel ceza geçerliliği 90 gün olarak eşitlendi; `PenaltyManager.AddPenaltyAsync` içinde `CustomerUserId` ve `AppointmentId` sahiplik doğrulaması eklendi.
 - [ ] **Eksik arka plan işleri:** Saati geçmiş `Pending` randevuları otomatik expire etme + süresi dolan abonelikleri `Expired` yapma + cleanup metodlarını advisory lock içine alma.
 - [ ] **Saat dilimi standardizasyonu:** Sabit `TimeSpan.FromHours(3)` yerine her yerde `branch.TimeZoneId` kullan (`AppointmentManager.cs:270, 363, 1300`).
 - [ ] **Müşteri spam randevu koruması:** Aynı müşterinin aynı saatte farklı personellere üst üste randevu almasını veya sınırsız `Pending` biriktirmesini sınırla.
@@ -83,7 +83,7 @@
 - [ ] **Otomatik Testler & CI/CD:** `tests/` altında Unit + Integration (Testcontainers) + Concurrency testleri; Frontend Vitest/Playwright + ESLint; `.github/workflows/` CI/CD ve güvenlik taramaları.
 - [ ] **FluentValidation Kapsamı:** Sadece 2 validator var; tüm DTO'lar için validator ekle (null string NRE 500 hatalarını önle).
 - [ ] **API Güvenlik Başlıkları & HSTS:** `Program.cs` içinde global security header middleware ve non-Dev `UseHsts()`.
-- [ ] **Serilog `TenantId` düzeltmesi:** `Program.cs:233` `"BusinessId"` yerine `"business_id"` claim'ini okumalı; çoklu container için merkezi log toplama (Seq/Loki/OTel).
+- [x] **Serilog `TenantId` düzeltmesi:** `Program.cs` `"BusinessId"` yerine `"business_id"` claim'ini okuyacak şekilde düzeltildi *(çoklu container için merkezi log toplama Seq/Loki/OTel ileride eklenecek)*.
 - [ ] **Frontend UX & SEO:**
   - `GoogleSignInButton.tsx:23-33` production'da config uyarı kutusunu gizle (`return null`).
   - 404 sayfası ekle; `RoleGuard.tsx` `SystemAdmin` yönlendirme hatasını düzelt.
