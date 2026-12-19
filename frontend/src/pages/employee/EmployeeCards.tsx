@@ -24,9 +24,9 @@ import { formatEmployeeAppointmentDate } from './useEmployeeData';
 export const EmployeeWorkplaceCard: React.FC<{ workplace: EmployeeWorkplace }> = ({
   workplace,
 }) => (
-  <div className="rounded-[18px] border border-slate-200/80 bg-white/85 p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all hover:border-amber-500/40 dark:border-amber-500/15 dark:bg-slate-900/65 dark:shadow-[0_16px_45px_-22px_rgba(0,0,0,0.75)]">
+  <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all hover:border-amber-500/40 dark:border-zinc-800 dark:bg-[#141417]">
     <div className="flex items-start gap-3.5">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/12 text-[#D97706] dark:bg-amber-500/15 dark:text-amber-400">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/12 text-[#C87D55] dark:bg-amber-500/15 dark:text-amber-400">
         <Store className="h-5 w-5" />
       </div>
       <div className="min-w-0 flex-1">
@@ -44,17 +44,17 @@ export const EmployeeWorkplaceCard: React.FC<{ workplace: EmployeeWorkplace }> =
 
     <div className="mt-4 space-y-2 border-t border-slate-100 pt-3.5 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
       <p className="flex items-start gap-2">
-        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
         <span>
           {workplace.address}, {workplace.district}, {workplace.city}
         </span>
       </p>
       {workplace.businessPhoneNumber && (
         <a
-          className="inline-flex items-center gap-2 font-medium hover:text-[#D97706] dark:hover:text-amber-400"
+          className="inline-flex items-center gap-2 font-medium hover:text-[#C87D55] dark:hover:text-amber-400"
           href={`tel:${workplace.businessPhoneNumber}`}
         >
-          <Phone className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+          <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
           {workplace.businessPhoneNumber}
         </a>
       )}
@@ -92,7 +92,7 @@ export const EmployeeAppointmentCard: React.FC<{
           : 'Gelmedi';
 
   const statusClasses = isPending
-    ? 'border-amber-500/35 bg-amber-500/12 text-[#B45309] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300'
+    ? 'border-amber-500/35 bg-amber-500/12 text-[#B36A43] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300'
     : isConfirmed
       ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300'
       : appointment.status === AppointmentStatus.Cancelled
@@ -105,7 +105,7 @@ export const EmployeeAppointmentCard: React.FC<{
 
   return (
     <>
-      <div className="group rounded-[16px] border border-slate-200/80 bg-white/85 p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-200 hover:border-amber-500/45 hover:shadow-[0_18px_44px_-22px_rgba(217,119,6,0.2)] dark:border-amber-500/15 dark:bg-slate-900/65 dark:shadow-[0_16px_45px_-22px_rgba(0,0,0,0.75)] dark:hover:border-amber-400/50">
+      <div className="group rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-200 hover:border-amber-500/45 hover: dark:border-zinc-800 dark:bg-[#141417] dark:hover:border-amber-400/50">
         <div
           className={cn(
             'grid items-center gap-4',
@@ -130,17 +130,17 @@ export const EmployeeAppointmentCard: React.FC<{
 
           <div className="grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-slate-100 pt-3.5 text-xs sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 dark:border-white/10">
             <p className="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
-              <Scissors className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+              <Scissors className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
               <span className="truncate">
                 {appointment.serviceName} •{' '}
-                <span className="text-[#D97706] dark:text-amber-400">
+                <span className="text-[#C87D55] dark:text-amber-400">
                   {formatCurrency(appointment.priceSnapshot)}
                 </span>
               </span>
             </p>
 
             <p className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-              <Clock3 className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+              <Clock3 className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
               <span className="truncate">
                 {formatEmployeeAppointmentDate(appointment.startAt)} • {appointment.durationSnapshot} dk
               </span>
@@ -154,9 +154,9 @@ export const EmployeeAppointmentCard: React.FC<{
             {appointment.customerPhoneNumber ? (
               <a
                 href={`tel:${appointment.customerPhoneNumber}`}
-                className="inline-flex items-center gap-2 font-medium text-slate-700 transition-colors hover:text-[#D97706] dark:text-slate-300 dark:hover:text-amber-400"
+                className="inline-flex items-center gap-2 font-medium text-slate-700 transition-colors hover:text-[#C87D55] dark:text-slate-300 dark:hover:text-amber-400"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                 <span>{appointment.customerPhoneNumber}</span>
               </a>
             ) : (
@@ -179,7 +179,7 @@ export const EmployeeAppointmentCard: React.FC<{
                           ? 'Randevuyu onayla'
                           : 'Randevu saati geçtiği için artık onaylanamaz'
                       }
-                      className="h-9 gap-1.5 rounded-xl bg-[#D97706] text-xs font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                      className="h-9 gap-1.5 rounded-xl bg-[#C87D55] text-xs font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                       disabled={updating || !isBeforeStart}
                       isLoading={updating}
                       onClick={() => onUpdate(AppointmentStatus.Confirmed)}
@@ -236,7 +236,7 @@ export const EmployeeAppointmentCard: React.FC<{
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-9 gap-1.5 rounded-xl border-amber-500/40 text-xs font-semibold text-[#B45309] hover:bg-amber-50 dark:border-amber-400/35 dark:text-amber-300 dark:hover:bg-amber-500/15"
+                          className="h-9 gap-1.5 rounded-xl border-amber-500/40 text-xs font-semibold text-[#B36A43] hover:bg-amber-50 dark:border-amber-400/35 dark:text-amber-300 dark:hover:bg-amber-500/15"
                           disabled={updating}
                           onClick={() => setOpenReschedule(true)}
                         >
@@ -259,7 +259,7 @@ export const EmployeeAppointmentCard: React.FC<{
               </div>
 
               {appointment.hasPendingReschedule && appointment.proposedStartAt && (
-                <p className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309] dark:text-amber-300">
+                <p className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#B36A43] dark:text-amber-300">
                   <CalendarClock className="h-3 w-3" />
                   Müşteri onayı bekleniyor →{' '}
                   {new Date(appointment.proposedStartAt).toLocaleString('tr-TR', {

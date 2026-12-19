@@ -44,7 +44,7 @@ const statusPillMap: Record<number, { label: string; className: string }> = {
   [AppointmentStatus.Pending]: {
     label: 'Onay Bekliyor',
     className:
-      'border-amber-500/35 bg-amber-500/12 text-[#B45309] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300',
+      'border-amber-500/35 bg-amber-500/12 text-[#B36A43] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300',
   },
   [AppointmentStatus.Confirmed]: {
     label: 'Onaylandı',
@@ -345,7 +345,7 @@ export const MyAppointmentsPage: React.FC = () => {
 
         <Button
           onClick={() => navigate('/explore')}
-          className="h-11 w-fit gap-2 rounded-[16px] bg-[#D97706] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_22px_rgba(245,158,11,0.35)] dark:hover:bg-amber-400"
+          className="h-11 w-fit gap-2 rounded-[8px] bg-[#C87D55] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
         >
           <Plus className="h-4 w-4" />
           Yeni Randevu Al
@@ -354,7 +354,7 @@ export const MyAppointmentsPage: React.FC = () => {
 
       {/* Favori Şubelerim Hızlı Erişim Bandı */}
       {favoriteBranches.length > 0 && (
-        <section className="rounded-[20px] border border-rose-500/20 bg-white/80 p-4 shadow-sm backdrop-blur-xl dark:border-rose-400/20 dark:bg-slate-900/60 sm:p-5">
+        <section className="rounded-[12px] border border-rose-500/20 bg-[#FFFFFF] p-4 shadow-sm backdrop-blur-xl dark:border-rose-400/20 dark:bg-[#141417] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
@@ -374,7 +374,7 @@ export const MyAppointmentsPage: React.FC = () => {
             {favoriteBranches.map((fav) => (
               <div
                 key={fav.branchId}
-                className="flex flex-col justify-between gap-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50"
+                className="flex flex-col justify-between gap-2.5 rounded-2xl border border-[#E4E4E7] bg-slate-50/70 p-3.5 transition hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -401,7 +401,7 @@ export const MyAppointmentsPage: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5 dark:border-white/10">
+                <div className="flex items-center justify-between gap-2 border-t border-[#E4E4E7] pt-2.5 dark:border-white/10">
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                     <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
                     {fav.totalReviewCount > 0
@@ -419,7 +419,7 @@ export const MyAppointmentsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate(`/book/${fav.branchId}`)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#D97706] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#C87D55] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                     >
                       <CalendarPlus className="h-3 w-3" />
                       Randevu Al
@@ -442,10 +442,10 @@ export const MyAppointmentsPage: React.FC = () => {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-2 rounded-[14px] border px-4 py-2 text-xs font-semibold transition-all duration-200',
+                'inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-4 py-2 text-xs font-semibold transition-all duration-200',
                 isActive
-                  ? 'border-[#D97706] bg-[#D97706] text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.3)]'
-                  : 'border-slate-200/90 bg-transparent text-slate-600 hover:border-amber-500/40 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white',
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  : 'border-[#E4E4E7] bg-transparent text-slate-600 hover:border-amber-500/40 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white',
               )}
             >
               <span>{tab.label}</span>
@@ -468,12 +468,12 @@ export const MyAppointmentsPage: React.FC = () => {
       {loading ? (
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-36 w-full rounded-[18px]" />
+            <Skeleton key={i} className="h-36 w-full rounded-[12px]" />
           ))}
         </div>
       ) : filteredAppointments.length === 0 ? (
-        <div className="flex flex-col items-center rounded-[20px] border border-slate-200/80 bg-white/80 p-12 text-center shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/60">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/12 text-[#D97706] dark:bg-amber-500/15 dark:text-amber-400">
+        <div className="flex flex-col items-center rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/12 text-[#C87D55] dark:bg-amber-500/15 dark:text-amber-400">
             <CalendarCheck className="h-7 w-7" />
           </div>
           <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
@@ -484,7 +484,7 @@ export const MyAppointmentsPage: React.FC = () => {
             oluşturabilirsiniz.
           </p>
           <Button
-            className="mt-5 rounded-[14px] bg-[#D97706] text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+            className="mt-5 rounded-[8px] bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
             onClick={() => navigate('/explore')}
           >
             Salonları Keşfet
@@ -510,7 +510,7 @@ export const MyAppointmentsPage: React.FC = () => {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.2) }}
-                className="group rounded-[18px] border border-slate-200/80 bg-white/85 p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-[0_20px_48px_-22px_rgba(217,119,6,0.22)] dark:border-amber-500/15 dark:bg-slate-900/65 dark:shadow-[0_16px_45px_-22px_rgba(0,0,0,0.75)] dark:hover:border-amber-400/55 dark:hover:shadow-[0_0_30px_-10px_rgba(245,158,11,0.28)] sm:p-6"
+                className="group rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/50 hover: dark:border-zinc-800 dark:bg-[#141417] dark:hover:border-amber-400/55 dark:hover:shadow-[0_0_30px_-10px_rgba(245,158,11,0.28)] sm:p-6"
               >
                 {/* Top Row: Status Pill + Branch Name */}
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -523,7 +523,7 @@ export const MyAppointmentsPage: React.FC = () => {
                     {pill.label}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                    <MapPin className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
                     {appt.branchName}
                   </span>
                 </div>
@@ -531,7 +531,7 @@ export const MyAppointmentsPage: React.FC = () => {
                 {/* Middle Row: Bold Service + Staff (Inter) | Far-right Bold Price (Playfair) */}
                 <div className="mt-3.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <h3 className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white sm:text-lg">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-[#D97706] dark:bg-amber-500/15 dark:text-amber-400">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-[#C87D55] dark:bg-amber-500/15 dark:text-amber-400">
                       <Scissors className="h-4 w-4" />
                     </span>
                     <span>
@@ -543,22 +543,22 @@ export const MyAppointmentsPage: React.FC = () => {
                     </span>
                   </h3>
 
-                  <span className="font-serif text-2xl font-bold tracking-tight text-[#D97706] dark:text-amber-400">
+                  <span className="font-serif text-2xl font-bold tracking-tight text-[#C87D55] dark:text-amber-400">
                     {formatCurrency(appt.priceSnapshot)}
                   </span>
                 </div>
 
                 {appt.hasPendingReschedule && appt.proposedStartAt && (
-                  <div className="mt-3.5 space-y-3 rounded-[16px] border border-amber-500/40 bg-amber-50/85 p-4 dark:border-amber-400/35 dark:bg-amber-500/10">
+                  <div className="mt-3.5 space-y-3 rounded-[8px] border border-amber-500/40 bg-amber-50/85 p-4 dark:border-amber-400/35 dark:bg-amber-500/10">
                     <div className="flex items-start gap-2.5">
-                      <CalendarClock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                      <CalendarClock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                       <div className="min-w-0 space-y-1 text-xs">
                         <p className="font-bold text-slate-900 dark:text-white">
                           Salon Yeni Saat Teklif Etti!
                         </p>
                         <p className="text-slate-700 dark:text-slate-200">
                           Önerilen Yeni Saat:{' '}
-                          <strong className="text-[#B45309] dark:text-amber-300">
+                          <strong className="text-[#B36A43] dark:text-amber-300">
                             {new Date(appt.proposedStartAt).toLocaleString('tr-TR', {
                               dateStyle: 'medium',
                               timeStyle: 'short',
@@ -593,7 +593,7 @@ export const MyAppointmentsPage: React.FC = () => {
                         variant="outline"
                         disabled={respondingRescheduleId === appt.id}
                         onClick={() => void handleRespondReschedule(appt.id, false)}
-                        className="h-9 gap-1.5 rounded-xl border-red-300 bg-white/80 px-4 text-xs font-semibold text-red-600 hover:bg-red-50 dark:border-red-500/35 dark:bg-red-500/10 dark:text-red-300"
+                        className="h-9 gap-1.5 rounded-xl border-red-300 bg-[#FFFFFF] px-4 text-xs font-semibold text-red-600 hover:bg-red-50 dark:border-red-500/35 dark:bg-red-500/10 dark:text-red-300"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Reddet &amp; İptal Et
@@ -635,7 +635,7 @@ export const MyAppointmentsPage: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1.5 rounded-xl border-red-200 bg-white/80 text-xs font-semibold text-red-600 hover:border-red-300 hover:bg-red-50 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300 dark:hover:bg-red-500/20"
+                        className="h-9 gap-1.5 rounded-xl border-red-200 bg-[#FFFFFF] text-xs font-semibold text-red-600 hover:border-red-300 hover:bg-red-50 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300 dark:hover:bg-red-500/20"
                         onClick={() => {
                           setCancelTarget(appt);
                           setCancelReason('');
@@ -655,7 +655,7 @@ export const MyAppointmentsPage: React.FC = () => {
                         className={cn(
                           'h-9 gap-1.5 rounded-xl text-xs font-semibold',
                           !alreadyReviewed &&
-                            'bg-[#D97706] text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950',
+                            'bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950',
                         )}
                       >
                         {alreadyReviewed ? (
@@ -683,7 +683,7 @@ export const MyAppointmentsPage: React.FC = () => {
                 variant="outline"
                 onClick={handleLoadMore}
                 isLoading={loadingMore}
-                className="h-10 rounded-xl border-slate-200 bg-white/80 px-6 text-xs font-semibold text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-amber-400/50"
+                className="h-10 rounded-xl border-slate-200 bg-[#FFFFFF] px-6 text-xs font-semibold text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-[#141417] dark:text-slate-200 dark:hover:border-amber-400/50"
               >
                 Daha Fazla Randevu Yükle
               </Button>
@@ -699,7 +699,7 @@ export const MyAppointmentsPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <Card className="w-full max-w-md rounded-[24px] border-red-500/30 bg-white/95 backdrop-blur-2xl dark:bg-slate-900/95">
+          <Card className="w-full max-w-md rounded-[12px] border-red-500/30 bg-[#FFFFFF] dark:bg-slate-900/95">
             <form onSubmit={handleConfirmCancel}>
               <CardHeader className="relative">
                 <button
@@ -753,7 +753,7 @@ export const MyAppointmentsPage: React.FC = () => {
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="Örn. Programım değişti..."
-                    className="w-full rounded-[16px] border border-slate-200 bg-slate-50/75 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="w-full rounded-[8px] border border-slate-200 bg-slate-50/75 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
                 </div>
               </CardContent>
@@ -762,7 +762,7 @@ export const MyAppointmentsPage: React.FC = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1 rounded-[14px]"
+                  className="flex-1 rounded-[8px]"
                   onClick={() => setCancelTarget(null)}
                 >
                   Vazgeç
@@ -770,7 +770,7 @@ export const MyAppointmentsPage: React.FC = () => {
                 <Button
                   type="submit"
                   variant="danger"
-                  className="flex-1 rounded-[14px] bg-red-600 text-white hover:bg-red-700"
+                  className="flex-1 rounded-[8px] bg-red-600 text-white hover:bg-red-700"
                   isLoading={cancelling}
                 >
                   İptali Onayla
@@ -788,7 +788,7 @@ export const MyAppointmentsPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <Card className="w-full max-w-md rounded-[24px] border-amber-500/25 bg-white/95 backdrop-blur-2xl dark:bg-slate-900/95">
+          <Card className="w-full max-w-md rounded-[12px] border-amber-500/25 bg-[#FFFFFF] dark:bg-slate-900/95">
             <form onSubmit={handleSubmitReview}>
               <CardHeader className="relative">
                 <button
@@ -836,7 +836,7 @@ export const MyAppointmentsPage: React.FC = () => {
                       );
                     })}
                   </div>
-                  <span className="mt-2 text-xs font-semibold text-[#D97706] dark:text-amber-400">
+                  <span className="mt-2 text-xs font-semibold text-[#C87D55] dark:text-amber-400">
                     {hoverRating || rating} / 5 • {ratingLabels[hoverRating || rating]}
                   </span>
                 </div>
@@ -855,7 +855,7 @@ export const MyAppointmentsPage: React.FC = () => {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Ustanın ilgisi, kesim kalitesi ve salon temizliği nasıldı?"
-                    className="w-full rounded-[16px] border border-slate-200 bg-slate-50/75 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="w-full rounded-[8px] border border-slate-200 bg-slate-50/75 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
                 </div>
               </CardContent>
@@ -864,14 +864,14 @@ export const MyAppointmentsPage: React.FC = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1 rounded-[14px]"
+                  className="flex-1 rounded-[8px]"
                   onClick={() => setReviewTarget(null)}
                 >
                   İptal
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 rounded-[14px] bg-[#D97706] text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                  className="flex-1 rounded-[8px] bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                   isLoading={submittingReview}
                 >
                   Yorumu Gönder

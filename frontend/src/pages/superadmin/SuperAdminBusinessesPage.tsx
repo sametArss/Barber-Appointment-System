@@ -86,7 +86,7 @@ export const SuperAdminBusinessesPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="İşletme adı, e-posta veya telefon ara..."
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-slate-900/70"
+            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
           />
         </div>
 
@@ -98,8 +98,8 @@ export const SuperAdminBusinessesPage: React.FC = () => {
               onClick={() => setStatusFilter(st)}
               className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                 statusFilter === st
-                  ? 'border-[#D97706] bg-[#D97706] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300'
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-[#141417] dark:text-slate-300'
               }`}
             >
               {st === 'all' ? 'Tümü' : st === 'active' ? 'Aktif' : 'Askıda'}
@@ -125,7 +125,7 @@ export const SuperAdminBusinessesPage: React.FC = () => {
           {items.map((biz) => (
             <Card
               key={biz.id}
-              className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65"
+              className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]"
             >
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div className="flex items-start gap-3.5">
@@ -136,7 +136,7 @@ export const SuperAdminBusinessesPage: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={`/superadmin/businesses/${biz.id}`}
-                        className="font-serif text-base font-semibold text-slate-900 transition hover:text-[#D97706] dark:text-white dark:hover:text-amber-400"
+                        className="font-serif text-base font-semibold text-slate-900 transition hover:text-[#C87D55] dark:text-white dark:hover:text-amber-400"
                       >
                         {biz.name}
                       </Link>

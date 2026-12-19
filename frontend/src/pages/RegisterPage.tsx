@@ -296,12 +296,12 @@ export const RegisterPage: React.FC = () => {
 
   const inputBaseClass = (hasError?: string, withLeftIcon = false, withRightIcon = false) =>
     cn(
-      'h-12 w-full rounded-[16px] border bg-slate-50/75 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+      'h-12 w-full rounded-[8px] border bg-slate-50/75 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
       withLeftIcon ? 'pl-11' : 'pl-4',
       withRightIcon ? 'pr-11' : 'pr-4',
       hasError
         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-        : 'border-slate-200/90 focus:border-[#D97706] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+        : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
     );
 
   const renderPersonalFields = () => (
@@ -655,7 +655,7 @@ export const RegisterPage: React.FC = () => {
       </div>
 
       {/* Highlighted Amber Dashed Sub-Panel for Geolocation & Coordinates */}
-      <div className="space-y-3.5 rounded-[18px] border border-dashed border-amber-500/50 bg-amber-50/70 p-4 dark:border-amber-400/35 dark:bg-amber-500/[0.07]">
+      <div className="space-y-3.5 rounded-[12px] border border-dashed border-amber-500/50 bg-amber-50/70 p-4 dark:border-amber-400/35 dark:bg-amber-500/[0.07]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
@@ -676,7 +676,7 @@ export const RegisterPage: React.FC = () => {
             size="sm"
             onClick={captureLocation}
             isLoading={locating}
-            className="shrink-0 gap-1.5 rounded-xl border-amber-500/40 bg-white/90 text-amber-800 hover:bg-amber-100/70 dark:border-amber-400/40 dark:bg-slate-900/80 dark:text-amber-300 dark:hover:bg-amber-500/15"
+            className="shrink-0 gap-1.5 rounded-xl border-amber-500/40 bg-[#FFFFFF] text-amber-800 hover:bg-amber-100/70 dark:border-amber-400/40 dark:bg-[#141417] dark:text-amber-300 dark:hover:bg-amber-500/15"
           >
             <LocateFixed className="h-4 w-4" />
             Konumumu Al
@@ -749,7 +749,7 @@ export const RegisterPage: React.FC = () => {
       </p>
 
       {/* Yetkili Bilgileri Özet Kartı */}
-      <div className="rounded-[18px] border border-slate-200/80 bg-slate-50/75 p-4 dark:border-white/10 dark:bg-slate-950/60">
+      <div className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/75 p-4 dark:border-white/10 dark:bg-slate-950/60">
         <div className="mb-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
             <User className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
@@ -783,7 +783,7 @@ export const RegisterPage: React.FC = () => {
       </div>
 
       {/* Salon & Şube Bilgileri Özet Kartı */}
-      <div className="rounded-[18px] border border-amber-500/25 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-500/[0.06]">
+      <div className="rounded-[12px] border border-amber-500/25 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-500/[0.06]">
         <div className="mb-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
             <Store className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
@@ -829,7 +829,7 @@ export const RegisterPage: React.FC = () => {
   );
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAFAFA] px-4 py-12 text-slate-900 transition-colors duration-300 dark:bg-[#0B1120] dark:text-slate-100">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF9F6] px-4 py-12 text-slate-900 transition-colors duration-300 dark:bg-[#0C0C0E] dark:text-slate-100">
       {/* Ambient Background Glow */}
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(217,119,6,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_60%_45%_at_50%_-10%,rgba(245,158,11,0.16),transparent_65%)]" />
 
@@ -847,7 +847,7 @@ export const RegisterPage: React.FC = () => {
         {/* Top Brand & Playfair Display Heading */}
         <div className="flex flex-col items-center text-center">
           <Link to="/" className="group mb-4 inline-flex items-center justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-white/60 text-amber-600 shadow-[0_14px_34px_-12px_rgba(217,119,6,0.4)] backdrop-blur-xl transition-transform duration-200 group-hover:scale-105 dark:border-amber-400/40 dark:from-amber-500/25 dark:to-slate-900/70 dark:text-amber-400 dark:shadow-[0_0_28px_rgba(245,158,11,0.3)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-white/60 text-amber-600 shadow-[0_14px_34px_-12px_rgba(217,119,6,0.4)] backdrop-blur-xl transition-transform duration-200 group-hover:scale-105 dark:border-amber-400/40 dark:from-amber-500/25 dark:to-slate-900/70 dark:text-amber-400">
               <Scissors className="h-6 w-6" strokeWidth={1.75} />
             </div>
           </Link>
@@ -862,7 +862,7 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         {/* Modern Segmented Control (Tabs) */}
-        <div className="flex rounded-[18px] border border-slate-200/80 bg-white/75 p-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/70">
+        <div className="flex rounded-[12px] border border-[#E4E4E7] bg-white/75 p-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-[#141417]">
           <button
             type="button"
             onClick={() => {
@@ -871,7 +871,7 @@ export const RegisterPage: React.FC = () => {
               setErrors({});
             }}
             className={cn(
-              'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[14px] py-2.5 text-xs font-semibold transition-colors',
+              'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] py-2.5 text-xs font-semibold transition-colors',
               mode === 'customer'
                 ? 'text-white dark:text-slate-950'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100',
@@ -880,7 +880,7 @@ export const RegisterPage: React.FC = () => {
             {mode === 'customer' && (
               <motion.div
                 layoutId="register-mode-pill"
-                className="absolute inset-0 rounded-[14px] bg-[#D97706] shadow-md shadow-amber-600/25 dark:bg-amber-500 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)]"
+                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-amber-500"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               />
             )}
@@ -898,7 +898,7 @@ export const RegisterPage: React.FC = () => {
               setErrors({});
             }}
             className={cn(
-              'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[14px] py-2.5 text-xs font-semibold transition-colors',
+              'relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] py-2.5 text-xs font-semibold transition-colors',
               mode === 'owner'
                 ? 'text-white dark:text-slate-950'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100',
@@ -907,7 +907,7 @@ export const RegisterPage: React.FC = () => {
             {mode === 'owner' && (
               <motion.div
                 layoutId="register-mode-pill"
-                className="absolute inset-0 rounded-[14px] bg-[#D97706] shadow-md shadow-amber-600/25 dark:bg-amber-500 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)]"
+                className="absolute inset-0 rounded-[8px] bg-[#C87D55] shadow-md shadow-amber-600/25 dark:bg-amber-500"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               />
             )}
@@ -923,7 +923,7 @@ export const RegisterPage: React.FC = () => {
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="rounded-[24px] border border-slate-200/80 bg-white/80 p-6 shadow-[0_24px_65px_-25px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-12px_rgba(245,158,11,0.18)] sm:p-8"
+          className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8"
         >
           {/* Owner 3-Step Indicator */}
           {mode === 'owner' && (
@@ -939,7 +939,7 @@ export const RegisterPage: React.FC = () => {
                         isCompleted
                           ? 'bg-emerald-500 text-white'
                           : isActive
-                            ? 'bg-[#D97706] text-white shadow-md shadow-amber-600/30 dark:bg-amber-500 dark:text-slate-950'
+                            ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/30 dark:bg-amber-500 dark:text-slate-950'
                             : 'border border-slate-200 bg-slate-100 text-slate-400 dark:border-white/10 dark:bg-slate-800 dark:text-slate-500',
                       )}
                     >
@@ -1040,7 +1040,7 @@ export const RegisterPage: React.FC = () => {
                       setOwnerStep((prev) => (prev - 1) as OwnerStep);
                     }}
                     disabled={isLoading}
-                    className="h-12 gap-1.5 rounded-[16px] px-5 dark:border-white/15"
+                    className="h-12 gap-1.5 rounded-[8px] px-5 dark:border-white/15"
                   >
                     <ArrowLeft className="h-4 w-4" />
                     Geri
@@ -1050,7 +1050,7 @@ export const RegisterPage: React.FC = () => {
                 <Button
                   type="submit"
                   isLoading={isLoading}
-                  className="h-12 flex-1 gap-2 rounded-[16px] bg-[#D97706] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_24px_rgba(245,158,11,0.4)] dark:hover:bg-amber-400"
+                  className="h-12 flex-1 gap-2 rounded-[8px] bg-[#C87D55] text-sm font-semibold text-white shadow-lg shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
                 >
                   {ownerStep === 1 && (
                     <>
@@ -1087,7 +1087,7 @@ export const RegisterPage: React.FC = () => {
           Zaten bir hesabınız var mı?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[#D97706] transition-colors hover:text-[#B45309] dark:text-amber-400 dark:hover:text-amber-300"
+            className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-amber-400 dark:hover:text-amber-300"
           >
             Giriş Yapın →
           </Link>

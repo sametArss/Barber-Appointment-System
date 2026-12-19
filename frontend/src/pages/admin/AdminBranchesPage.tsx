@@ -182,7 +182,7 @@ export const AdminBranchesPage: React.FC = () => {
       {/* Editorial Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
             Salon Ağı
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
@@ -195,7 +195,7 @@ export const AdminBranchesPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-3">
           {subscription && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:border-amber-400/30 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-[#B36A43] dark:border-amber-400/30 dark:text-amber-300">
               <Building2 className="h-3.5 w-3.5" />
               Kota: {branches.length} / {subscription.maxBranchCount}
             </span>
@@ -205,14 +205,14 @@ export const AdminBranchesPage: React.FC = () => {
             <Button
               variant="outline"
               onClick={() => navigate('/admin/subscription')}
-              className="h-11 rounded-[16px] px-5 text-sm font-semibold"
+              className="h-11 rounded-[8px] px-5 text-sm font-semibold"
             >
               Şube Kotasını Yükselt
             </Button>
           ) : (
             <Button
               onClick={openCreateModal}
-              className="h-11 gap-2 rounded-[16px] bg-[#D97706] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.3)] dark:hover:bg-amber-400"
+              className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
             >
               <Plus className="h-4 w-4" />
               Yeni Şube Ekle
@@ -225,12 +225,12 @@ export const AdminBranchesPage: React.FC = () => {
       {loading ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-52 w-full rounded-[22px]" />
+            <Skeleton key={i} className="h-52 w-full rounded-[12px]" />
           ))}
         </div>
       ) : branches.length === 0 ? (
-        <div className="rounded-[24px] border border-slate-200/80 bg-white/85 p-12 text-center shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
-          <Building2 className="mx-auto h-10 w-10 text-[#D97706]/50 dark:text-amber-400/50" />
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
+          <Building2 className="mx-auto h-10 w-10 text-[#C87D55]/50 dark:text-amber-400/50" />
           <h3 className="mt-3 font-serif text-xl font-bold text-slate-900 dark:text-white">
             Henüz kayıtlı bir şubeniz bulunmuyor
           </h3>
@@ -244,9 +244,9 @@ export const AdminBranchesPage: React.FC = () => {
             <article
               key={b.id}
               className={cn(
-                'flex flex-col justify-between rounded-[22px] border bg-white/85 p-5.5 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/45 dark:bg-slate-900/65 dark:shadow-[0_24px_65px_-26px_rgba(0,0,0,0.8)]',
+                'flex flex-col justify-between rounded-[12px] border bg-[#FFFFFF] p-5.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/45 dark:bg-[#141417]',
                 b.isActive
-                  ? 'border-slate-200/80 dark:border-amber-500/20'
+                  ? 'border-[#E4E4E7] dark:border-zinc-800'
                   : 'border-slate-200/60 opacity-80 dark:border-white/10',
               )}
             >
@@ -281,7 +281,7 @@ export const AdminBranchesPage: React.FC = () => {
                       className="h-11 w-11 shrink-0 rounded-2xl border border-amber-500/25 object-cover"
                     />
                   ) : (
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-[#D97706] dark:border-amber-400/30 dark:text-amber-400">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-[#C87D55] dark:border-amber-400/30 dark:text-amber-400">
                       <Building2 className="h-5 w-5" />
                     </div>
                   )}
@@ -292,11 +292,11 @@ export const AdminBranchesPage: React.FC = () => {
 
                 <div className="mt-4 space-y-2 border-t border-slate-100 pt-3.5 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
                   <p className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                     <span className="line-clamp-2">{b.address}</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                     <span>{b.phoneNumber || 'Telefon belirtilmedi'}</span>
                   </p>
                   {(b.instagramUrl || b.facebookUrl || b.whatsAppPhone) && (
@@ -349,7 +349,7 @@ export const AdminBranchesPage: React.FC = () => {
       {/* Create / Edit Modal */}
       {openModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95 sm:p-7">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-2xl dark:border-zinc-800 dark:bg-slate-900/95 sm:p-7">
             <div className="relative pr-8">
               <button
                 type="button"
@@ -403,9 +403,9 @@ export const AdminBranchesPage: React.FC = () => {
                 required
               />
 
-              <div className="flex flex-col gap-3 rounded-[16px] border border-amber-500/25 bg-amber-50/70 p-3.5 dark:bg-amber-500/8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-[8px] border border-amber-500/25 bg-amber-50/70 p-3.5 dark:bg-amber-500/8 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
                   <div>
                     <p className="text-xs font-bold text-slate-800 dark:text-white">
                       Haritadaki Konum
@@ -448,7 +448,7 @@ export const AdminBranchesPage: React.FC = () => {
               </div>
 
               {/* Şubeye Özel Sosyal Medya & WhatsApp (Opsiyonel) */}
-              <div className="space-y-3 rounded-[16px] border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-white/10 dark:bg-slate-950/50">
+              <div className="space-y-3 rounded-[8px] border border-[#E4E4E7] bg-slate-50/60 p-3.5 dark:border-white/10 dark:bg-slate-950/50">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-white">
                     Sosyal Medya &amp; WhatsApp (Opsiyonel)
@@ -480,12 +480,12 @@ export const AdminBranchesPage: React.FC = () => {
               </div>
 
               {editingBranch && (
-                <label className="flex cursor-pointer items-center gap-2.5 rounded-[14px] border border-slate-200 bg-slate-50/70 p-3 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-[8px] border border-slate-200 bg-slate-50/70 p-3 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={branchActive}
                     onChange={(e) => setBranchActive(e.target.checked)}
-                    className="h-4 w-4 accent-[#D97706]"
+                    className="h-4 w-4 accent-[#C87D55]"
                   />
                   Şube müşterilere açık ve randevu alabilir
                 </label>
@@ -507,7 +507,7 @@ export const AdminBranchesPage: React.FC = () => {
                   type="submit"
                   size="sm"
                   isLoading={creating}
-                  className="h-10 rounded-[12px] bg-[#D97706] px-5 font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                  className="h-10 rounded-[12px] bg-[#C87D55] px-5 font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                 >
                   {editingBranch ? 'Değişiklikleri Kaydet' : 'Şubeyi Kaydet'}
                 </Button>
@@ -524,7 +524,7 @@ export const AdminBranchesPage: React.FC = () => {
           onClick={() => setGalleryBranch(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95 sm:p-7"
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-2xl dark:border-zinc-800 dark:bg-slate-900/95 sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-white/10">

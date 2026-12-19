@@ -199,12 +199,12 @@ export const CustomerProfilePage: React.FC = () => {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-14px_rgba(245,158,11,0.16)] sm:p-8"
+        className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8"
       >
         {/* Top Section: Avatar + Name/Contact + Role Pill Badge */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#D97706] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:via-amber-500/15 dark:to-slate-900 dark:text-amber-300 dark:shadow-[0_0_24px_rgba(245,158,11,0.22)]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:via-amber-500/15 dark:to-slate-900 dark:text-amber-300">
               {avatarInitial || <UserCircle2 className="h-8 w-8" />}
             </div>
 
@@ -214,18 +214,18 @@ export const CustomerProfilePage: React.FC = () => {
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                  <Mail className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
                   {user?.email}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
                   {phoneNumber.trim() || user?.phoneNumber?.trim() || 'Telefon bilgisi eklenmemiş'}
                 </span>
               </div>
             </div>
           </div>
 
-          <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-amber-500/30 bg-amber-500/12 px-3.5 py-1 text-xs font-semibold text-[#B45309] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
+          <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-amber-500/30 bg-amber-500/12 px-3.5 py-1 text-xs font-semibold text-[#B36A43] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
             {primaryRoleLabel}
           </span>
         </div>
@@ -234,9 +234,9 @@ export const CustomerProfilePage: React.FC = () => {
         <div className="my-6 h-px bg-slate-100 dark:bg-white/10" />
 
         {/* Subtle Roles Sub-Panel */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs dark:border-white/10 dark:bg-slate-950/60">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[#E4E4E7] bg-slate-50/80 px-4 py-3 text-xs dark:border-white/10 dark:bg-slate-950/60">
           <span className="inline-flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
-            <ShieldCheck className="h-4 w-4 text-[#D97706] dark:text-amber-400" />
+            <ShieldCheck className="h-4 w-4 text-[#C87D55] dark:text-amber-400" />
             Hesap Rolleri:
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -271,7 +271,7 @@ export const CustomerProfilePage: React.FC = () => {
                   disabled={profileLoading}
                   required
                   autoComplete="given-name"
-                  className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                  className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ export const CustomerProfilePage: React.FC = () => {
                 disabled={profileLoading}
                 required
                 autoComplete="family-name"
-                className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 px-4 text-sm text-slate-900 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 px-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
               />
             </div>
           </div>
@@ -314,7 +314,7 @@ export const CustomerProfilePage: React.FC = () => {
                 required
                 autoComplete="tel"
                 placeholder="0555 123 45 67"
-                className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
               />
             </div>
           </div>
@@ -335,7 +335,7 @@ export const CustomerProfilePage: React.FC = () => {
                 onChange={(e) => setBiography(e.target.value)}
                 disabled={profileLoading}
                 placeholder="Örn: Modern Saç Kesimi, Fade & Sakal Tasarımı"
-                className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
               />
             </div>
           )}
@@ -345,7 +345,7 @@ export const CustomerProfilePage: React.FC = () => {
               type="submit"
               isLoading={savingProfile}
               disabled={profileLoading}
-              className="h-11 rounded-[16px] bg-[#D97706] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)] dark:hover:bg-amber-400"
+              className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
             >
               Bilgileri Kaydet
             </Button>
@@ -358,12 +358,12 @@ export const CustomerProfilePage: React.FC = () => {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.06, ease: 'easeOut' }}
-        className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-14px_rgba(245,158,11,0.16)] sm:p-8"
+        className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8"
       >
         {isCustomer ? (
           <>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#D97706] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#C87D55] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
                 <ShieldAlert className="h-5 w-5" />
               </div>
               <div>
@@ -378,7 +378,7 @@ export const CustomerProfilePage: React.FC = () => {
             </div>
 
             {/* Highlighted Strike Meter Sub-Panel */}
-            <div className="mt-6 space-y-4 rounded-[18px] border border-slate-200/80 bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70">
+            <div className="mt-6 space-y-4 rounded-[12px] border border-[#E4E4E7] bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-700 dark:text-slate-300">
                   GELMEME / NO-SHOW İHLAL SAYACI
@@ -391,7 +391,7 @@ export const CustomerProfilePage: React.FC = () => {
                       : activeStrikes === 0
                         ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                         : activeStrikes < 3
-                          ? 'border-amber-500/35 bg-amber-500/15 text-[#B45309] dark:text-amber-300'
+                          ? 'border-amber-500/35 bg-amber-500/15 text-[#B36A43] dark:text-amber-300'
                           : 'border-red-500/35 bg-red-500/15 text-red-600 dark:text-red-400',
                   )}
                 >
@@ -411,7 +411,7 @@ export const CustomerProfilePage: React.FC = () => {
                     activeStrikes >= 3
                       ? 'bg-gradient-to-r from-red-500 to-rose-600'
                       : activeStrikes > 0
-                        ? 'bg-gradient-to-r from-amber-500 to-[#D97706]'
+                        ? 'bg-gradient-to-r from-amber-500 to-[#C87D55]'
                         : 'bg-emerald-500',
                   )}
                   style={{ width: `${activeStrikes === 0 ? 0 : progressPercent}%` }}
@@ -436,7 +436,7 @@ export const CustomerProfilePage: React.FC = () => {
                       '3 kez randevuya gelmediğiniz için geçici olarak yeni randevu alımınız sınırlandırılmıştır.'}
                   </p>
                 ) : (
-                  <p className="flex items-center gap-2 font-medium text-[#B45309] dark:text-amber-400">
+                  <p className="flex items-center gap-2 font-medium text-[#B36A43] dark:text-amber-400">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     Randevunuzu katılamayacağınız durumlarda lütfen en az 2 saat öncesinden iptal
                     ediniz.
@@ -460,7 +460,7 @@ export const CustomerProfilePage: React.FC = () => {
         ) : (
           <>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#D97706] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/12 text-[#C87D55] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-400">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
@@ -475,9 +475,9 @@ export const CustomerProfilePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col justify-between gap-4 rounded-[18px] border border-slate-200/80 bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col justify-between gap-4 rounded-[12px] border border-[#E4E4E7] bg-slate-50/85 p-5 dark:border-white/10 dark:bg-slate-950/70 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
-                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     {isOwnerOrManager ? 'Aktif İşletme Yetkisi' : 'Aktif Çalışan Profili'}
@@ -510,7 +510,7 @@ export const CustomerProfilePage: React.FC = () => {
         <Button
           variant="outline"
           onClick={() => navigate(secondaryAction.to)}
-          className="h-11 rounded-[16px] border-slate-200/90 bg-white/80 px-5 text-sm font-semibold text-slate-700 hover:border-amber-500/50 hover:text-[#D97706] dark:border-white/15 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
+          className="h-11 rounded-[8px] border-[#E4E4E7] bg-[#FFFFFF] px-5 text-sm font-semibold text-slate-700 hover:border-amber-500/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
         >
           {secondaryAction.label}
         </Button>
@@ -522,7 +522,7 @@ export const CustomerProfilePage: React.FC = () => {
             toast.success('Başarıyla çıkış yapıldı.');
             navigate('/login', { replace: true, state: null });
           }}
-          className="h-11 gap-2 rounded-[16px] bg-red-600 px-5 text-sm font-semibold text-white shadow-md shadow-red-600/20 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500"
+          className="h-11 gap-2 rounded-[8px] bg-red-600 px-5 text-sm font-semibold text-white shadow-md shadow-red-600/20 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500"
         >
           <LogOut className="h-4 w-4" />
           Oturumu Kapat

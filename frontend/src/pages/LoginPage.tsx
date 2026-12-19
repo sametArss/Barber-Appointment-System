@@ -162,10 +162,10 @@ export const LoginPage: React.FC = () => {
                   }}
                   autoComplete="email"
                   className={cn(
-                    'h-12 w-full rounded-[16px] border bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+                    'h-12 w-full rounded-[8px] border bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
                     errors.email
                       ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-slate-200/90 focus:border-[#D97706] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
                   )}
                 />
               </div>
@@ -201,10 +201,10 @@ export const LoginPage: React.FC = () => {
                   }}
                   autoComplete="current-password"
                   className={cn(
-                    'h-12 w-full rounded-[16px] border bg-slate-50/75 pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
+                    'h-12 w-full rounded-[8px] border bg-slate-50/75 pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950',
                     errors.password
                       ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-slate-200/90 focus:border-[#D97706] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
+                      : 'border-[#E4E4E7] focus:border-[#C87D55] focus:ring-amber-500/20 dark:border-white/10 dark:focus:border-amber-400',
                   )}
                 />
                 <button
@@ -256,7 +256,7 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
                 >
                   Müşteri
                 </button>
@@ -267,7 +267,7 @@ export const LoginPage: React.FC = () => {
                     setPassword('123456');
                     setErrors({});
                   }}
-                  className="h-10 cursor-pointer rounded-full border border-slate-200/90 bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+                  className="h-10 cursor-pointer rounded-full border border-[#E4E4E7] bg-white/70 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-amber-500/60 hover:bg-amber-50/70 hover:text-amber-800 dark:border-white/15 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
                 >
                   Salon Sahibi
                 </button>
@@ -291,7 +291,7 @@ export const LoginPage: React.FC = () => {
             <span>Henüz hesabınız yok mu?</span>
             <Link
               to="/register"
-              className="font-semibold text-[#D97706] transition-colors hover:text-[#B45309] dark:text-amber-400 dark:hover:text-amber-300"
+              className="font-semibold text-[#C87D55] transition-colors hover:text-[#B36A43] dark:text-amber-400 dark:hover:text-amber-300"
             >
               Hemen Kayıt Olun →
             </Link>
@@ -302,7 +302,7 @@ export const LoginPage: React.FC = () => {
         <div className="text-center">
           <Link
             to="/explore"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-[#D97706] dark:text-slate-400 dark:hover:text-amber-400"
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-[#C87D55] dark:text-slate-400 dark:hover:text-amber-400"
           >
             Üye olmadan salonları inceleyin →
           </Link>

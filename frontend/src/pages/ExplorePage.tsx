@@ -266,7 +266,7 @@ export const ExplorePage: React.FC = () => {
   return (
     <div className="space-y-8 pb-10 sm:space-y-10">
       {/* Editorial Asymmetric Hero + Floating Filter Bar */}
-      <section className="relative isolate overflow-hidden rounded-[24px] border border-slate-200/80 bg-white/70 px-6 py-8 shadow-[0_24px_70px_-35px_rgba(15,23,42,0.14)] backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/50 dark:shadow-[0_28px_80px_-30px_rgba(0,0,0,0.8),0_0_40px_-15px_rgba(245,158,11,0.15)] sm:px-10 sm:py-10 lg:px-12">
+      <section className="relative isolate overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-white/70 px-6 py-8 backdrop-blur-xl dark:border-zinc-800 dark:bg-slate-900/50 sm:px-10 sm:py-10 lg:px-12">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_60%_at_82%_35%,rgba(245,158,11,0.14),transparent_65%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_82%_35%,rgba(245,158,11,0.18),transparent_65%)]" />
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
@@ -293,7 +293,7 @@ export const ExplorePage: React.FC = () => {
               <span className="italic text-amber-700 dark:text-amber-400">doğru yerde başlar.</span>
             </h1>
 
-            <div className="mt-4 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-transparent dark:shadow-[0_0_16px_rgba(245,158,11,0.8)]" />
+            <div className="mt-4 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-transparent" />
 
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <p className="max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -305,7 +305,7 @@ export const ExplorePage: React.FC = () => {
                 size="sm"
                 onClick={() => requestUserLocation(true)}
                 isLoading={locating}
-                className="gap-2 rounded-full border-slate-200 bg-white/80 dark:border-amber-500/30 dark:bg-slate-900/70 dark:text-amber-200"
+                className="gap-2 rounded-full border-slate-200 bg-[#FFFFFF] dark:border-amber-500/30 dark:bg-[#141417] dark:text-amber-200"
               >
                 <LocateFixed className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                 Konumumu Güncelle
@@ -319,7 +319,7 @@ export const ExplorePage: React.FC = () => {
                     'gap-2 rounded-full transition-all',
                     onlyFavorites
                       ? 'border-rose-500/50 bg-rose-50 text-rose-700 shadow-sm dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-200'
-                      : 'border-slate-200 bg-white/80 text-slate-700 hover:border-rose-400/50 dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-200',
+                      : 'border-slate-200 bg-[#FFFFFF] text-slate-700 hover:border-rose-400/50 dark:border-white/15 dark:bg-[#141417] dark:text-slate-200',
                   )}
                 >
                   <Heart
@@ -343,7 +343,7 @@ export const ExplorePage: React.FC = () => {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative flex h-28 w-28 rotate-[-10deg] items-center justify-center rounded-[38%_62%_63%_37%/42%_42%_58%_58%] border border-white/80 bg-gradient-to-br from-amber-200/85 via-amber-400/65 to-orange-500/75 shadow-[inset_10px_10px_24px_rgba(255,255,255,0.55),0_22px_50px_-14px_rgba(217,119,6,0.3)] backdrop-blur-2xl dark:border-amber-400/35 dark:from-amber-400/25 dark:via-amber-600/20 dark:to-slate-900/80 dark:shadow-[0_0_45px_-8px_rgba(245,158,11,0.4)]"
+              className="relative flex h-28 w-28 rotate-[-10deg] items-center justify-center rounded-[38%_62%_63%_37%/42%_42%_58%_58%] border border-white/80 bg-gradient-to-br from-amber-200/85 via-amber-400/65 to-orange-500/75 shadow-[inset_10px_10px_24px_rgba(255,255,255,0.55),0_22px_50px_-14px_rgba(217,119,6,0.3)] dark:border-amber-400/35 dark:from-amber-400/25 dark:via-amber-600/20 dark:to-slate-900/80"
             >
               <Scissors
                 className="h-11 w-11 rotate-12 text-white drop-shadow dark:text-amber-300 dark:drop-shadow-[0_0_16px_rgba(245,158,11,0.8)]"
@@ -357,7 +357,7 @@ export const ExplorePage: React.FC = () => {
         {/* Floating Glassmorphic Search Bar (16px radius) */}
         <form
           onSubmit={handleSearchSubmit}
-          className="relative z-10 mt-7 rounded-[16px] border border-slate-200/90 bg-white/90 p-3.5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-amber-500/30 dark:bg-[#0F172A]/85 dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.75),0_0_28px_-10px_rgba(245,158,11,0.28)] sm:p-4"
+          className="relative z-10 mt-7 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 backdrop-blur-xl dark:border-amber-500/30 dark:bg-[#0F172A]/85 sm:p-4"
         >
           <div className="grid gap-3 md:grid-cols-12 md:items-end">
             <div className="md:col-span-4">
@@ -454,7 +454,7 @@ export const ExplorePage: React.FC = () => {
               <Button
                 type="submit"
                 isLoading={loading}
-                className="h-11 w-full gap-2 rounded-xl bg-amber-500 font-semibold text-white shadow-md shadow-amber-500/25 hover:bg-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_24px_rgba(245,158,11,0.45)] dark:hover:bg-amber-400"
+                className="h-11 w-full gap-2 rounded-xl bg-amber-500 font-semibold text-white shadow-md shadow-amber-500/25 hover:bg-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
               >
                 <Search className="h-4 w-4" />
                 Salon Ara
@@ -472,7 +472,7 @@ export const ExplorePage: React.FC = () => {
             Array.from({ length: 3 }).map((_, idx) => (
               <Card
                 key={idx}
-                className="rounded-2xl border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-amber-500/15 dark:bg-slate-900/60"
+                className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]"
               >
                 <CardContent className="space-y-3 p-5">
                   <Skeleton className="h-5 w-1/2" />
@@ -485,7 +485,7 @@ export const ExplorePage: React.FC = () => {
               </Card>
             ))
           ) : displayedBranches.length === 0 ? (
-            <Card className="rounded-2xl border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="flex flex-col items-center p-10 text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
                   {onlyFavorites ? <Heart className="h-6 w-6 text-rose-500" /> : <Scissors className="h-6 w-6" />}
@@ -535,9 +535,9 @@ export const ExplorePage: React.FC = () => {
                   key={branch.branchId}
                   onClick={() => setSelectedBranchId(branch.branchId)}
                   className={cn(
-                    'group relative cursor-pointer overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5',
-                    'border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-amber-400/70 hover:shadow-[0_18px_40px_-20px_rgba(217,119,6,0.25)]',
-                    'dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_12px_36px_-18px_rgba(0,0,0,0.7)] dark:hover:border-amber-400/60 dark:hover:shadow-[0_0_28px_-8px_rgba(245,158,11,0.3)]',
+                    'group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#FFFFFF] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5',
+                    'border-[#E4E4E7] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-amber-400/70 hover:',
+                    'dark:border-zinc-800 dark:bg-[#141417] dark:hover:border-amber-400/60 dark:hover:shadow-[0_0_28px_-8px_rgba(245,158,11,0.3)]',
                     isSelected &&
                       'border-amber-500 ring-1 ring-amber-500/30 dark:border-amber-400 dark:ring-amber-400/35',
                   )}
@@ -572,7 +572,7 @@ export const ExplorePage: React.FC = () => {
                         'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition-all disabled:opacity-50',
                         isFav
                           ? 'border-rose-400/50 bg-rose-50 text-rose-600 dark:border-rose-400/40 dark:bg-rose-500/20 dark:text-rose-300'
-                          : 'border-slate-200/80 bg-white/90 text-slate-400 hover:border-rose-300 hover:text-rose-500 dark:border-white/15 dark:bg-slate-950/80 dark:text-slate-400 dark:hover:border-rose-400/40 dark:hover:text-rose-300',
+                          : 'border-[#E4E4E7] bg-[#FFFFFF] text-slate-400 hover:border-rose-300 hover:text-rose-500 dark:border-white/15 dark:bg-slate-950/80 dark:text-slate-400 dark:hover:border-rose-400/40 dark:hover:text-rose-300',
                       )}
                     >
                       <Heart className={cn('h-3.5 w-3.5', isFav && 'fill-rose-500 text-rose-500')} />
@@ -611,7 +611,7 @@ export const ExplorePage: React.FC = () => {
                         {branch.offeredServices.slice(0, 4).map((serviceName) => (
                           <span
                             key={serviceName}
-                            className="rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                            className="rounded-full border border-[#E4E4E7] bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
                           >
                             {serviceName}
                           </span>
@@ -622,7 +622,7 @@ export const ExplorePage: React.FC = () => {
                     <div className="flex gap-2 border-t border-slate-100 pt-3 dark:border-white/10">
                       <Button
                         size="sm"
-                        className="flex-1 gap-1.5 rounded-xl bg-slate-900 font-semibold text-white transition-all group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-md group-hover:shadow-amber-500/25 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_18px_rgba(245,158,11,0.35)] dark:hover:bg-amber-400"
+                        className="flex-1 gap-1.5 rounded-xl bg-slate-900 font-semibold text-white transition-all group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-md group-hover:shadow-amber-500/25 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/book/${branch.branchId}`, { state: { branch } });
@@ -656,7 +656,7 @@ export const ExplorePage: React.FC = () => {
                 size="sm"
                 isLoading={loadingMore}
                 onClick={() => fetchNearby(coords.lat, coords.lng, undefined, pageNumber + 1)}
-                className="w-full rounded-xl border-slate-200 bg-white/80 font-semibold text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-slate-900/60 dark:text-slate-200"
+                className="w-full rounded-xl border-slate-200 bg-[#FFFFFF] font-semibold text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-[#141417] dark:text-slate-200"
               >
                 Daha Fazla Salon Yükle
               </Button>

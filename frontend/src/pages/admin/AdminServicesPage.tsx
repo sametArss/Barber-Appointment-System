@@ -179,7 +179,7 @@ export const AdminServicesPage: React.FC = () => {
       {/* Editorial Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
             Bakım Menüsü
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
@@ -202,7 +202,7 @@ export const AdminServicesPage: React.FC = () => {
             setBranchOverridesMap({});
             setOpenModal(true);
           }}
-          className="h-11 gap-2 rounded-[16px] bg-[#D97706] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.3)] dark:hover:bg-amber-400"
+          className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-5 text-sm font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
         >
           <Plus className="h-4 w-4" />
           Yeni Hizmet Ekle
@@ -212,12 +212,12 @@ export const AdminServicesPage: React.FC = () => {
       {loading ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-48 w-full rounded-[22px]" />
+            <Skeleton key={i} className="h-48 w-full rounded-[12px]" />
           ))}
         </div>
       ) : services.length === 0 ? (
-        <div className="rounded-[24px] border border-slate-200/80 bg-white/85 p-12 text-center shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
-          <Sparkles className="mx-auto h-10 w-10 text-[#D97706]/50 dark:text-amber-400/50" />
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
+          <Sparkles className="mx-auto h-10 w-10 text-[#C87D55]/50 dark:text-amber-400/50" />
           <h3 className="mt-3 font-serif text-xl font-bold text-slate-900 dark:text-white">
             Henüz tanımlı hizmet bulunmuyor
           </h3>
@@ -228,7 +228,7 @@ export const AdminServicesPage: React.FC = () => {
       ) : (
         <>
           {/* Filter Bar */}
-          <div className="flex flex-col gap-3 rounded-[20px] border border-slate-200/80 bg-white/85 p-4 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65 md:flex-row md:items-center">
+          <div className="flex flex-col gap-3 rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417] md:flex-row md:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
@@ -236,14 +236,14 @@ export const AdminServicesPage: React.FC = () => {
                 placeholder="Hizmet adı veya açıklama ara..."
                 value={serviceQuery}
                 onChange={(event) => setServiceQuery(event.target.value)}
-                className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
               />
             </div>
             <select
               aria-label="Hizmet durumu"
               value={serviceStatus}
               onChange={(event) => setServiceStatus(event.target.value as typeof serviceStatus)}
-              className="h-10 rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
+              className="h-10 rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
             >
               <option value="all">Tüm durumlar</option>
               <option value="active">Randevuya açık</option>
@@ -253,7 +253,7 @@ export const AdminServicesPage: React.FC = () => {
               aria-label="Şubeye göre filtrele"
               value={serviceBranchId}
               onChange={(event) => setServiceBranchId(event.target.value)}
-              className="h-10 rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
+              className="h-10 rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
             >
               <option value="all">Tüm şubeler</option>
               {branches.map((branch) => (
@@ -265,7 +265,7 @@ export const AdminServicesPage: React.FC = () => {
           </div>
 
           {filteredServices.length === 0 ? (
-            <div className="rounded-[22px] border border-slate-200/80 bg-white/85 p-10 text-center backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+            <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
               <p className="font-serif text-lg font-semibold text-slate-900 dark:text-white">
                 Bu filtrelerle eşleşen hizmet yok
               </p>
@@ -279,19 +279,19 @@ export const AdminServicesPage: React.FC = () => {
                 <article
                   key={srv.id}
                   className={cn(
-                    'flex flex-col justify-between rounded-[22px] border bg-white/85 p-5.5 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/45 dark:bg-slate-900/65 dark:shadow-[0_24px_65px_-26px_rgba(0,0,0,0.8)]',
+                    'flex flex-col justify-between rounded-[12px] border bg-[#FFFFFF] p-5.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/45 dark:bg-[#141417]',
                     srv.isActive
-                      ? 'border-slate-200/80 dark:border-amber-500/20'
+                      ? 'border-[#E4E4E7] dark:border-zinc-800'
                       : 'border-slate-200/60 opacity-80 dark:border-white/10',
                   )}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif text-2xl font-bold text-[#D97706] dark:text-amber-400">
+                      <span className="font-serif text-2xl font-bold text-[#C87D55] dark:text-amber-400">
                         {formatCurrency(srv.basePrice)}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-300">
-                        <Clock className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                        <Clock className="h-3 w-3 text-[#C87D55] dark:text-amber-400" />
                         {srv.durationMinutes} dk
                       </span>
                     </div>
@@ -308,7 +308,7 @@ export const AdminServicesPage: React.FC = () => {
                         srv.branchOverrides.map((ov) => (
                           <span
                             key={ov.branchId}
-                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B45309] dark:border-amber-400/25 dark:text-amber-300"
+                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-amber-400/25 dark:text-amber-300"
                           >
                             <Building2 className="h-2.5 w-2.5" />
                             <span>{ov.branchName || 'Şube'}</span>
@@ -324,7 +324,7 @@ export const AdminServicesPage: React.FC = () => {
                         srv.assignedBranchNames.map((bName) => (
                           <span
                             key={bName}
-                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B45309] dark:border-amber-400/25 dark:text-amber-300"
+                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-amber-400/25 dark:text-amber-300"
                           >
                             <Building2 className="h-2.5 w-2.5" />
                             {bName}
@@ -406,7 +406,7 @@ export const AdminServicesPage: React.FC = () => {
       {/* Create / Edit Modal */}
       {openModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95 sm:p-7">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-2xl dark:border-zinc-800 dark:bg-slate-900/95 sm:p-7">
             <div className="relative pr-8">
               <button
                 type="button"
@@ -471,7 +471,7 @@ export const AdminServicesPage: React.FC = () => {
                             : branches.map((b) => b.id),
                         )
                       }
-                      className="cursor-pointer text-[11px] font-semibold text-[#D97706] hover:underline dark:text-amber-400"
+                      className="cursor-pointer text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
                     >
                       {selectedBranchIds.length === branches.length
                         ? 'Tümünü Kaldır'
@@ -479,7 +479,7 @@ export const AdminServicesPage: React.FC = () => {
                     </button>
                   )}
                 </div>
-                <div className="space-y-1.5 rounded-[16px] border border-slate-200 bg-slate-50/80 p-3 dark:border-white/10 dark:bg-slate-950/60">
+                <div className="space-y-1.5 rounded-[8px] border border-slate-200 bg-slate-50/80 p-3 dark:border-white/10 dark:bg-slate-950/60">
                   {branches.length === 0 ? (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Henüz kayıtlı şube bulunmuyor.
@@ -494,7 +494,7 @@ export const AdminServicesPage: React.FC = () => {
                           className={cn(
                             'rounded-xl px-2.5 py-2 transition-colors',
                             checked
-                              ? 'bg-white/90 shadow-xs dark:bg-slate-900/80'
+                              ? 'bg-[#FFFFFF] shadow-xs dark:bg-[#141417]'
                               : 'hover:bg-white/60 dark:hover:bg-white/5',
                           )}
                         >
@@ -504,7 +504,7 @@ export const AdminServicesPage: React.FC = () => {
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => toggleBranchSelection(b.id)}
-                                className="h-4 w-4 accent-[#D97706]"
+                                className="h-4 w-4 accent-[#C87D55]"
                               />
                               <span>
                                 {b.name} <span className="text-slate-400">({b.district})</span>
@@ -537,7 +537,7 @@ export const AdminServicesPage: React.FC = () => {
                                       [b.id]: { ...overrideEntry, price: e.target.value },
                                     }))
                                   }
-                                  className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
+                                  className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
                                 />
                               </label>
                               <label className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
@@ -554,7 +554,7 @@ export const AdminServicesPage: React.FC = () => {
                                       [b.id]: { ...overrideEntry, duration: e.target.value },
                                     }))
                                   }
-                                  className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
+                                  className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
                                 />
                               </label>
                             </div>
@@ -565,7 +565,7 @@ export const AdminServicesPage: React.FC = () => {
                   )}
                 </div>
                 {editingService && selectedBranchIds.length === 0 && (
-                  <p className="text-[11px] text-[#D97706] dark:text-amber-400">
+                  <p className="text-[11px] text-[#C87D55] dark:text-amber-400">
                     Hiç şube seçilmezse bu hizmet hiçbir şubede müşterilere listelenmez.
                   </p>
                 )}
@@ -587,7 +587,7 @@ export const AdminServicesPage: React.FC = () => {
                   type="submit"
                   size="sm"
                   isLoading={creating}
-                  className="h-10 rounded-[12px] bg-[#D97706] px-5 font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                  className="h-10 rounded-[12px] bg-[#C87D55] px-5 font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                 >
                   {editingService ? 'Değişiklikleri Kaydet' : 'Hizmeti Kaydet'}
                 </Button>

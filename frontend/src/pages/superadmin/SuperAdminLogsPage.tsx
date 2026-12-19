@@ -319,13 +319,13 @@ export const SuperAdminLogsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-slate-900/70">
+        <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#141417]">
           <button
             type="button"
             onClick={() => setActiveTab('live')}
             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'live'
-                ? 'bg-[#D97706] text-white dark:bg-amber-500 dark:text-slate-950'
+                ? 'bg-[#C87D55] text-white dark:bg-amber-500 dark:text-slate-950'
                 : 'text-slate-600 dark:text-slate-300'
             }`}
           >
@@ -337,7 +337,7 @@ export const SuperAdminLogsPage: React.FC = () => {
             onClick={() => setActiveTab('archive')}
             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'archive'
-                ? 'bg-[#D97706] text-white dark:bg-amber-500 dark:text-slate-950'
+                ? 'bg-[#C87D55] text-white dark:bg-amber-500 dark:text-slate-950'
                 : 'text-slate-600 dark:text-slate-300'
             }`}
           >
@@ -350,7 +350,7 @@ export const SuperAdminLogsPage: React.FC = () => {
       {activeTab === 'live' ? (
         <div className="space-y-4">
           {/* Canlı Log Kontrol Çubuğu */}
-          <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+          <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
             <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -408,7 +408,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                       onClick={() => setLiveLevel(lvl)}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                         liveLevel === lvl
-                          ? 'border-[#D97706] bg-[#D97706] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
                           : 'border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
                       }`}
                     >
@@ -483,7 +483,7 @@ export const SuperAdminLogsPage: React.FC = () => {
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Sol: Günlük Dosya Listesi */}
-          <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65 lg:col-span-4">
+          <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417] lg:col-span-4">
             <CardContent className="space-y-3 p-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-base font-semibold text-slate-900 dark:text-white">
@@ -522,7 +522,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                         className={`flex items-center justify-between gap-2 rounded-xl border p-3 transition ${
                           active
                             ? 'border-amber-500 bg-amber-500/10 dark:border-amber-400/60'
-                            : 'border-slate-200/80 bg-slate-50/70 hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50'
+                            : 'border-[#E4E4E7] bg-slate-50/70 hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50'
                         }`}
                       >
                         <button
@@ -561,7 +561,7 @@ export const SuperAdminLogsPage: React.FC = () => {
 
           {/* Sağ: Seçilen Dosya İçeriği */}
           <div className="space-y-3 lg:col-span-8">
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="flex flex-wrap items-center justify-between gap-2.5 p-3.5">
                 <div className="flex gap-1">
                   {LEVEL_OPTIONS.map((lvl) => (
@@ -571,7 +571,7 @@ export const SuperAdminLogsPage: React.FC = () => {
                       onClick={() => setArchiveLevel(lvl)}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                         archiveLevel === lvl
-                          ? 'border-[#D97706] bg-[#D97706] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
                           : 'border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
                       }`}
                     >

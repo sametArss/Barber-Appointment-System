@@ -306,10 +306,10 @@ export const AdminCalendarPage: React.FC = () => {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
               Canlı Takvim
             </p>
-            <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309] dark:border-amber-400/30 dark:text-amber-300">
+            <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#B36A43] dark:border-amber-400/30 dark:text-amber-300">
               {appointments.length} Randevu
             </span>
           </div>
@@ -327,7 +327,7 @@ export const AdminCalendarPage: React.FC = () => {
             <select
               value={selectedBranchId}
               onChange={(e) => setSelectedBranchId(e.target.value)}
-              className="h-10 rounded-[14px] border border-slate-200/90 bg-white/85 px-3.5 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur-xl focus:border-[#D97706] focus:outline-none dark:border-white/15 dark:bg-slate-900/75 dark:text-slate-100"
+              className="h-10 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur-xl focus:border-[#C87D55] focus:outline-none dark:border-white/15 dark:bg-[#141417] dark:text-slate-100"
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -338,14 +338,14 @@ export const AdminCalendarPage: React.FC = () => {
           )}
 
           {/* Daily / Weekly Switch */}
-          <div className="inline-flex rounded-[14px] border border-slate-200/90 bg-white/85 p-1 shadow-sm backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/75">
+          <div className="inline-flex rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] p-1 shadow-sm backdrop-blur-xl dark:border-white/15 dark:bg-[#141417]">
             <button
               type="button"
               onClick={() => setViewMode('daily')}
               className={cn(
                 'cursor-pointer rounded-[10px] px-3 py-1.5 text-xs font-semibold transition-colors',
                 viewMode === 'daily'
-                  ? 'bg-[#D97706] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950'
+                  ? 'bg-[#C87D55] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white',
               )}
             >
@@ -357,7 +357,7 @@ export const AdminCalendarPage: React.FC = () => {
               className={cn(
                 'cursor-pointer rounded-[10px] px-3 py-1.5 text-xs font-semibold transition-colors',
                 viewMode === 'weekly'
-                  ? 'bg-[#D97706] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950'
+                  ? 'bg-[#C87D55] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white',
               )}
             >
@@ -380,7 +380,7 @@ export const AdminCalendarPage: React.FC = () => {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="h-10 rounded-[14px] border border-slate-200/90 bg-white/85 px-3 text-xs font-medium text-slate-900 shadow-sm focus:border-[#D97706] focus:outline-none dark:border-white/15 dark:bg-slate-900/75 dark:text-slate-100"
+              className="h-10 rounded-[8px] border border-[#E4E4E7] bg-[#FFFFFF] px-3 text-xs font-medium text-slate-900 shadow-sm focus:border-[#C87D55] focus:outline-none dark:border-white/15 dark:bg-[#141417] dark:text-slate-100"
             />
             <Button
               variant="outline"
@@ -410,11 +410,11 @@ export const AdminCalendarPage: React.FC = () => {
       {loadingInit || loadingCalendar ? (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-80 w-full rounded-[22px]" />
+            <Skeleton key={i} className="h-80 w-full rounded-[12px]" />
           ))}
         </div>
       ) : columns.length === 0 ? (
-        <div className="rounded-[24px] border border-slate-200/80 bg-white/85 p-12 text-center text-sm text-slate-500 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:text-slate-400">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center text-sm text-slate-500 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417] dark:text-slate-400">
           Seçili şubede görüntülenecek personel bulunamadı.
         </div>
       ) : (
@@ -422,11 +422,11 @@ export const AdminCalendarPage: React.FC = () => {
           {columns.map((col) => (
             <section
               key={col.id}
-              className="flex flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white/85 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_24px_65px_-26px_rgba(0,0,0,0.8)]"
+              className="flex flex-col overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]"
             >
               <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/75 px-5 py-4 dark:border-white/10 dark:bg-slate-950/50">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#D97706] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#C87D55] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
                     {col.name.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
@@ -443,7 +443,7 @@ export const AdminCalendarPage: React.FC = () => {
 
               <div className="flex-1 space-y-2.5 p-4">
                 {col.appointments.length === 0 ? (
-                  <div className="flex h-36 flex-col items-center justify-center rounded-[16px] border border-dashed border-slate-200 text-xs text-slate-400 dark:border-white/10 dark:text-slate-500">
+                  <div className="flex h-36 flex-col items-center justify-center rounded-[8px] border border-dashed border-slate-200 text-xs text-slate-400 dark:border-white/10 dark:text-slate-500">
                     <CalendarDays className="mb-1.5 h-5 w-5 opacity-50" />
                     Bu aralıkta randevu yok
                   </div>
@@ -466,12 +466,12 @@ export const AdminCalendarPage: React.FC = () => {
                           setActionNote('');
                         }}
                         className={cn(
-                          'w-full cursor-pointer rounded-[16px] border border-slate-200/80 border-l-4 bg-white/95 p-3.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-amber-50/30 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-amber-400/45 dark:hover:bg-slate-950',
+                          'w-full cursor-pointer rounded-[8px] border border-[#E4E4E7] border-l-4 bg-[#FFFFFF] p-3.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-amber-50/30 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-amber-400/45 dark:hover:bg-slate-950',
                           meta.borderAccent,
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#D97706] dark:text-amber-400">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C87D55] dark:text-amber-400">
                             <Clock className="h-3.5 w-3.5" />
                             {viewMode === 'weekly' &&
                               `${start.toLocaleDateString('tr-TR', {
@@ -500,7 +500,7 @@ export const AdminCalendarPage: React.FC = () => {
 
                         <div className="mt-1 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                           <span className="inline-flex items-center gap-1">
-                            <Scissors className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                            <Scissors className="h-3 w-3 text-[#C87D55] dark:text-amber-400" />
                             {appt.serviceName}
                           </span>
                           <span className="font-serif text-sm font-bold text-slate-900 dark:text-white">
@@ -526,7 +526,7 @@ export const AdminCalendarPage: React.FC = () => {
         >
           <Card
             accent
-            className="w-full max-w-lg rounded-[24px] border-slate-200/80 bg-white/95 backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95"
+            className="w-full max-w-lg rounded-[12px] border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-slate-900/95"
           >
             <CardHeader className="relative">
               <button
@@ -649,7 +649,7 @@ export const AdminCalendarPage: React.FC = () => {
 
                     {selectedAppt.hasPendingReschedule && selectedAppt.proposedStartAt && (
                       <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-50/90 p-3 text-xs text-amber-900 dark:bg-amber-500/12 dark:text-amber-200">
-                        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400" />
+                        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
                         <span>
                           Müşteriye{' '}
                           <strong>
@@ -700,7 +700,7 @@ export const AdminCalendarPage: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 w-full gap-2 rounded-xl border-amber-500/40 text-xs font-semibold text-[#B45309] hover:bg-amber-50 dark:border-amber-400/35 dark:text-amber-300 dark:hover:bg-amber-500/15"
+                        className="h-10 w-full gap-2 rounded-xl border-amber-500/40 text-xs font-semibold text-[#B36A43] hover:bg-amber-50 dark:border-amber-400/35 dark:text-amber-300 dark:hover:bg-amber-500/15"
                         onClick={() => {
                           const target = selectedAppt;
                           setSelectedAppt(null);

@@ -23,13 +23,13 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
   };
 
   return (
-    <section className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_24px_65px_-26px_rgba(0,0,0,0.8)] sm:p-7">
+    <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-7">
       <div className="border-b border-slate-100 pb-5 dark:border-white/10">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] dark:text-amber-400">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
           Ekip
         </p>
         <h2 className="mt-1 flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-          <UserCheck className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+          <UserCheck className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
           Uzman Kadro
         </h2>
       </div>
@@ -37,10 +37,10 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
       <div className="mt-5 space-y-3.5">
         {loading ? (
           Array.from({ length: 2 }).map((_, idx) => (
-            <Skeleton key={idx} className="h-24 w-full rounded-[18px]" />
+            <Skeleton key={idx} className="h-24 w-full rounded-[12px]" />
           ))
         ) : staff.length === 0 ? (
-          <div className="rounded-[18px] border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="rounded-[12px] border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
             Bu şubede randevuya açık personel kaydı bulunamadı.
           </div>
         ) : (
@@ -57,10 +57,10 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
             return (
               <div
                 key={person.id}
-                className="rounded-[18px] border border-slate-200/80 bg-slate-50/55 p-4 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50 dark:hover:border-amber-400/40"
+                className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/55 p-4 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/50 dark:hover:border-amber-400/40"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#D97706] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 to-orange-100 font-serif text-sm font-bold text-[#C87D55] dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
                     {initials}
                   </div>
 
@@ -70,7 +70,7 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
                         {person.fullName}
                       </h3>
                       {ratingInfo ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-amber-300">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-[#B36A43] dark:text-amber-300">
                           <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                           {ratingInfo.avg}
                           <span className="font-normal opacity-75">({ratingInfo.count})</span>
@@ -94,7 +94,7 @@ export const BranchStaffSection: React.FC<BranchStaffSectionProps> = ({
                     {assignedNames.slice(0, 4).map((srvName) => (
                       <span
                         key={srvName}
-                        className="rounded-full border border-amber-500/25 bg-amber-500/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#B45309] dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-300"
+                        className="rounded-full border border-amber-500/25 bg-amber-500/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#B36A43] dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-300"
                       >
                         {srvName}
                       </span>

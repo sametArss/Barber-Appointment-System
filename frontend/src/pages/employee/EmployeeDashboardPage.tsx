@@ -23,7 +23,7 @@ export const EmployeeDashboardPage: React.FC = () => {
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D97706] dark:text-amber-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C87D55] dark:text-amber-400">
             Çalışan Paneli
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5]">
@@ -36,7 +36,7 @@ export const EmployeeDashboardPage: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          className="h-10 gap-2 rounded-[14px] border-slate-200/90 bg-white/80 dark:border-white/15 dark:bg-slate-900/60"
+          className="h-10 gap-2 rounded-[8px] border-[#E4E4E7] bg-[#FFFFFF] dark:border-white/15 dark:bg-[#141417]"
           onClick={() => void refresh()}
         >
           <RefreshCw className="h-4 w-4" />
@@ -46,13 +46,13 @@ export const EmployeeDashboardPage: React.FC = () => {
 
       {loading ? (
         <div className="grid gap-4 md:grid-cols-3">
-          <Skeleton className="h-28 rounded-[18px]" />
-          <Skeleton className="h-28 rounded-[18px]" />
-          <Skeleton className="h-28 rounded-[18px]" />
+          <Skeleton className="h-28 rounded-[12px]" />
+          <Skeleton className="h-28 rounded-[12px]" />
+          <Skeleton className="h-28 rounded-[12px]" />
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[18px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/15 dark:bg-slate-900/65">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Çalıştığım Şubeler
             </p>
@@ -60,15 +60,15 @@ export const EmployeeDashboardPage: React.FC = () => {
               {workplaces.length}
             </p>
           </div>
-          <div className="rounded-[18px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/15 dark:bg-slate-900/65">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Onay Bekleyen
             </p>
-            <p className="mt-2 font-serif text-3xl font-bold text-[#D97706] dark:text-amber-400">
+            <p className="mt-2 font-serif text-3xl font-bold text-[#C87D55] dark:text-amber-400">
               {pendingCount}
             </p>
           </div>
-          <div className="rounded-[18px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/15 dark:bg-slate-900/65">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Yaklaşan Randevular
             </p>
@@ -81,13 +81,13 @@ export const EmployeeDashboardPage: React.FC = () => {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Store className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+          <Store className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
           <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
             Çalıştığım Yerler
           </h2>
         </div>
         {loading ? (
-          <Skeleton className="h-40 rounded-[18px]" />
+          <Skeleton className="h-40 rounded-[12px]" />
         ) : workplaces.length ? (
           <div className="grid gap-4 lg:grid-cols-2">
             {workplaces.map((workplace) => (
@@ -98,7 +98,7 @@ export const EmployeeDashboardPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-[18px] border border-slate-200/80 bg-white/80 p-6 text-sm text-slate-500 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-400">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 text-sm text-slate-500 dark:border-white/10 dark:bg-[#141417] dark:text-slate-400">
             Hesabına henüz bir çalışma yeri atanmamış. Salon yöneticinle iletişime geç.
           </div>
         )}
@@ -106,13 +106,13 @@ export const EmployeeDashboardPage: React.FC = () => {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <CalendarDays className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+          <CalendarDays className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
           <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
             Yaklaşan Randevular
           </h2>
         </div>
         {loading ? (
-          <Skeleton className="h-36 rounded-[18px]" />
+          <Skeleton className="h-36 rounded-[12px]" />
         ) : upcoming.length ? (
           <div className="space-y-3.5">
             {upcoming.map((appointment) => (
@@ -126,7 +126,7 @@ export const EmployeeDashboardPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-[18px] border border-slate-200/80 bg-white/80 p-6 text-sm text-slate-500 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-400">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 text-sm text-slate-500 dark:border-white/10 dark:bg-[#141417] dark:text-slate-400">
             Yaklaşan randevun bulunmuyor.
           </div>
         )}

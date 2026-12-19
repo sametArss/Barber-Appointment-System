@@ -111,7 +111,7 @@ export const BranchMap: React.FC<BranchMapProps> = ({
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   return (
-    <div className="relative h-[440px] w-full overflow-hidden rounded-[20px] border border-slate-200/90 bg-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)] transition-all dark:border-amber-500/25 dark:bg-[#0F172A] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.75),0_0_30px_-10px_rgba(245,158,11,0.2)] lg:h-[calc(100vh-200px)] lg:min-h-[540px]">
+    <div className="relative h-[440px] w-full overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-white transition-all dark:border-zinc-800 dark:bg-[#0F172A] lg:h-[calc(100vh-200px)] lg:min-h-[540px]">
       <MapContainer
         center={center}
         zoom={14}

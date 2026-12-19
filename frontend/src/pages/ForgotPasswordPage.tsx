@@ -98,7 +98,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ornek@mail.com"
-                  className="h-12 w-full rounded-[16px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -106,7 +106,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Button
               type="submit"
               isLoading={loading}
-              className="h-12 w-full gap-2 rounded-[16px] bg-[#D97706] font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
             >
               <KeyRound className="h-4 w-4" />
               Sıfırlama Kodu Gönder
@@ -132,7 +132,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="123456"
-                  className="h-12 w-full rounded-[16px] border border-slate-200 bg-slate-50 pl-11 pr-4 font-mono text-sm tracking-widest text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 font-mono text-sm tracking-widest text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -153,7 +153,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="h-12 w-full rounded-[16px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-12 w-full rounded-[8px] border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Button
               type="submit"
               isLoading={loading}
-              className="h-12 w-full gap-2 rounded-[16px] bg-[#D97706] font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="h-12 w-full gap-2 rounded-[8px] bg-[#C87D55] font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
             >
               Şifremi Güncelle
             </Button>
@@ -176,7 +176,7 @@ export const ForgotPasswordPage: React.FC = () => {
           </form>
         )}
 
-        <div className="mt-6 border-t border-slate-200/80 pt-4 text-center dark:border-white/10">
+        <div className="mt-6 border-t border-[#E4E4E7] pt-4 text-center dark:border-white/10">
           <Link
             to="/login"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 hover:text-amber-700 dark:text-amber-400"

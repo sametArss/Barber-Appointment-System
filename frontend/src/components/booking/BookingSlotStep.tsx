@@ -43,7 +43,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-          <Calendar className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+          <Calendar className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
           Tarih ve Saat Seçimi
         </h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -57,7 +57,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
         value={selectedDate}
         min={dateOptions[0].value}
         onChange={(e) => onSelectDate(e.target.value)}
-        className="h-10 rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-medium text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
+        className="h-10 rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-medium text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100"
       />
     </div>
 
@@ -71,10 +71,10 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
             type="button"
             onClick={() => onSelectDate(d.value)}
             className={cn(
-              'flex min-w-[74px] cursor-pointer select-none flex-col items-center rounded-[16px] border px-3 py-2.5 transition-all active:scale-95',
+              'flex min-w-[74px] cursor-pointer select-none flex-col items-center rounded-[8px] border px-3 py-2.5 transition-all active:scale-95',
               active
-                ? 'border-[#D97706] bg-[#D97706] font-bold text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.3)]'
-                : 'border-slate-200/90 bg-slate-50/70 text-slate-700 hover:border-amber-400/60 hover:bg-white dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:border-amber-400/40',
+                ? 'border-[#C87D55] bg-[#C87D55] font-bold text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                : 'border-[#E4E4E7] bg-slate-50/70 text-slate-700 hover:border-amber-400/60 hover:bg-white dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:border-amber-400/40',
             )}
           >
             <span className="text-[10px] font-semibold uppercase">{d.dayName}</span>
@@ -92,7 +92,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
         Müsait
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="h-3 w-3 rounded bg-[#D97706] dark:bg-amber-500" />
+        <span className="h-3 w-3 rounded bg-[#C87D55] dark:bg-amber-500" />
         Seçili
       </span>
       <span className="inline-flex items-center gap-1.5">
@@ -109,11 +109,11 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
     {loadingSlots ? (
       <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
         {Array.from({ length: 10 }).map((_, i) => (
-          <Skeleton key={i} className="h-14 w-full rounded-[14px]" />
+          <Skeleton key={i} className="h-14 w-full rounded-[8px]" />
         ))}
       </div>
     ) : slotGrid.isClosedDay ? (
-      <div className="rounded-[18px] border border-slate-200/80 bg-slate-50/80 p-8 text-center dark:border-white/10 dark:bg-slate-950/60">
+      <div className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/80 p-8 text-center dark:border-white/10 dark:bg-slate-950/60">
         <p className="font-serif text-base font-semibold text-slate-900 dark:text-white">
           Personel seçilen günde çalışmamaktadır
         </p>
@@ -122,7 +122,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
         </p>
       </div>
     ) : slotGrid.items.length === 0 ? (
-      <div className="rounded-[18px] border border-slate-200/80 bg-slate-50/80 p-8 text-center dark:border-white/10 dark:bg-slate-950/60">
+      <div className="rounded-[12px] border border-[#E4E4E7] bg-slate-50/80 p-8 text-center dark:border-white/10 dark:bg-slate-950/60">
         <p className="font-serif text-base font-semibold text-slate-900 dark:text-white">
           Bu tarih için müsait saat bulunamadı
         </p>
@@ -140,7 +140,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
                 type="button"
                 disabled
                 title="Öğle molası aralığı"
-                className="flex cursor-not-allowed flex-col items-center justify-center rounded-[14px] border border-amber-300/60 bg-amber-50/80 px-2 py-2.5 text-amber-800/75 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300/70"
+                className="flex cursor-not-allowed flex-col items-center justify-center rounded-[8px] border border-amber-300/60 bg-amber-50/80 px-2 py-2.5 text-amber-800/75 dark:border-zinc-800 dark:bg-amber-500/10 dark:text-amber-300/70"
               >
                 <span className="text-xs font-semibold line-through">{item.startLabel}</span>
                 <span className="mt-0.5 inline-flex items-center gap-1 text-[10px]">
@@ -158,7 +158,7 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
                 type="button"
                 disabled
                 title="Bu saat aralığı dolu veya geçmiş"
-                className="flex cursor-not-allowed flex-col items-center justify-center rounded-[14px] border border-slate-200/70 bg-slate-100/80 px-2 py-2.5 text-slate-400 dark:border-white/5 dark:bg-slate-950/40 dark:text-slate-600"
+                className="flex cursor-not-allowed flex-col items-center justify-center rounded-[8px] border border-[#E4E4E7] bg-slate-100/80 px-2 py-2.5 text-slate-400 dark:border-white/5 dark:bg-slate-950/40 dark:text-slate-600"
               >
                 <span className="text-xs font-semibold line-through">{item.startLabel}</span>
                 <span className="mt-0.5 text-[10px]">Dolu</span>
@@ -173,10 +173,10 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
               type="button"
               onClick={() => onSelectSlot(item.slot)}
               className={cn(
-                'flex cursor-pointer select-none flex-col items-center justify-center rounded-[14px] border px-2 py-2.5 transition-all active:scale-95',
+                'flex cursor-pointer select-none flex-col items-center justify-center rounded-[8px] border px-2 py-2.5 transition-all active:scale-95',
                 isSelected
-                  ? 'border-[#D97706] bg-[#D97706] font-bold text-white shadow-md shadow-amber-600/30 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)]'
-                  : 'border-slate-200/90 bg-white text-slate-900 hover:border-[#D97706]/60 hover:bg-amber-50/50 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10',
+                  ? 'border-[#C87D55] bg-[#C87D55] font-bold text-white shadow-md shadow-amber-600/30 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  : 'border-[#E4E4E7] bg-white text-slate-900 hover:border-[#C87D55]/60 hover:bg-amber-50/50 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/10',
               )}
             >
               <span className="text-sm font-bold">{item.startLabel}</span>
@@ -197,14 +197,14 @@ export const BookingSlotStep: React.FC<BookingSlotStepProps> = ({
     )}
 
     <div className="flex items-center justify-between border-t border-slate-100 pt-5 dark:border-white/10">
-      <Button variant="outline" onClick={onBack} className="h-11 gap-2 rounded-[14px]">
+      <Button variant="outline" onClick={onBack} className="h-11 gap-2 rounded-[8px]">
         <ArrowLeft className="h-4 w-4" />
         Berbere Dön
       </Button>
       <Button
         disabled={!selectedSlot}
         onClick={onNext}
-        className="h-11 gap-2 rounded-[14px] bg-[#D97706] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+        className="h-11 gap-2 rounded-[8px] bg-[#C87D55] px-6 font-semibold text-white shadow-md shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
       >
         Özeti Görüntüle
         <ArrowRight className="h-4 w-4" />

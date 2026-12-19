@@ -27,7 +27,7 @@ const getNotificationIcon = (item: NotificationResponse) => {
     case 2: // AppointmentCreated
       return {
         icon: CalendarPlus,
-        boxClass: 'border-amber-500/30 bg-amber-500/12 text-[#D97706] dark:text-amber-400',
+        boxClass: 'border-amber-500/30 bg-amber-500/12 text-[#C87D55] dark:text-amber-400',
       };
     case 3: // AppointmentConfirmed
       return {
@@ -47,7 +47,7 @@ const getNotificationIcon = (item: NotificationResponse) => {
     default:
       return {
         icon: Bell,
-        boxClass: 'border-amber-500/25 bg-amber-500/10 text-[#D97706] dark:text-amber-400',
+        boxClass: 'border-amber-500/25 bg-amber-500/10 text-[#C87D55] dark:text-amber-400',
       };
   }
 };
@@ -210,18 +210,18 @@ export const NotificationBell: React.FC = () => {
         type="button"
         onClick={() => void handleToggle()}
         aria-label="Bildirimler"
-        className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-white/85 text-slate-600 shadow-sm transition-colors hover:border-amber-500/50 hover:text-[#D97706] dark:border-white/15 dark:bg-slate-900/75 dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:text-amber-400"
+        className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-slate-600 shadow-sm transition-colors hover:border-amber-500/50 hover:text-[#C87D55] dark:border-white/15 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:text-amber-400"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D97706] px-1 text-[9px] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C87D55] px-1 text-[9px] font-bold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2.5 w-[380px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[20px] border border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-amber-500/25 dark:bg-slate-900/95">
+        <div className="absolute right-0 z-50 mt-2.5 w-[380px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] shadow-2xl dark:border-zinc-800 dark:bg-slate-900/95">
           {/* Header */}
           <div className="border-b border-slate-100 px-4 py-3.5 dark:border-white/10">
             <div className="flex items-center justify-between gap-2">
@@ -230,7 +230,7 @@ export const NotificationBell: React.FC = () => {
                   Bildirimler
                 </span>
                 {unreadCount > 0 && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-[#B45309] dark:text-amber-300">
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-[#B36A43] dark:text-amber-300">
                     {unreadCount} yeni
                   </span>
                 )}
@@ -240,7 +240,7 @@ export const NotificationBell: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleMarkAllAsRead()}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#D97706] hover:underline dark:text-amber-400"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   Tümünü Oku
@@ -249,7 +249,7 @@ export const NotificationBell: React.FC = () => {
             </div>
 
             {/* Filter Tabs */}
-            <div className="mt-2.5 inline-flex rounded-xl border border-slate-200/80 bg-slate-50/80 p-0.5 dark:border-white/10 dark:bg-slate-950/60">
+            <div className="mt-2.5 inline-flex rounded-xl border border-[#E4E4E7] bg-slate-50/80 p-0.5 dark:border-white/10 dark:bg-slate-950/60">
               <button
                 type="button"
                 onClick={() => handleSwitchTab('all')}
@@ -318,7 +318,7 @@ export const NotificationBell: React.FC = () => {
                             {item.title}
                           </p>
                           {!item.isRead && (
-                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D97706] dark:bg-amber-400" />
+                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#C87D55] dark:bg-amber-400" />
                           )}
                         </div>
                         <p className="mt-1 whitespace-normal break-words text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -343,7 +343,7 @@ export const NotificationBell: React.FC = () => {
                       type="button"
                       disabled={loadingMore}
                       onClick={() => void handleLoadMore()}
-                      className="w-full cursor-pointer rounded-xl border border-slate-200/80 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-500/40 hover:text-amber-700 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:text-amber-300"
+                      className="w-full cursor-pointer rounded-xl border border-[#E4E4E7] py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-500/40 hover:text-amber-700 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:text-amber-300"
                     >
                       {loadingMore ? 'Yükleniyor...' : 'Daha Fazla Bildirim Yükle'}
                     </button>

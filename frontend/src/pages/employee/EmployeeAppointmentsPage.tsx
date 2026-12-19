@@ -70,7 +70,7 @@ export const EmployeeAppointmentsPage: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          className="h-10 gap-2 rounded-[14px] border-slate-200/90 bg-white/80 px-4 text-xs font-semibold dark:border-white/15 dark:bg-slate-900/60"
+          className="h-10 gap-2 rounded-[8px] border-[#E4E4E7] bg-[#FFFFFF] px-4 text-xs font-semibold dark:border-white/15 dark:bg-[#141417]"
           onClick={() => void refresh()}
         >
           <RefreshCw className="h-3.5 w-3.5" />
@@ -87,10 +87,10 @@ export const EmployeeAppointmentsPage: React.FC = () => {
               type="button"
               onClick={() => setFilter(tab.value)}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-2 rounded-[14px] border px-4 py-2 text-xs font-semibold transition-all duration-200',
+                'inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-4 py-2 text-xs font-semibold transition-all duration-200',
                 isActive
-                  ? 'border-[#D97706] bg-[#D97706] text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.3)]'
-                  : 'border-slate-200/90 bg-transparent text-slate-600 hover:border-amber-500/40 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white',
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  : 'border-[#E4E4E7] bg-transparent text-slate-600 hover:border-amber-500/40 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white',
               )}
             >
               <span>{tab.label}</span>
@@ -111,8 +111,8 @@ export const EmployeeAppointmentsPage: React.FC = () => {
 
       {loading ? (
         <div className="space-y-3.5">
-          <Skeleton className="h-28 rounded-[16px]" />
-          <Skeleton className="h-28 rounded-[16px]" />
+          <Skeleton className="h-28 rounded-[8px]" />
+          <Skeleton className="h-28 rounded-[8px]" />
         </div>
       ) : filtered.length ? (
         <div className="space-y-3.5">
@@ -133,7 +133,7 @@ export const EmployeeAppointmentsPage: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="rounded-[20px] border border-slate-200/80 bg-white/80 p-10 text-center backdrop-blur-xl dark:border-amber-500/15 dark:bg-slate-900/60">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <UserRound className="mx-auto h-9 w-9 text-slate-400 dark:text-slate-500" />
           <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900 dark:text-white">
             Bu filtrede randevu yok

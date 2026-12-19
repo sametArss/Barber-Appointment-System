@@ -33,7 +33,7 @@ export const NoShowConfirmModal: React.FC<NoShowConfirmModalProps> = ({
       aria-labelledby="noshow-confirm-title"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-md rounded-[22px] border border-orange-500/35 bg-white p-6 shadow-2xl dark:border-orange-500/30 dark:bg-slate-900">
+      <div className="relative w-full max-w-md rounded-[12px] border border-orange-500/35 bg-white p-6 shadow-2xl dark:border-orange-500/30 dark:bg-slate-900">
         <button
           type="button"
           onClick={onCancel}
@@ -61,7 +61,7 @@ export const NoShowConfirmModal: React.FC<NoShowConfirmModalProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-slate-950/60">
+        <div className="mt-4 space-y-2 rounded-2xl border border-[#E4E4E7] bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-slate-950/60">
           <div className="flex items-center justify-between gap-2">
             <span className="text-slate-500 dark:text-slate-400">Müşteri</span>
             <span className="font-semibold text-slate-900 dark:text-white">
@@ -76,7 +76,7 @@ export const NoShowConfirmModal: React.FC<NoShowConfirmModalProps> = ({
           </div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-slate-500 dark:text-slate-400">Tarih &amp; Saat</span>
-            <span className="font-semibold text-[#D97706] dark:text-amber-400">
+            <span className="font-semibold text-[#C87D55] dark:text-amber-400">
               {formattedDate}
             </span>
           </div>

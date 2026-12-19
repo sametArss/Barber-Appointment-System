@@ -159,7 +159,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
       </div>
 
       {/* İletişim & Sahip Kartı */}
-      <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+      <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
         <CardContent className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex items-start gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-400">
@@ -234,7 +234,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
 
       {/* İşletme Genel Randevu & Ciro KPI Kartları */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+        <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Toplam Randevu</span>
@@ -249,7 +249,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-emerald-500/20 dark:bg-slate-900/65">
+        <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-emerald-500/20 dark:bg-[#141417]">
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Yapılan (Tamamlanan)</span>
@@ -262,7 +262,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-red-500/20 dark:bg-slate-900/65">
+        <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-red-500/20 dark:bg-[#141417]">
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>İptal / Gelinmeyen</span>
@@ -277,7 +277,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+        <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Bekleyen / Onaylı</span>
@@ -290,7 +290,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/20 dark:bg-slate-900/65">
+        <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Toplam Ciro</span>
@@ -341,7 +341,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
             {detail.branches.map((br) => (
               <Card
                 key={br.id}
-                className="rounded-2xl border-slate-200/80 bg-white/90 transition hover:border-amber-500/40 dark:border-amber-500/15 dark:bg-slate-900/65"
+                className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] transition hover:border-amber-500/40 dark:border-zinc-800 dark:bg-[#141417]"
               >
                 <CardContent className="space-y-4 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -366,7 +366,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                       href={`/branch/${br.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-700 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#C87D55] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-700 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Salon Sitesini Ziyaret Et
@@ -397,7 +397,7 @@ export const SuperAdminBusinessDetailPage: React.FC = () => {
                   </div>
 
                   {/* Şube Randevu Kırılımı */}
-                  <div className="grid grid-cols-4 gap-2 rounded-xl border border-slate-200/70 bg-slate-50/70 p-3 text-center dark:border-white/10 dark:bg-slate-950/50">
+                  <div className="grid grid-cols-4 gap-2 rounded-xl border border-[#E4E4E7] bg-slate-50/70 p-3 text-center dark:border-white/10 dark:bg-slate-950/50">
                     <div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">Toplam</p>
                       <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">

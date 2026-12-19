@@ -104,7 +104,7 @@ export const SuperAdminPlansPage: React.FC = () => {
 
         <Button
           onClick={openCreateModal}
-          className="h-10 gap-2 rounded-xl bg-[#D97706] text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+          className="h-10 gap-2 rounded-xl bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
         >
           <Plus className="h-4 w-4" />
           Yeni Paket Oluştur
@@ -122,7 +122,7 @@ export const SuperAdminPlansPage: React.FC = () => {
           {plans.map((plan) => (
             <Card
               key={plan.id}
-              className="flex flex-col justify-between rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65"
+              className="flex flex-col justify-between rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]"
             >
               <CardHeader>
                 <div className="flex items-start justify-between gap-2">
@@ -201,7 +201,7 @@ export const SuperAdminPlansPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <Card className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] bg-white dark:bg-slate-900">
+          <Card className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] bg-white dark:bg-slate-900">
             <form onSubmit={handleSave}>
               <CardHeader className="relative">
                 <button
@@ -362,7 +362,7 @@ export const SuperAdminPlansPage: React.FC = () => {
                   <Button
                     type="submit"
                     isLoading={saving}
-                    className="bg-[#D97706] text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                    className="bg-[#C87D55] text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                   >
                     Kaydet
                   </Button>

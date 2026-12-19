@@ -47,7 +47,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D97706] dark:text-amber-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C87D55] dark:text-amber-400">
             SaaS Platform Kontrol Merkezi
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5]">
@@ -79,7 +79,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -96,7 +96,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -113,7 +113,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -130,7 +130,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -148,7 +148,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -165,7 +165,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+            <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -198,7 +198,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
             loading={loading}
           />
 
-          <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+          <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="font-serif text-lg">Son Katılan İşletmeler</CardTitle>
               <Link
@@ -222,7 +222,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/superadmin/businesses/${biz.id}`}
-                          className="truncate font-semibold text-slate-900 transition hover:text-[#D97706] dark:text-white dark:hover:text-amber-400"
+                          className="truncate font-semibold text-slate-900 transition hover:text-[#C87D55] dark:text-white dark:hover:text-amber-400"
                         >
                           {biz.name}
                         </Link>

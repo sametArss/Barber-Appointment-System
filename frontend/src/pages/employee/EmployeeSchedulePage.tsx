@@ -343,7 +343,7 @@ export const EmployeeSchedulePage: React.FC = () => {
       {/* Editorial Header */}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
             Zaman Planlaması
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
@@ -358,7 +358,7 @@ export const EmployeeSchedulePage: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          className="h-10 gap-2 rounded-[14px] px-4 text-xs font-semibold"
+          className="h-10 gap-2 rounded-[8px] px-4 text-xs font-semibold"
           onClick={() => {
             void refresh();
             void loadSchedule(selectedWorkplace);
@@ -372,7 +372,7 @@ export const EmployeeSchedulePage: React.FC = () => {
       {/* Step 1: Select Branch */}
       <section className="space-y-3">
         <div className="flex items-center gap-2">
-          <Store className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+          <Store className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
           <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">
             1. Planlayacağın Şubeyi Seç
           </h2>
@@ -380,11 +380,11 @@ export const EmployeeSchedulePage: React.FC = () => {
 
         {loading ? (
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            <Skeleton className="h-24 rounded-[18px]" />
-            <Skeleton className="h-24 rounded-[18px]" />
+            <Skeleton className="h-24 rounded-[12px]" />
+            <Skeleton className="h-24 rounded-[12px]" />
           </div>
         ) : workplaces.length === 0 ? (
-          <div className="rounded-[20px] border border-slate-200/80 bg-white/85 p-10 text-center dark:border-white/10 dark:bg-slate-900/65">
+          <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center dark:border-white/10 dark:bg-[#141417]">
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Henüz atanmış bir şuben bulunmuyor.
             </p>
@@ -402,10 +402,10 @@ export const EmployeeSchedulePage: React.FC = () => {
                   type="button"
                   onClick={() => handleSelectWorkplace(key)}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between gap-3 rounded-[18px] border p-4 text-left transition-all',
+                    'flex cursor-pointer items-center justify-between gap-3 rounded-[12px] border p-4 text-left transition-all',
                     isSelected
-                      ? 'border-[#D97706] bg-amber-50/80 ring-2 ring-amber-500/25 dark:border-amber-400 dark:bg-amber-500/12'
-                      : 'border-slate-200/80 bg-white/85 hover:border-amber-400/50 dark:border-white/10 dark:bg-slate-900/65',
+                      ? 'border-[#C87D55] bg-amber-50/80 ring-2 ring-amber-500/25 dark:border-amber-400 dark:bg-amber-500/12'
+                      : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-amber-400/50 dark:border-white/10 dark:bg-[#141417]',
                   )}
                 >
                   <div className="min-w-0">
@@ -417,7 +417,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                     </p>
                   </div>
                   {isSelected && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#D97706] px-2.5 py-0.5 text-[10px] font-bold text-white dark:bg-amber-500 dark:text-slate-950">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C87D55] px-2.5 py-0.5 text-[10px] font-bold text-white dark:bg-amber-500 dark:text-slate-950">
                       <Check className="h-3 w-3" />
                       Seçili
                     </span>
@@ -434,22 +434,22 @@ export const EmployeeSchedulePage: React.FC = () => {
           {/* Left: Weekly Schedule & Multiple Breaks */}
           <form
             onSubmit={handleSaveHours}
-            className="space-y-5 rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 lg:col-span-7"
+            className="space-y-5 rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] lg:col-span-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-white/10">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] dark:text-amber-400">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
                   {selectedWorkplace.branchName}
                 </p>
                 <h2 className="mt-0.5 flex items-center gap-2 font-serif text-xl font-bold text-slate-900 dark:text-white">
-                  <Clock className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+                  <Clock className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
                   Haftalık Mesai &amp; Molalar
                 </h2>
               </div>
 
               <div className="flex items-center gap-2.5">
                 {hasUnsavedHours && (
-                  <span className="rounded-full border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-amber-300">
+                  <span className="rounded-full border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-[11px] font-semibold text-[#B36A43] dark:text-amber-300">
                     Kaydedilmedi
                   </span>
                 )}
@@ -457,7 +457,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                   type="submit"
                   size="sm"
                   isLoading={savingHours}
-                  className="h-10 gap-1.5 rounded-[12px] bg-[#D97706] px-4 text-xs font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                  className="h-10 gap-1.5 rounded-[12px] bg-[#C87D55] px-4 text-xs font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
                 >
                   <Save className="h-3.5 w-3.5" />
                   Mesaiyi Kaydet
@@ -467,9 +467,9 @@ export const EmployeeSchedulePage: React.FC = () => {
 
             {loadingSchedule ? (
               <div className="space-y-3">
-                <Skeleton className="h-16 rounded-[16px]" />
-                <Skeleton className="h-16 rounded-[16px]" />
-                <Skeleton className="h-16 rounded-[16px]" />
+                <Skeleton className="h-16 rounded-[8px]" />
+                <Skeleton className="h-16 rounded-[8px]" />
+                <Skeleton className="h-16 rounded-[8px]" />
               </div>
             ) : (
               <div className="space-y-3">
@@ -477,10 +477,10 @@ export const EmployeeSchedulePage: React.FC = () => {
                   <div
                     key={day.dayOfWeek}
                     className={cn(
-                      'rounded-[16px] border p-4 transition-colors',
+                      'rounded-[8px] border p-4 transition-colors',
                       day.active
                         ? 'border-amber-500/30 bg-amber-50/35 dark:border-amber-400/25 dark:bg-amber-500/5'
-                        : 'border-slate-200/80 bg-slate-50/50 dark:border-white/10 dark:bg-slate-950/40',
+                        : 'border-[#E4E4E7] bg-slate-50/50 dark:border-white/10 dark:bg-slate-950/40',
                     )}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -489,7 +489,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                           type="checkbox"
                           checked={day.active}
                           onChange={(e) => updateDay(day.dayOfWeek, { active: e.target.checked })}
-                          className="h-4 w-4 accent-[#D97706]"
+                          className="h-4 w-4 accent-[#C87D55]"
                         />
                         {day.label}
                       </label>
@@ -522,10 +522,10 @@ export const EmployeeSchedulePage: React.FC = () => {
                         {day.breaks.map((brk, idx) => (
                           <div
                             key={idx}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-2 dark:border-white/10 dark:bg-slate-950/60"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-2 dark:border-white/10 dark:bg-slate-950/60"
                           >
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                              <Coffee className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                              <Coffee className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
                               Mola / Kapalı Aralık #{idx + 1}
                             </span>
                             <div className="flex items-center gap-2">
@@ -561,7 +561,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => addBreak(day.dayOfWeek)}
-                          className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#D97706] hover:underline dark:text-amber-400"
+                          className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Mola / Kapalı Saat Aralığı Ekle
@@ -575,13 +575,13 @@ export const EmployeeSchedulePage: React.FC = () => {
           </form>
 
           {/* Right: One-Time Specific Time-Range Block / Leave */}
-          <div className="space-y-5 rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_20px_55px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 lg:col-span-5">
+          <div className="space-y-5 rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] lg:col-span-5">
             <div className="border-b border-slate-100 pb-4 dark:border-white/10">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] dark:text-amber-400">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
                 Tek Seferlik Blok
               </p>
               <h2 className="mt-0.5 flex items-center gap-2 font-serif text-xl font-bold text-slate-900 dark:text-white">
-                <CalendarOff className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+                <CalendarOff className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
                 Özel Saat Kapat / İzin
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -600,16 +600,16 @@ export const EmployeeSchedulePage: React.FC = () => {
                   value={blockDate}
                   onChange={(e) => setBlockDate(e.target.value)}
                   required
-                  className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
                 />
               </div>
 
-              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-200">
+              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#E4E4E7] bg-slate-50/70 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-200">
                 <input
                   type="checkbox"
                   checked={fullDay}
                   onChange={(e) => setFullDay(e.target.checked)}
-                  className="h-4 w-4 accent-[#D97706]"
+                  className="h-4 w-4 accent-[#C87D55]"
                 />
                 Tüm günü kapat (Tam gün izin)
               </label>
@@ -625,7 +625,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                       value={blockStart}
                       onChange={(e) => setBlockStart(e.target.value)}
                       required
-                      className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
+                      className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
                     />
                   </div>
                   <div>
@@ -637,7 +637,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                       value={blockEnd}
                       onChange={(e) => setBlockEnd(e.target.value)}
                       required
-                      className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
+                      className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3 text-xs font-semibold text-slate-900 dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -653,14 +653,14 @@ export const EmployeeSchedulePage: React.FC = () => {
                   value={blockReason}
                   onChange={(e) => setBlockReason(e.target.value)}
                   placeholder="Örn. Doktor randevusu, özel iş..."
-                  className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
+                  className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100"
                 />
               </div>
 
               <Button
                 type="submit"
                 isLoading={addingBlock}
-                className="h-10 w-full gap-1.5 rounded-[14px] bg-[#D97706] text-xs font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+                className="h-10 w-full gap-1.5 rounded-[8px] bg-[#C87D55] text-xs font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
               >
                 <CalendarOff className="h-3.5 w-3.5" />
                 Bu Saat Aralığını Kapat
@@ -685,7 +685,7 @@ export const EmployeeSchedulePage: React.FC = () => {
                     return (
                       <div
                         key={ex.id}
-                        className="flex items-start justify-between gap-2 rounded-[14px] border border-orange-500/25 bg-orange-50/60 p-3 text-xs dark:border-orange-500/20 dark:bg-orange-500/10"
+                        className="flex items-start justify-between gap-2 rounded-[8px] border border-orange-500/25 bg-orange-50/60 p-3 text-xs dark:border-orange-500/20 dark:bg-orange-500/10"
                       >
                         <div className="min-w-0">
                           <p className="font-bold text-slate-900 dark:text-white">
@@ -739,7 +739,7 @@ export const EmployeeSchedulePage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <div className="relative w-full max-w-md rounded-[22px] border border-orange-500/35 bg-white p-6 shadow-2xl dark:border-orange-500/30 dark:bg-slate-900">
+          <div className="relative w-full max-w-md rounded-[12px] border border-orange-500/35 bg-white p-6 shadow-2xl dark:border-orange-500/30 dark:bg-slate-900">
             <button
               type="button"
               onClick={() => setConflictPrompt(null)}

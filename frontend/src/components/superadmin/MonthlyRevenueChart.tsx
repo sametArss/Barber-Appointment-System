@@ -36,7 +36,7 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
   const isPositive = (changePercent ?? 0) >= 0;
 
   return (
-    <Card className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65">
+    <Card className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
       <CardHeader className="flex flex-wrap items-center justify-between gap-3 pb-3">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 font-serif text-lg">
@@ -129,8 +129,8 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
                         pt.revenue === 0
                           ? 'bg-slate-300/60 dark:bg-slate-700/40'
                           : isCurrent
-                            ? 'bg-gradient-to-t from-[#D97706] to-amber-400 shadow-md shadow-amber-500/25'
-                            : 'bg-gradient-to-t from-amber-600/80 to-amber-400/80 group-hover:from-[#D97706] group-hover:to-amber-400'
+                            ? 'bg-gradient-to-t from-[#C87D55] to-amber-400 shadow-md shadow-amber-500/25'
+                            : 'bg-gradient-to-t from-amber-600/80 to-amber-400/80 group-hover:from-[#C87D55] group-hover:to-amber-400'
                       }`}
                     />
                   </div>
@@ -139,7 +139,7 @@ export const MonthlyRevenueChart: React.FC<MonthlyRevenueChartProps> = ({
                     <span
                       className={`block text-[11px] font-semibold ${
                         isCurrent
-                          ? 'text-[#D97706] dark:text-amber-400'
+                          ? 'text-[#C87D55] dark:text-amber-400'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >

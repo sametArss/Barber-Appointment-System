@@ -197,7 +197,7 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
             return (
               <div
                 key={item.id}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 dark:border-white/10 dark:bg-slate-950"
+                className="group relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-slate-100 dark:border-white/10 dark:bg-slate-950"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   {imgUrl && (
@@ -217,7 +217,7 @@ export const MediaGalleryManager: React.FC<MediaGalleryManagerProps> = ({
                   </span>
                 )}
 
-                <div className="flex items-center justify-between gap-1 bg-white/95 p-2 dark:bg-slate-900/95">
+                <div className="flex items-center justify-between gap-1 bg-[#FFFFFF] p-2 dark:bg-slate-900/95">
                   <button
                     type="button"
                     disabled={item.isCover || busyId === item.id}

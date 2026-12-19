@@ -108,15 +108,15 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
   const displayRating = hoverRating || rating;
 
   return (
-    <section className="rounded-[26px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8)] sm:p-8">
+    <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8">
       {/* Section Header */}
       <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D55] dark:text-amber-400">
             Doğrulanmış Deneyimler
           </p>
           <h2 className="mt-1 flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white sm:text-3xl">
-            <MessageSquare className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+            <MessageSquare className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
             Müşteri Değerlendirmeleri
           </h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -128,7 +128,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
           <Button
             size="sm"
             onClick={() => setShowForm((prev) => !prev)}
-            className="h-10 gap-2 rounded-[14px] bg-[#D97706] px-4 text-xs font-semibold text-white shadow-sm hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+            className="h-10 gap-2 rounded-[8px] bg-[#C87D55] px-4 text-xs font-semibold text-white shadow-sm hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
           >
             <Star className="h-3.5 w-3.5 fill-current" />
             {showForm ? 'Formu Kapat' : 'Değerlendirme Yaz'}
@@ -140,7 +140,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
       {showForm && eligibleAppointments.length > 0 && (
         <form
           onSubmit={handleSubmitReview}
-          className="mt-6 space-y-4 rounded-[20px] border border-amber-500/30 bg-amber-50/60 p-5 dark:border-amber-400/25 dark:bg-amber-500/8"
+          className="mt-6 space-y-4 rounded-[12px] border border-amber-500/30 bg-amber-50/60 p-5 dark:border-amber-400/25 dark:bg-amber-500/8"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -192,7 +192,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
                 </button>
               ))}
             </div>
-            <span className="rounded-full border border-amber-500/30 bg-white px-3 py-1 text-xs font-bold text-[#B45309] dark:bg-slate-900 dark:text-amber-300">
+            <span className="rounded-full border border-amber-500/30 bg-white px-3 py-1 text-xs font-bold text-[#B36A43] dark:bg-slate-900 dark:text-amber-300">
               {displayRating} / 5 · {RATING_LABELS[displayRating]}
             </span>
           </div>
@@ -203,7 +203,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Hizmet kalitesi, hijyen ve berber deneyimin nasıldı? (İsteğe bağlı)"
-            className="w-full rounded-[14px] border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
+            className="w-full rounded-[8px] border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
           />
 
           <div className="flex justify-end gap-2">
@@ -220,7 +220,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
               type="submit"
               size="sm"
               isLoading={submitting}
-              className="gap-1.5 rounded-[12px] bg-[#D97706] px-5 text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+              className="gap-1.5 rounded-[12px] bg-[#C87D55] px-5 text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
             >
               <Send className="h-3.5 w-3.5" />
               Yorumu Yayınla
@@ -231,8 +231,8 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
 
       {/* Rating Breakdown Dashboard */}
       {!loading && stats.total > 0 && (
-        <div className="mt-6 grid gap-6 rounded-[20px] border border-slate-200/80 bg-slate-50/70 p-5 dark:border-white/10 dark:bg-slate-950/50 md:grid-cols-[220px_minmax(0,1fr)] md:items-center">
-          <div className="flex flex-col items-center justify-center border-b border-slate-200/70 pb-5 text-center dark:border-white/10 md:border-b-0 md:border-r md:pb-0 md:pr-6">
+        <div className="mt-6 grid gap-6 rounded-[12px] border border-[#E4E4E7] bg-slate-50/70 p-5 dark:border-white/10 dark:bg-slate-950/50 md:grid-cols-[220px_minmax(0,1fr)] md:items-center">
+          <div className="flex flex-col items-center justify-center border-b border-[#E4E4E7] pb-5 text-center dark:border-white/10 md:border-b-0 md:border-r md:pb-0 md:pr-6">
             <span className="font-serif text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
               {stats.avg?.toFixed(1)}
             </span>
@@ -275,7 +275,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
                 </span>
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#D97706] to-amber-400 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#C87D55] to-amber-400 transition-all duration-500"
                     style={{ width: `${row.percent}%` }}
                   />
                 </div>
@@ -302,7 +302,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
                   className={cn(
                     'inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
                     active
-                      ? 'border-[#D97706] bg-[#D97706] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                      ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
                       : 'border-slate-200 bg-white text-slate-600 hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-300',
                   )}
                 >
@@ -333,11 +333,11 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
       <div className="mt-6">
         {loading ? (
           <div className="grid gap-4 md:grid-cols-2">
-            <Skeleton className="h-32 w-full rounded-[18px]" />
-            <Skeleton className="h-32 w-full rounded-[18px]" />
+            <Skeleton className="h-32 w-full rounded-[12px]" />
+            <Skeleton className="h-32 w-full rounded-[12px]" />
           </div>
         ) : reviews.length === 0 ? (
-          <div className="rounded-[20px] border border-dashed border-slate-200 py-12 text-center dark:border-white/10">
+          <div className="rounded-[12px] border border-dashed border-slate-200 py-12 text-center dark:border-white/10">
             <Star className="mx-auto h-9 w-9 text-amber-500/45" />
             <h3 className="mt-3 font-serif text-lg font-semibold text-slate-900 dark:text-white">
               Henüz değerlendirme yapılmamış
@@ -347,7 +347,7 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
             </p>
           </div>
         ) : filteredReviews.length === 0 ? (
-          <div className="rounded-[18px] border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="rounded-[12px] border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
             Seçili filtrelere uygun yorum bulunamadı.
           </div>
         ) : (
@@ -368,12 +368,12 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
               return (
                 <article
                   key={rev.id}
-                  className="flex flex-col justify-between rounded-[18px] border border-slate-200/80 bg-slate-50/55 p-5 transition-colors hover:border-amber-500/35 dark:border-white/10 dark:bg-slate-950/50"
+                  className="flex flex-col justify-between rounded-[12px] border border-[#E4E4E7] bg-slate-50/55 p-5 transition-colors hover:border-amber-500/35 dark:border-white/10 dark:bg-slate-950/50"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 font-serif text-xs font-bold text-[#B45309] dark:text-amber-300">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 font-serif text-xs font-bold text-[#B36A43] dark:text-amber-300">
                           {initials}
                         </div>
                         <div>
@@ -420,11 +420,11 @@ export const BranchReviewsSection: React.FC<BranchReviewsSectionProps> = ({
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/60 pt-3 text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
                     <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 dark:bg-slate-900">
-                      <Scissors className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                      <Scissors className="h-3 w-3 text-[#C87D55] dark:text-amber-400" />
                       {rev.serviceName}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 dark:bg-slate-900">
-                      <UserCheck className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                      <UserCheck className="h-3 w-3 text-[#C87D55] dark:text-amber-400" />
                       {rev.staffFullName}
                     </span>
                   </div>

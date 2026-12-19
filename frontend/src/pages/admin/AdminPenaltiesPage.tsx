@@ -111,7 +111,7 @@ export const AdminPenaltiesPage: React.FC = () => {
       {/* Editorial Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
             Randevu Güvenliği
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
@@ -127,7 +127,7 @@ export const AdminPenaltiesPage: React.FC = () => {
           variant="outline"
           size="sm"
           onClick={() => void fetchPenalties()}
-          className="h-10 gap-2 rounded-[14px] px-4 text-xs font-semibold"
+          className="h-10 gap-2 rounded-[8px] px-4 text-xs font-semibold"
         >
           <RefreshCw className={cn('h-3.5 w-3.5', loading && 'animate-spin')} />
           Yenile
@@ -136,7 +136,7 @@ export const AdminPenaltiesPage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Aktif Ceza
           </span>
@@ -144,7 +144,7 @@ export const AdminPenaltiesPage: React.FC = () => {
             {stats.activeCount}
           </p>
         </div>
-        <div className="rounded-[20px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Kısıtlı Müşteri (3+)
           </span>
@@ -152,7 +152,7 @@ export const AdminPenaltiesPage: React.FC = () => {
             {stats.restrictedCustomers}
           </p>
         </div>
-        <div className="rounded-[20px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Affedilen
           </span>
@@ -160,7 +160,7 @@ export const AdminPenaltiesPage: React.FC = () => {
             {stats.forgivenCount}
           </p>
         </div>
-        <div className="rounded-[20px] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Süresi Dolan
           </span>
@@ -171,7 +171,7 @@ export const AdminPenaltiesPage: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-[20px] border border-slate-200/80 bg-white/85 p-4 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65 md:flex-row md:items-center">
+      <div className="flex flex-col gap-3 rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417] md:flex-row md:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -179,7 +179,7 @@ export const AdminPenaltiesPage: React.FC = () => {
             placeholder="Müşteri adı, e-posta, telefon veya şube ara..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
+            className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100"
           />
         </div>
 
@@ -187,7 +187,7 @@ export const AdminPenaltiesPage: React.FC = () => {
           aria-label="Ceza durumu filtresi"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-          className="h-10 rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
+          className="h-10 rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-700 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200"
         >
           <option value="all">Tüm Kayıtlar ({penalties.length})</option>
           <option value="active">Aktif Cezalar ({stats.activeCount})</option>
@@ -199,11 +199,11 @@ export const AdminPenaltiesPage: React.FC = () => {
       {/* Penalties List */}
       {loading ? (
         <div className="space-y-3">
-          <Skeleton className="h-28 w-full rounded-[20px]" />
-          <Skeleton className="h-28 w-full rounded-[20px]" />
+          <Skeleton className="h-28 w-full rounded-[12px]" />
+          <Skeleton className="h-28 w-full rounded-[12px]" />
         </div>
       ) : filteredPenalties.length === 0 ? (
-        <div className="rounded-[24px] border border-slate-200/80 bg-white/85 p-12 text-center shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-12 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <ShieldCheck className="mx-auto h-10 w-10 text-emerald-500/60" />
           <h3 className="mt-3 font-serif text-xl font-bold text-slate-900 dark:text-white">
             {penalties.length === 0
@@ -224,10 +224,10 @@ export const AdminPenaltiesPage: React.FC = () => {
               <article
                 key={item.id}
                 className={cn(
-                  'rounded-[20px] border bg-white/85 p-5 shadow-sm backdrop-blur-xl transition-all dark:bg-slate-900/65',
+                  'rounded-[12px] border bg-[#FFFFFF] p-5 shadow-sm backdrop-blur-xl transition-all dark:bg-[#141417]',
                   isCurrentlyActive
                     ? 'border-orange-500/30 dark:border-orange-500/25'
-                    : 'border-slate-200/80 opacity-85 dark:border-white/10',
+                    : 'border-[#E4E4E7] opacity-85 dark:border-white/10',
                 )}
               >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -266,7 +266,7 @@ export const AdminPenaltiesPage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                      <span className="font-semibold text-[#D97706] dark:text-amber-400">
+                      <span className="font-semibold text-[#C87D55] dark:text-amber-400">
                         {REASON_LABELS[item.reasonName] ?? item.reasonName}
                       </span>
                       {item.branchName && (
@@ -284,7 +284,7 @@ export const AdminPenaltiesPage: React.FC = () => {
                       {item.customerPhoneNumber && (
                         <a
                           href={`tel:${item.customerPhoneNumber}`}
-                          className="inline-flex items-center gap-1 hover:text-[#D97706] dark:hover:text-amber-400"
+                          className="inline-flex items-center gap-1 hover:text-[#C87D55] dark:hover:text-amber-400"
                         >
                           <Phone className="h-3.5 w-3.5 text-slate-400" />
                           {item.customerPhoneNumber}
@@ -336,7 +336,7 @@ export const AdminPenaltiesPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <div className="relative w-full max-w-md rounded-[22px] border border-emerald-500/30 bg-white p-6 shadow-2xl dark:bg-slate-900">
+          <div className="relative w-full max-w-md rounded-[12px] border border-emerald-500/30 bg-white p-6 shadow-2xl dark:bg-slate-900">
             <button
               type="button"
               onClick={() => setForgiveTarget(null)}

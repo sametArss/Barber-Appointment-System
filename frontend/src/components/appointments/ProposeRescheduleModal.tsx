@@ -118,7 +118,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
       aria-modal="true"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] border border-amber-500/30 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:bg-slate-900/95">
+      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[12px] border border-amber-500/30 bg-[#FFFFFF] p-6 shadow-2xl dark:bg-slate-900/95">
         <button
           type="button"
           onClick={onClose}
@@ -130,7 +130,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
         </button>
 
         <div className="flex items-start gap-3 pr-8">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/12 text-[#D97706] dark:text-amber-400">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/12 text-[#C87D55] dark:text-amber-400">
             <CalendarClock className="h-5 w-5" />
           </div>
           <div>
@@ -154,7 +154,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
               required
-              className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-900 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
+              className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs font-semibold text-slate-900 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
             />
           </div>
 
@@ -188,7 +188,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
                       className={cn(
                         'flex cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-2 text-xs font-bold transition-all',
                         active
-                          ? 'border-[#D97706] bg-[#D97706] text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                          ? 'border-[#C87D55] bg-[#C87D55] text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
                           : 'border-slate-200 bg-white text-slate-800 hover:border-amber-500/50 hover:bg-amber-50/50 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200',
                       )}
                     >
@@ -213,7 +213,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Örn. 15:00'te yoğunluk oldu, 16:00 sizin için uygun mu?"
-              className="h-10 w-full rounded-[14px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
+              className="h-10 w-full rounded-[8px] border border-slate-200 bg-slate-50/80 px-3.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-100"
             />
           </div>
 
@@ -231,7 +231,7 @@ export const ProposeRescheduleModal: React.FC<ProposeRescheduleModalProps> = ({
               size="sm"
               disabled={!selectedSlot}
               isLoading={submitting}
-              className="h-10 gap-1.5 rounded-[12px] bg-[#D97706] px-5 font-semibold text-white hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950"
+              className="h-10 gap-1.5 rounded-[12px] bg-[#C87D55] px-5 font-semibold text-white hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950"
             >
               <Send className="h-3.5 w-3.5" />
               Teklifi Gönder

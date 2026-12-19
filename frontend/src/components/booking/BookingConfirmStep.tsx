@@ -50,7 +50,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
   >
     <div>
       <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-        <CheckCircle2 className="h-5 w-5 text-[#D97706] dark:text-amber-400" />
+        <CheckCircle2 className="h-5 w-5 text-[#C87D55] dark:text-amber-400" />
         Randevu Özeti ve Onay
       </h2>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -60,10 +60,10 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
 
     {/* Customer Penalty Check */}
     {loadingPenalty ? (
-      <Skeleton className="h-16 w-full rounded-[16px]" />
+      <Skeleton className="h-16 w-full rounded-[8px]" />
     ) : penaltyStatus ? (
       penaltyStatus.isRestricted ? (
-        <div className="flex items-start gap-3 rounded-[16px] border border-red-500/35 bg-red-50/90 p-4 text-red-700 dark:bg-red-500/10 dark:text-red-200">
+        <div className="flex items-start gap-3 rounded-[8px] border border-red-500/35 bg-red-50/90 p-4 text-red-700 dark:bg-red-500/10 dark:text-red-200">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
           <div className="space-y-1 text-xs">
             <p className="text-sm font-semibold">Randevu Kısıtlaması Aktif</p>
@@ -74,7 +74,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
           </div>
         </div>
       ) : penaltyStatus.activePenaltyCount > 0 ? (
-        <div className="flex items-start gap-3 rounded-[16px] border border-amber-500/35 bg-amber-50/90 p-4 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="flex items-start gap-3 rounded-[8px] border border-amber-500/35 bg-amber-50/90 p-4 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
           <div className="space-y-1 text-xs">
             <p className="text-sm font-semibold">
@@ -87,7 +87,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between rounded-[16px] border border-emerald-500/30 bg-emerald-50/90 px-4 py-3 text-xs text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
+        <div className="flex items-center justify-between rounded-[8px] border border-emerald-500/30 bg-emerald-50/90 px-4 py-3 text-xs text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
           <span className="inline-flex items-center gap-2 font-semibold">
             <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             Randevu Güvenlik Durumunuz Temiz
@@ -100,7 +100,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
     ) : null}
 
     {/* Detailed Confirmation Table */}
-    <div className="divide-y divide-slate-100 rounded-[18px] border border-slate-200/80 bg-slate-50/75 dark:divide-white/10 dark:border-white/10 dark:bg-slate-950/60">
+    <div className="divide-y divide-slate-100 rounded-[12px] border border-[#E4E4E7] bg-slate-50/75 dark:divide-white/10 dark:border-white/10 dark:bg-slate-950/60">
       <div className="flex items-center justify-between px-4 py-3.5 text-sm">
         <span className="text-slate-500 dark:text-slate-400">Hizmet</span>
         <span className="font-semibold text-slate-900 dark:text-white">
@@ -115,7 +115,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
       </div>
       <div className="flex items-center justify-between px-4 py-3.5 text-sm">
         <span className="text-slate-500 dark:text-slate-400">Tarih &amp; Saat</span>
-        <span className="font-semibold text-[#D97706] dark:text-amber-400">
+        <span className="font-semibold text-[#C87D55] dark:text-amber-400">
           {formatReadableDate(selectedDate)} • {selectedSlot.startTime.slice(0, 5)} -{' '}
           {selectedSlot.endTime.slice(0, 5)}
         </span>
@@ -124,14 +124,14 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
         <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
           Toplam Tutar
         </span>
-        <span className="font-serif text-2xl font-bold text-[#D97706] dark:text-amber-400">
+        <span className="font-serif text-2xl font-bold text-[#C87D55] dark:text-amber-400">
           {formatCurrency(selectedService.finalPrice)}
         </span>
       </div>
     </div>
 
     <div className="flex items-center justify-between border-t border-slate-100 pt-5 dark:border-white/10">
-      <Button variant="outline" onClick={onBack} className="h-11 gap-2 rounded-[14px]">
+      <Button variant="outline" onClick={onBack} className="h-11 gap-2 rounded-[8px]">
         <ArrowLeft className="h-4 w-4" />
         Saate Dön
       </Button>
@@ -140,7 +140,7 @@ export const BookingConfirmStep: React.FC<BookingConfirmStepProps> = ({
         isLoading={submitting}
         disabled={penaltyStatus?.isRestricted === true}
         onClick={onConfirm}
-        className="h-12 gap-2 rounded-[16px] bg-[#D97706] px-7 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_24px_rgba(245,158,11,0.4)] dark:hover:bg-amber-400"
+        className="h-12 gap-2 rounded-[8px] bg-[#C87D55] px-7 text-sm font-semibold text-white shadow-lg shadow-amber-600/25 hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
       >
         <Scissors className="h-4 w-4" />
         Randevuyu Onayla

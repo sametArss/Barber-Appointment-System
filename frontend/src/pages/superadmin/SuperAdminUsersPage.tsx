@@ -109,7 +109,7 @@ export const SuperAdminUsersPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Ad, soyad, e-posta veya telefon ara..."
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-slate-900/70"
+            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm dark:border-white/10 dark:bg-[#141417]"
           />
         </div>
 
@@ -121,8 +121,8 @@ export const SuperAdminUsersPage: React.FC = () => {
               onClick={() => setRoleFilter(opt.value)}
               className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                 roleFilter === opt.value
-                  ? 'border-[#D97706] bg-[#D97706] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
-                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300'
+                  ? 'border-[#C87D55] bg-[#C87D55] text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  : 'border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-[#141417] dark:text-slate-300'
               }`}
             >
               {opt.label}
@@ -150,7 +150,7 @@ export const SuperAdminUsersPage: React.FC = () => {
             return (
               <Card
                 key={u.id}
-                className="rounded-2xl border-slate-200/80 bg-white/90 dark:border-amber-500/15 dark:bg-slate-900/65"
+                className="rounded-2xl border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]"
               >
                 <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
                   <div className="flex items-start gap-3">

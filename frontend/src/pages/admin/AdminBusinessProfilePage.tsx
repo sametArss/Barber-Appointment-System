@@ -92,7 +92,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
     <div className="mx-auto max-w-5xl space-y-7 py-2">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
             İşletme Ayarları
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#FAF8F5] sm:text-4xl">
@@ -116,11 +116,11 @@ export const AdminBusinessProfilePage: React.FC = () => {
 
       {loading ? (
         <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          <Skeleton className="h-[420px] rounded-[24px]" />
-          <Skeleton className="h-[420px] rounded-[24px]" />
+          <Skeleton className="h-[420px] rounded-[12px]" />
+          <Skeleton className="h-[420px] rounded-[12px]" />
         </div>
       ) : !profile ? (
-        <div className="rounded-[24px] border border-slate-200/80 bg-white/85 p-10 text-center shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-slate-900/65">
+        <div className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-[#141417]">
           <p className="text-sm text-slate-500 dark:text-slate-400">
             İşletme profili yüklenemedi. Sayfayı yenileyip tekrar deneyin.
           </p>
@@ -128,9 +128,9 @@ export const AdminBusinessProfilePage: React.FC = () => {
       ) : (
         <>
         <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
-          <section className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8),0_0_32px_-14px_rgba(245,158,11,0.16)] sm:p-8">
+          <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#D97706] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 font-serif text-2xl font-bold text-[#C87D55] shadow-sm dark:border-amber-400/35 dark:from-amber-500/25 dark:to-slate-900 dark:text-amber-300">
                 {brandInitial}
               </div>
               <div className="min-w-0">
@@ -163,7 +163,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     required
                     maxLength={120}
                     placeholder="Örn: Makas Sanat Berber & Salon"
-                    className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     required
                     autoComplete="tel"
                     placeholder="0212 333 44 55"
-                    className="h-12 w-full rounded-[16px] border border-slate-200/90 bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                    className="h-12 w-full rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-950"
                   />
                 </div>
               </div>
@@ -209,12 +209,12 @@ export const AdminBusinessProfilePage: React.FC = () => {
                   rows={4}
                   maxLength={600}
                   placeholder="Salonunuzun atmosferini, uzmanlıklarınızı ve müşterilere sunduğunuz deneyimi kısaca anlatın."
-                  className="w-full resize-y rounded-[16px] border border-slate-200/90 bg-slate-50/75 p-4 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#D97706] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
+                  className="w-full resize-y rounded-[8px] border border-[#E4E4E7] bg-slate-50/75 p-4 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#C87D55] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-slate-950"
                 />
               </div>
 
               {/* Ortak Sosyal Medya & WhatsApp (Opsiyonel) */}
-              <div className="space-y-3 rounded-[18px] border border-slate-200/80 bg-slate-50/50 p-4 dark:border-white/10 dark:bg-slate-950/40">
+              <div className="space-y-3 rounded-[12px] border border-[#E4E4E7] bg-slate-50/50 p-4 dark:border-white/10 dark:bg-slate-950/40">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-white">
                     Ortak Sosyal Medya &amp; WhatsApp (Opsiyonel)
@@ -232,7 +232,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                       value={instagramUrl}
                       onChange={(e) => setInstagramUrl(e.target.value)}
                       placeholder="@salonadi veya https://instagram.com/..."
-                      className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>
                   <div className="relative">
@@ -242,7 +242,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                       value={facebookUrl}
                       onChange={(e) => setFacebookUrl(e.target.value)}
                       placeholder="https://facebook.com/salonadi"
-                      className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                      className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -254,7 +254,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     value={whatsAppPhone}
                     onChange={(e) => setWhatsAppPhone(e.target.value)}
                     placeholder="WhatsApp Hattı (Örn: 0532 123 45 67)"
-                    className="h-11 w-full rounded-[14px] border border-slate-200/90 bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#D97706] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
+                    className="h-11 w-full rounded-[8px] border border-[#E4E4E7] bg-white pl-10 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#C87D55] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -266,7 +266,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                 <Button
                   type="submit"
                   isLoading={saving}
-                  className="h-11 rounded-[16px] bg-[#D97706] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B45309] dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)] dark:hover:bg-amber-400"
+                  className="h-11 rounded-[8px] bg-[#C87D55] px-6 text-sm font-semibold text-white shadow-md shadow-amber-600/25 transition-all hover:bg-[#B36A43] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
                 >
                   Değişiklikleri Kaydet
                 </Button>
@@ -275,16 +275,16 @@ export const AdminBusinessProfilePage: React.FC = () => {
           </section>
 
           <aside className="space-y-5 lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white/85 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 dark:shadow-[0_28px_75px_-25px_rgba(0,0,0,0.8)]">
+            <div className="overflow-hidden rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] dark:border-zinc-800 dark:bg-[#141417]">
               <div className="relative h-24 bg-gradient-to-br from-amber-500/25 via-orange-400/15 to-transparent p-5 dark:from-amber-500/25 dark:via-amber-600/10 dark:to-slate-900">
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-white/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B45309] backdrop-blur-md dark:border-amber-400/30 dark:bg-slate-950/70 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B36A43] backdrop-blur-md dark:border-amber-400/30 dark:bg-slate-950/70 dark:text-amber-300">
                   <Sparkles className="h-3 w-3" />
                   Müşteri Önizlemesi
                 </span>
               </div>
 
               <div className="-mt-8 px-6 pb-6">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-[#D97706] to-amber-500 font-serif text-2xl font-bold text-white shadow-lg dark:border-slate-900">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-[#C87D55] to-amber-500 font-serif text-2xl font-bold text-white shadow-lg dark:border-slate-900">
                   {brandInitial}
                 </div>
 
@@ -298,7 +298,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                 </p>
 
                 <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">
-                  <Phone className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                  <Phone className="h-3.5 w-3.5 text-[#C87D55] dark:text-amber-400" />
                   <span>{phoneNumber.trim() || 'Telefon belirtilmedi'}</span>
                 </div>
 
@@ -310,7 +310,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('/admin/branches')}
-                      className="cursor-pointer text-[11px] font-semibold text-[#D97706] hover:underline dark:text-amber-400"
+                      className="cursor-pointer text-[11px] font-semibold text-[#C87D55] hover:underline dark:text-amber-400"
                     >
                       Şubeleri Yönet →
                     </button>
@@ -328,7 +328,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
                           className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2 text-xs dark:border-white/5 dark:bg-slate-950/50"
                         >
                           <span className="flex min-w-0 items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-amber-400" />
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C87D55] dark:text-amber-400" />
                             <span className="truncate">{b.name}</span>
                           </span>
                           <span className="shrink-0 text-[10px] text-slate-400">
@@ -345,7 +345,7 @@ export const AdminBusinessProfilePage: React.FC = () => {
         </div>
 
         {/* İşletme Ortak Fotoğraf Galerisi */}
-        <section className="rounded-[24px] border border-slate-200/80 bg-white/85 p-6 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.12)] backdrop-blur-2xl dark:border-amber-500/20 dark:bg-slate-900/65 sm:p-8">
+        <section className="rounded-[12px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-zinc-800 dark:bg-[#141417] sm:p-8">
           <MediaGalleryManager />
         </section>
         </>

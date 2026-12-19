@@ -115,10 +115,10 @@ export const AdminLayout: React.FC = () => {
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-sm font-semibold transition-all duration-200',
+                    'flex items-center gap-3 rounded-[8px] px-3.5 py-2.5 text-sm font-semibold transition-all duration-200',
                     collapsed && 'lg:justify-center lg:px-0',
                     isActive
-                      ? 'bg-[#D97706] text-white shadow-md shadow-amber-600/25 dark:bg-amber-500 dark:text-slate-950 dark:shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+                      ? 'bg-[#C87D55] text-white shadow-md shadow-amber-600/25 dark:bg-amber-500 dark:text-slate-950'
                       : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100',
                   )
                 }
@@ -131,13 +131,13 @@ export const AdminLayout: React.FC = () => {
         </nav>
 
         {/* Bottom User Mini-Card & Customer Portal Switch */}
-        <div className="space-y-2 border-t border-slate-200/70 p-3 dark:border-amber-500/15">
+        <div className="space-y-2 border-t border-[#E4E4E7] p-3 dark:border-zinc-800">
           {!collapsed && (
             <Link
               to="/admin/profile"
-              className="flex items-center gap-2.5 rounded-[14px] border border-slate-200/80 bg-slate-50/80 p-2.5 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-amber-400/40"
+              className="flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-slate-50/80 p-2.5 transition-colors hover:border-amber-500/40 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-amber-400/40"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-serif text-sm font-bold text-[#D97706] dark:text-amber-400">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-serif text-sm font-bold text-[#C87D55] dark:text-amber-400">
                 {user?.fullName?.charAt(0)?.toUpperCase() ?? 'S'}
               </div>
               <div className="min-w-0 flex-1">
@@ -153,11 +153,11 @@ export const AdminLayout: React.FC = () => {
           <Link
             to="/explore"
             className={cn(
-              'flex items-center gap-2.5 rounded-[14px] border border-slate-200/80 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-amber-500/40 hover:text-[#D97706] dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-amber-400 transition-colors',
+              'flex items-center gap-2.5 rounded-[8px] border border-[#E4E4E7] bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-amber-500/40 hover:text-[#C87D55] dark:border-white/10 dark:bg-[#141417] dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-amber-400 transition-colors',
               collapsed && 'lg:justify-center lg:px-0',
             )}
           >
-            <Scissors className="h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400" />
+            <Scissors className="h-4 w-4 shrink-0 text-[#C87D55] dark:text-amber-400" />
             {!collapsed && <span>Müşteri Vitrinine Dön</span>}
           </Link>
         </div>
@@ -166,7 +166,7 @@ export const AdminLayout: React.FC = () => {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Profile Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white/75 dark:border-amber-500/15 dark:bg-[#0B1120]/80 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E4E4E7] bg-white/75 dark:border-zinc-800 dark:bg-[#0C0C0E]/80 px-4 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -177,7 +177,7 @@ export const AdminLayout: React.FC = () => {
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:block">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D97706] dark:text-amber-400">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C87D55] dark:text-amber-400">
                 {employeeOnly ? 'ÇALIŞAN PORTALI' : 'SALON YÖNETİM SİSTEMİ'}
               </p>
               <p className="font-serif text-base font-semibold text-slate-900 dark:text-white">
