@@ -1,3 +1,5 @@
+using System.Globalization;
+using BarberBooking.Business.Caching;
 using BarberBooking.DataAccess.Repositories;
 using BarberBooking.Entities.Businesses;
 using BarberBooking.Entities.Reviews;
@@ -12,10 +14,15 @@ namespace BarberBooking.Business.Services
     public class SearchManager : ISearchService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ICacheService _cacheService;
 
-        public SearchManager(IUnitOfWork unitOfWork)
+        private static readonly TimeSpan NearbyCacheTtl = TimeSpan.FromSeconds(45);
+        private static readonly TimeSpan BranchDetailCacheTtl = TimeSpan.FromSeconds(60);
+
+        public SearchManager(IUnitOfWork unitOfWork, ICacheService cacheService)
         {
             _unitOfWork = unitOfWork;
+            _cacheService = cacheService;
         }
 
         public async Task<IDataResult<IReadOnlyList<NearbyBranchResponseDto>>> SearchNearbyBranchesAsync(NearbyBranchesQueryDto query, CancellationToken cancellationToken = default)
@@ -30,6 +37,13 @@ namespace BarberBooking.Business.Services
             var hasRadiusLimit = query.RadiusKm.HasValue && query.RadiusKm.Value > 0;
             var radiusMeters = hasRadiusLimit ? query.RadiusKm!.Value * 1000.0 : double.MaxValue;
             var areaSearch = !string.IsNullOrWhiteSpace(query.City) || !string.IsNullOrWhiteSpace(query.District);
+
+            var cacheKey = BuildNearbyCacheKey(query, pageNumber, pageSize, hasRadiusLimit);
+            var cached = await _cacheService.GetAsync<List<NearbyBranchResponseDto>>(cacheKey, cancellationToken);
+            if (cached != null)
+            {
+                return DataResult<IReadOnlyList<NearbyBranchResponseDto>>.Ok(cached);
+            }
 
             var userPoint = new Point(query.Longitude, query.Latitude) { SRID = 4326 };
 
@@ -124,7 +138,9 @@ namespace BarberBooking.Business.Services
 
             if (nearbyCandidates.Count == 0)
             {
-                return DataResult<IReadOnlyList<NearbyBranchResponseDto>>.Ok(new List<NearbyBranchResponseDto>());
+                var empty = new List<NearbyBranchResponseDto>();
+                await _cacheService.SetAsync(cacheKey, empty, NearbyCacheTtl, cancellationToken);
+                return DataResult<IReadOnlyList<NearbyBranchResponseDto>>.Ok(empty);
             }
 
             // Hizmet ve yorum özetlerini YALNIZCA bu sayfadaki (en fazla 50) şube için çek!
@@ -204,11 +220,18 @@ namespace BarberBooking.Business.Services
                 };
             }).ToList();
 
+            await _cacheService.SetAsync(cacheKey, results, NearbyCacheTtl, cancellationToken);
             return DataResult<IReadOnlyList<NearbyBranchResponseDto>>.Ok(results);
         }
 
         public async Task<IDataResult<NearbyBranchResponseDto>> GetBranchAsync(Guid branchId, CancellationToken cancellationToken = default)
         {
+            var branchCacheKey = $"search:branch:{branchId:N}";
+            var cachedBranch = await _cacheService.GetAsync<NearbyBranchResponseDto>(branchCacheKey, cancellationToken);
+            if (cachedBranch != null)
+            {
+                return DataResult<NearbyBranchResponseDto>.Ok(cachedBranch);
+            }
             var branch = await _unitOfWork.Repository<Branch>().QueryAsNoTracking()
                 .IgnoreQueryFilters()
                 .Where(b => b.Id == branchId && b.IsActive && b.Business.IsActive && b.Location != null)
@@ -261,7 +284,7 @@ namespace BarberBooking.Business.Services
                 .Select(m => m.Url)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            return DataResult<NearbyBranchResponseDto>.Ok(new NearbyBranchResponseDto
+            var dto = new NearbyBranchResponseDto
             {
                 BranchId = branch.Id,
                 BusinessId = branch.BusinessId,
@@ -281,7 +304,25 @@ namespace BarberBooking.Business.Services
                 InstagramUrl = branch.InstagramUrl,
                 FacebookUrl = branch.FacebookUrl,
                 WhatsAppPhone = branch.WhatsAppPhone
-            });
+            };
+
+            await _cacheService.SetAsync(branchCacheKey, dto, BranchDetailCacheTtl, cancellationToken);
+            return DataResult<NearbyBranchResponseDto>.Ok(dto);
+        }
+
+        private static string BuildNearbyCacheKey(NearbyBranchesQueryDto query, int pageNumber, int pageSize, bool hasRadiusLimit)
+        {
+            // ~1.1 km'lik coğrafi grid yuvarlaması (2 ondalık) ile aynı semtteki binlerce istek aynı cache anahtarını paylaşır
+            var latBucket = Math.Round(query.Latitude, 2).ToString("0.00", CultureInfo.InvariantCulture);
+            var lngBucket = Math.Round(query.Longitude, 2).ToString("0.00", CultureInfo.InvariantCulture);
+            var radiusBucket = hasRadiusLimit
+                ? Math.Round(query.RadiusKm!.Value, 1).ToString("0.0", CultureInfo.InvariantCulture)
+                : "all";
+            var city = (query.City ?? string.Empty).Trim().ToLowerInvariant();
+            var district = (query.District ?? string.Empty).Trim().ToLowerInvariant();
+            var q = (query.QueryText ?? string.Empty).Trim().ToLowerInvariant();
+
+            return $"search:nearby:{latBucket}:{lngBucket}:r{radiusBucket}:c{city}:d{district}:q{q}:p{pageNumber}:{pageSize}";
         }
 
         private static double CalculateDistanceMeters(double lat1, double lon1, double lat2, double lon2)
